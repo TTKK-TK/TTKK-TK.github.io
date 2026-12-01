@@ -1,9 +1,21 @@
 {
-  "version":"1.0.0",
-  "projectCount":7,
-  "files":[
-    {"platform":"windows-x64","bytes":12999219,"sha256":"e30c2bb11582f935159f0920435907297540f1c1b16290b09ce6f20e2c586ba6"},
-    {"platform":"linux-x64","bytes":12923325,"sha256":"64ebd331ee9e3c496cb0036b137abe7175a1b0824c4e45342e2579c30c3d087e"},
-    {"platform":"macos-arm64","bytes":12753465,"sha256":"e2d66e3ec974dafd068fdd21e0f574fa041c6b6eeb22f511ecae1107959c0436"}
+  "version": "1.1.0",
+  "projectCount": 8,
+  "files": [
+    {
+      "platform": "windows-x64",
+      "bytes": 14521282,
+      "sha256": "f2821372556045f0ec8e953d66705074be17178b81fe64f52abe315b03f49fc6"
+    },
+    {
+      "platform": "linux-x64",
+      "bytes": 14445462,
+      "sha256": "69fac83a20c6ce3ead9d2b19380a4c1b19df3f4883745a34a544fd3366fcc52a"
+    },
+    {
+      "platform": "macos-arm64",
+      "bytes": 14275381,
+      "sha256": "8bde5d8f8a857d148b993af83c1c77465a42efdf40443c6baebc2334c4cb1dda"
+    }
   ]
 }
