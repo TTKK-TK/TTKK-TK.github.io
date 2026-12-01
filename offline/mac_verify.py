@@ -16,6 +16,8 @@ from verify_zip import verify
 ROOT = Path(__file__).resolve().parent
 REPO = "TTKK-TK/TTKK-TK.github.io"
 TAG = "offline-v1.1.0"
+TAG_OBJECT = "2671a1715724e4fcac168ee59869d4ae3a01c0ac"
+RELEASE_SOURCE = "804714b7505fdcc7fcc229c919d300cbe9f28b7d"
 ARCHIVE = "TTKK-Portfolio-macos-arm64.zip"
 PLATFORMS = {ARCHIVE, "TTKK-Portfolio-windows-x64.zip", "TTKK-Portfolio-linux-x64.zip"}
 APPS = {"BasinSketch", "BranchGlass", "FolioDelta", "FrameQuarry", "QueueWeave", "SlotMosaic",
@@ -105,9 +107,30 @@ def updated_notes(body, url):
     return "".join(lines)
 
 
+def check_trigger():
+    if os.environ.get("GITHUB_REPOSITORY") != REPO:
+        raise ValueError("This job belongs to the official portfolio repository.")
+    ref = os.environ.get("GITHUB_REF")
+    if ref == "refs/tags/" + TAG:
+        return
+    recovery_workflow = f"{REPO}/.github/workflows/offline-recovery.yml@refs/heads/main"
+    if (ref != "refs/heads/main" or os.environ.get("GITHUB_WORKFLOW_REF") != recovery_workflow
+            or os.environ.get("PORTFOLIO_RECOVERY_TAG") != TAG
+            or os.environ.get("PORTFOLIO_RECOVERY_SOURCE") != RELEASE_SOURCE):
+        raise ValueError("Expected the original release tag or its pinned main-branch recovery job.")
+    ref_data = json.loads(gh("api", f"repos/{REPO}/git/ref/tags/{TAG}"))
+    tag_object = ref_data.get("object", {})
+    if ref_data.get("ref") != "refs/tags/" + TAG or tag_object.get("type") != "tag" or tag_object.get("sha") != TAG_OBJECT:
+        raise ValueError("The public tag no longer names the original annotated tag object.")
+    details = json.loads(gh("api", f"repos/{REPO}/git/tags/{TAG_OBJECT}"))
+    peeled = details.get("object", {})
+    if (details.get("sha") != TAG_OBJECT or details.get("tag") != TAG
+            or peeled.get("type") != "commit" or peeled.get("sha") != RELEASE_SOURCE):
+        raise ValueError("The original annotated release tag must peel to its pinned source commit.")
+
+
 def main():
-    if os.environ.get("GITHUB_REPOSITORY") != REPO or os.environ.get("GITHUB_REF") != "refs/tags/" + TAG:
-        raise ValueError("This job is scoped to the portfolio repository's offline-v1.1.0 tag.")
+    check_trigger()
     if platform.system() != "Darwin" or platform.machine().lower() != "arm64":
         raise RuntimeError("Native Apple validation requires an arm64 Darwin host.")
     run_id = os.environ["GITHUB_RUN_ID"]

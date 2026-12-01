@@ -46,6 +46,27 @@ class MacReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mac.outer_checksum("\n".join(invalid))
 
+    def test_main_recovery_must_confirm_original_annotated_tag_and_peeled_source(self):
+        env = {"GITHUB_REPOSITORY": mac.REPO, "GITHUB_REF": "refs/heads/main",
+               "GITHUB_WORKFLOW_REF": f"{mac.REPO}/.github/workflows/offline-recovery.yml@refs/heads/main",
+               "PORTFOLIO_RECOVERY_TAG": mac.TAG, "PORTFOLIO_RECOVERY_SOURCE": mac.RELEASE_SOURCE}
+        ref = {"ref":"refs/tags/" + mac.TAG, "object":{"type":"tag","sha":mac.TAG_OBJECT}}
+        tag = {"sha":mac.TAG_OBJECT,"tag":mac.TAG,"object":{"type":"commit","sha":mac.RELEASE_SOURCE}}
+        with patch.dict(mac.os.environ, env, clear=True):
+            with patch.object(mac, "gh", side_effect=[json.dumps(ref),json.dumps(tag)]) as lookup:
+                mac.check_trigger()
+                self.assertEqual(lookup.call_count,2)
+            with patch.object(mac,"gh",return_value=json.dumps(dict(ref,object={"type":"tag","sha":"other"}))):
+                with self.assertRaises(ValueError):
+                    mac.check_trigger()
+            with patch.object(mac,"gh",side_effect=[json.dumps(ref),json.dumps(dict(tag,object={"type":"commit","sha":"other"}))]):
+                with self.assertRaises(ValueError):
+                    mac.check_trigger()
+            with patch.dict(mac.os.environ,{"PORTFOLIO_RECOVERY_SOURCE":"different"}),patch.object(mac,"gh") as lookup:
+                with self.assertRaises(ValueError):
+                    mac.check_trigger()
+                lookup.assert_not_called()
+
     def test_orchestration_verifies_archive_then_requires_successful_smoke(self):
         # This is a local orchestration fixture. The executable invocation is
         # mocked here; only the published release job can attest native execution.
