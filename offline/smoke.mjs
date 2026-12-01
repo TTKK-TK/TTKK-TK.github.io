@@ -111,12 +111,32 @@ try {
   await page.locator('[data-audio="after"]').click();
   await page.waitForFunction(() => {
     const a = document.querySelector('audio');
+    const alternate = document.querySelector('#pcmBar');
     return (
-      a.duration === 8 &&
-      a.readyState >= 1 &&
-      (a.currentSrc.startsWith('blob:') || a.currentSrc.endsWith('/assets/demo-filtered.wav'))
+      (a.duration === 8 &&
+        a.readyState >= 1 &&
+        (a.currentSrc.startsWith('blob:') || a.currentSrc.endsWith('/assets/demo-filtered.wav'))) ||
+      (alternate && !alternate.hidden)
     );
   });
+  if (await page.locator('#pcmFile').isVisible()) {
+    // Some Windows media backends expose neither generated-URL playback nor Web
+    // Audio. Verify the exact advertised alternative without calling it playback.
+    const file = page.waitForEvent('download');
+    await page.locator('#pcmFile').click();
+    const bytes = await readFile(await (await file).path());
+    assert.deepEqual(bytes, await readFile(join(site, 'ToneWeft/assets/demo-filtered.wav')));
+    console.log(
+      'MEDIA: native preview unavailable; advertised WAV download matched the complete rendered audio.'
+    );
+  } else if (await page.locator('#pcmPlay').isVisible()) {
+    await page.locator('#pcmPlay').click();
+    await page.waitForFunction(() => Number(document.querySelector('#pcmSeek').value) > 0.1);
+    await page.locator('#pcmPlay').click();
+    console.log('MEDIA: rendered PCM played through Web Audio.');
+  } else {
+    console.log('MEDIA: native player decoded the eight-second rendered WAV.');
+  }
   await go('/FrameQuarry/transitions/');
   await waitText('hit', '4');
   assert.equal(await page.locator('#soft button').count(), 2);
@@ -172,7 +192,7 @@ try {
   console.log(
     'PASS ' +
       engine +
-      ': portfolio applications, both languages, audio playback and two real DOCX figures with loopback GETs only.'
+      ': portfolio applications, both languages, audio output and two real DOCX figures with loopback GETs only.'
   );
 } catch (e) {
   throw new Error('Offline ' + engine + ' check failed at ' + activePath + ': ' + e.message, {
