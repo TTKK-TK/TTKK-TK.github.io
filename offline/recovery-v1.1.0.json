@@ -1,0 +1,10 @@
+{
+  "tag": "offline-v1.1.0",
+  "tag_object": "2671a1715724e4fcac168ee59869d4ae3a01c0ac",
+  "commit": "804714b7505fdcc7fcc229c919d300cbe9f28b7d",
+  "run": 46733529634,
+  "bundle_job": 142951080530,
+  "windows_job": 142952079003,
+  "linux_job": 142952079044,
+  "artifact": "offline-packages"
+}
