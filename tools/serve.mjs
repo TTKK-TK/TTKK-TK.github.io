@@ -21,7 +21,7 @@ const server = createServer(async (req, res) => {
     let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (path.endsWith('/')) path += 'index.html';
     if (
-      !/^\/(?:(?:en\/)?index\.html|checks\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))|data\/projects\.mjs|(?:style\.css|site\.mjs|mark\.svg)|assets\/[a-z]+\.jpg)$/.test(path)
+      !/^\/(?:(?:en\/)?index\.html|(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))|data\/projects\.mjs|(?:style\.css|site\.mjs|mark\.svg)|assets\/[a-z]+\.jpg)$/.test(path)
     )
       throw Error();
     const content = await readFile(resolve(root, '.' + path));

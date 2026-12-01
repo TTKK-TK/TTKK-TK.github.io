@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
+import {buildDownloads} from './downloads.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const github = 'https://github.com/TTKK-TK/',
   live = 'https://ttkk-tk.github.io/';
@@ -207,7 +208,7 @@ export function render(locale) {
     escape(l.intro) +
     '</p><div class="hero-actions"><a class="cta" href="#projects">' +
     l.browse +
-    ' ↓</a><a class="offline-link" href="https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/offline-v1.0.0">' +
+    ' ↓</a><a class="offline-link" href="'+p+(locale==='en'?'download/en/':'download/')+'">' +
     (locale==='en'?'Download the offline kit':'下载离线版') + ' ↗</a></div></div>' +
     '<figure class="showcase"><div class="stage"><img class="under" src="' +
     p +
@@ -289,6 +290,7 @@ export function render(locale) {
   );
 }
 export async function build(check = false) {
+  await buildDownloads(check);
   for (const locale of ['zh', 'en']) {
     const dir = locale === 'en' ? join(root, 'en') : root,
       path = join(dir, 'index.html'),
