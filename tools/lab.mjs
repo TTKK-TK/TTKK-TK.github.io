@@ -16,9 +16,10 @@ export function renderLab(lang){
   const en=lang==='en', suffix=en?'en/':'',home=en?'/en/':'/';
   const title=en?'Interactive lab':'互动实验室';
   const details=en?'Try this setup':'试试这组条件';
-  const cards=collections.map(collection=>`<section class="collection"><header><h2>${collection[lang][0]}<span>.</span></h2><p>${collection[lang][1]}</p></header><div class="lab-cards">${collection.keys.map(id=>{
+  const cards=collections.map(collection=>`<section class="collection"><header><h2>${collection[lang][0]}<span>.</span></h2><p>${collection[lang][1]}</p>${collection.keys.includes('score')?`<a class="try" href="/atlas/${suffix}">${en?'Compare all three on one sample card':'在一张采样卡上对照三件作品'}</a>`:''}</header><div class="lab-cards">${collection.keys.map(id=>{
     const lab=labs.find(l=>l.page.zh[2]==='/'+id+'/'), page=lab.page[lang];
-    return `<article><a class="image image-${id}" href="${page[2]}"><img src="/assets/personal/${lab.image}" alt="${lab.alt[lang]}" width="600" height="600" loading="lazy"></a><div class="lab-detail"><span class="lab-category">${lab.tag[lang]}</span><h3><a href="${page[2]}">${page[0]}</a></h3><p>${examples[id][lang]}</p><a class="try" href="${page[2]}${examples[id].query}">${details}</a></div></article>`;
+    const picture=id==='score'?'/score/assets/cover.webp':'/assets/personal/'+lab.image;
+    return `<article><a class="image image-${id}" href="${page[2]}"><img src="${picture}" alt="${lab.alt[lang]}" width="600" height="600" loading="lazy"></a><div class="lab-detail"><span class="lab-category">${lab.tag[lang]}</span><h3><a href="${page[2]}">${page[0]}</a></h3><p>${examples[id][lang]}</p><a class="try" href="${page[2]}${examples[id].query}">${details}</a></div></article>`;
   }).join('\n')}</div></section>`).join('\n');
   return `<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · TTKK-TK</title>
     <meta name="description" content="${en?'Five browser experiments in terrain, sound, printmaking and networks.':'五个可以在浏览器里操作的实验，关于地形、声音、版画与网络。'}"><link rel="canonical" href="${origin}/lab/${suffix}"><link rel="alternate" hreflang="zh-CN" href="${origin}/lab/"><link rel="alternate" hreflang="en" href="${origin}/lab/en/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/lab/lab.css"></head>

@@ -8,6 +8,8 @@ import { renderBrief } from './brief.mjs';
 import { renderLogbook } from './logbook.mjs';
 import { renderShowcase } from './showcase.mjs';
 import { renderLab } from './lab.mjs';
+import { renderAtlas, buildAtlasAssets } from './atlas.mjs';
+import { renderStudioDownload } from './studio-download.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -301,6 +303,8 @@ export function render(locale) {
 }
 export async function build(check = false) {
   await buildDownloads(check);
+  const studioRelease=JSON.parse(await readFile(join(root,'data','personal-release.json'),'utf8'));
+  await buildAtlasAssets(check);
   const mapPath = join(root, 'sitemap.xml');
   if (check) {
     if (await readFile(mapPath, 'utf8') !== sitemap()) throw Error('Out-of-date sitemap.xml');
@@ -317,6 +321,8 @@ export async function build(check = false) {
       [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogbook(locale)],
       [join(root, 'show', locale === 'en' ? 'en' : ''), renderShowcase(locale)],
       [join(root, 'lab', locale === 'en' ? 'en' : ''), renderLab(locale)],
+      [join(root, 'atlas', locale === 'en' ? 'en' : ''), renderAtlas(locale)],
+      [join(root,'download','studio',locale === 'en' ? 'en' : ''),renderStudioDownload(locale,studioRelease)],
     ]) {
       const file = join(dir, 'index.html');
       if (check) {

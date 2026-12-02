@@ -5,7 +5,7 @@
 .collection{margin-top:clamp(2rem,4vw,3.8rem);}.collection h2,.bench-link h2{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.05em;}
 .collection h2 span,.bench-link h2 span{color:#738d40;}
 .lab-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(1rem,2.3vw,2.1rem);margin-top:1.35rem;}
-.lab-cards article{min-width:0;}.lab-cards .image{display:grid;place-items:center;height:clamp(165px,19vw,240px);overflow:hidden;border:1px solid var(--line);border-radius:.4rem;}
+.lab-cards article{min-width:0;}.lab-cards .image{display:block;height:clamp(165px,19vw,240px);overflow:hidden;border:1px solid var(--line);border-radius:.4rem;}
 .image-field{background:#79936e;}.image-prints{background:#f1efe8;}.image-score{background:#f3eee3;}.image-routes,.image-jitter{background:#19372d;}
 .image img{width:100%;height:100%;object-fit:contain;}.image-field img{object-fit:cover;object-position:center 32%;}
 .lab-detail{padding-top:.8rem;}.lab-category{font-size:.85rem;color:var(--muted);}.lab-detail h3{margin:.25rem 0;font-size:clamp(1.4rem,2.1vw,2rem);}

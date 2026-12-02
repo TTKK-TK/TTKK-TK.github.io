@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>山地采样卡 · TTKK-TK</title>
+    <meta name="description" content="在同一块山地上取一格，看看雨往哪里走、版画印到哪一层、乐谱弹出哪个音。"><link rel="icon" href="/mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/atlas/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/atlas/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/atlas/en/"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/atlas/atlas.css"></head>
+    <body><a href="#main" class="skip">跳到样点</a><header class="mast"><div class="shell bar"><a class="brand" href="/"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/lab/">实验室</a><a id="lang" class="language" hreflang="en" href="/atlas/en/">English</a></nav></div></header>
+    <main class="shell atlas" id="main"><div class="heading"><h1>山地采样卡<span>.</span></h1><p>在同一块山地上取一格，看看雨往哪里走、版画印到哪一层、乐谱弹出哪个音。</p></div>
+    <div class="sample-controls" id="controls" hidden><label>采样剖面<select id="line"><option value="ridge">横过山脊</option><option value="meridian">穿过主峰</option><option value="ascent">西南至东北</option><option value="descent">西北至东南</option></select></label>
+    <label class="range">采样点 <output id="number" for="point">10 / 16</output><input type="range" id="point" min="1" max="16" value="10"></label>
+    <div><button id="prev" type="button">前一格</button> <button id="next" type="button">后一格</button></div></div>
+    <div class="sample-layout"><figure><div id="map"><img src="/atlas/default-map.svg" width="600" height="600" alt="空心点沿采样剖面排列。橙点是当前格，浅色线通向方形出口。"></div><figcaption>空心点沿采样剖面排列。橙点是当前格，浅色线通向方形出口。</figcaption></figure>
+    <div class="values"><div class="place"><span>列、行</span><h2 id="coordinates">(35, 26)</h2></div>
+    <dl><div><dt>相对高程</dt><dd><strong id="height">95.87 / 100</strong><small>全图最低为 0，最高为 100。</small></dd></div>
+    <div><dt>水路</dt><dd><strong id="water">32 格 · 出口 (46, 57)</strong><a id="to-water" href="/field/?x=35&y=26">从这格追水路</a></dd></div>
+    <div><dt>版画</dt><dd><strong id="ink">13 / 13 层</strong><a id="to-print" href="/prints/?a=330&gap=3&ink=indigo">打开同层距印样</a></dd></div>
+    <div><dt>音符</dt><dd><strong id="pitch">C6 · 1046.50 Hz</strong><a id="to-music" href="/score/?line=ridge&scale=major&bpm=96&note=10">在四小节里听</a></dd></div></dl>
+    <button id="listen" class="listen" hidden type="button">单音试听</button><audio id="audition" aria-label="单音试听" controls preload="none" src="/atlas/audio/84.wav"></audio><p class="quiet-copy">单音使用统一力度，便于比较音高。</p></div></div>
+    <div class="take"><a class="primary" id="svg" href="/atlas/default-zh.svg" download>下载矢量采样卡</a><a id="json" href="/atlas/default.json" download>下载本格数据</a><button id="share" hidden>复制这格的链接</button></div><p id="status" role="status"></p><input id="address" readonly hidden aria-label="复制这格的链接">
+    <section class="meaning"><h2>这三个读数怎样对应</h2><p>水路沿填洼后的地形追踪到边界。版画按原始高程划分 13 层，乐谱把全图相对高度映射到 11 个五声音阶音高。节奏由乐句决定。</p><p>第 35 列、第 26 行离主峰向东只有两格。主峰的水往北走，这一格的水从南边离开。 <a href="?line=ridge&amp;note=10">打开默认样点</a></p></section></main><script type="module" src="/atlas/atlas.mjs"></script></body></html>
