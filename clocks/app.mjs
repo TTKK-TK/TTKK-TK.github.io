@@ -75,7 +75,7 @@ function details(){
   $('midpoint').textContent=j.range?t('交集中点 ','Joint midpoint ')+sign(j.range.midpoint2/2)+' ms · '+t('宽度 ','width ')+j.range.width+' ms':t('这些读数不容许一个共同的固定钟差。','No single fixed offset fits these readings.');
   $('certificate').textContent=j.range?t('下限来自第 '+j.lowAt+' 轮，上限来自第 '+j.highAt+' 轮。','Round '+j.lowAt+' supplies the lower bound; round '+j.highAt+' supplies the upper bound.'):
     t('第 '+j.lowAt+' 轮下限 '+sign(j.low)+' ms，高于第 '+j.highAt+' 轮上限 '+sign(j.high)+' ms。','Round '+j.lowAt+' lower bound '+sign(j.low)+' ms exceeds round '+j.highAt+' upper bound '+sign(j.high)+' ms.');
-  $('truth-summary').hidden=!c.reveal;
+  $('truth-summary').hidden=!c.reveal;$('truth-key').hidden=!c.reveal;
   const observedBias=one.range.midpoint2/2-c.offset;
   $('truth-summary').textContent=t('真实钟差 ','True offset ')+sign(c.offset)+' ms · '+t('第 '+c.round+' 轮中点误差 ','round '+c.round+' midpoint error ')+sign(observedBias)+' ms'+
     (j.range?t(' · 交集中点误差 ',' · joint midpoint error ')+sign(j.range.midpoint2/2-c.offset)+' ms':'')+
