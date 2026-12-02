@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>写制作日志 · 本机网站编辑器</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/__studio/style.css"></head><body>
+<header class="mast"><div class="shell bar"><span class="brand"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</span><a href="/log/" target="_blank" rel="noopener">打开本机日志页</a></div></header>
+<main class="shell studio"><nav class="workspace-tabs" aria-label="本机编辑器"><a href="/__studio/">个人介绍</a><a href="/__studio/log/" aria-current="page">写制作日志</a></nav>
+<div class="intro"><h1>写制作日志<span>.</span></h1><p>把一项改动写给读者看。选定的文件会链接到当时的版本；保存后，两种语言的日志页都会更新在这台电脑上。</p></div>
+<div class="desk"><div><label>要编辑的记录<select id="entry"><option value="">新增一条日志</option></select></label>
+<section id="lookup" class="group"><h2>先找当时的版本</h2><label>GitHub 提交链接<input type="url" id="commit-url" autocomplete="off" spellcheck="false" placeholder="https://github.com/TTKK-TK/仓库名/commit/完整SHA"></label>
+<p class="hint">在 GitHub 仓库打开 Commits，点进某一次提交，复制浏览器地址。先从同一工作区的本机仓库核对。</p>
+<div class="controls"><button id="local" type="button">从本机核对</button><button id="public" type="button">从 GitHub 读取公开提交</button></div><p class="hint">第二个按钮会匿名读取 GitHub 上的公开记录；随后打开目录也从同一公开来源读取。</p></section>
+<p id="lookup-status" role="status"></p><section id="evidence-box" class="evidence-box" hidden><h2>本条依据</h2><p id="metadata"></p><p id="file-current"></p></section>
+<section id="picker" class="group" hidden><h2>选择依据文件</h2><div class="breadcrumb"><button id="up" type="button">上一级</button><span id="directory"></span></div>
+<label>进入子目录<select id="folders"></select></label><label>当前目录的文件<select id="files"></select></label></section>
+<form id="draft"><div class="group"><h2>简体中文</h2><label>中文标题<input id="zh-title" required></label><label>中文短文<textarea id="zh-body" rows="3" required></textarea></label></div>
+<div class="group"><h2>English</h2><label>英文标题<input id="en-title" lang="en" required></label><label>英文短文<textarea id="en-body" lang="en" rows="3" required></textarea></label></div>
+<div class="controls"><button type="submit" id="save" class="primary" disabled>保存到本机</button></div><p id="status" role="status">填好两种文字后可预览和保存。</p></form>
+<section id="conflict" class="conflict" hidden><h2>磁盘已有改动</h2><p>你的草稿还在上方。对照其他窗口保存的内容，再决定是否使用这份草稿。</p><pre id="disk-version"></pre><button type="button" id="resolve">保留草稿，按最新版本预览</button></section>
+</div><section class="log-preview"><h2>日志页预览</h2><label>预览语言<select id="language"><option value="zh">简体中文</option><option value="en">English</option></select></label>
+<iframe title="制作日志本地预览" sandbox="allow-same-origin" id="preview"></iframe><p class="hint">保存之后，可在 GitHub Desktop 中自己检查、提交和推送。</p></section></div></main>
+<script type="application/json" id="config">__CONFIG__</script><script type="module" src="/__studio/log.mjs"></script></body></html>

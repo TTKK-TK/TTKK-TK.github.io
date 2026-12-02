@@ -2,15 +2,20 @@ import {createServer} from 'node:http';
 import {randomBytes} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {fieldLimits,validateProfile} from './profile.mjs';
 import {renderPersonal} from './personal.mjs';
 import {serveSite} from './serve.mjs';
 import {saveProfile,snapshot} from './studio/files.mjs';
+import {logLimits,logState,applyDraft,saveLog} from './studio/log-files.mjs';
+import {proofStore} from './studio/proofs.mjs';
+import {renderLogbook} from './logbook.mjs';
 
 const checkout=fileURLToPath(new URL('../',import.meta.url));
 const resources={
   '/__studio/app.mjs':['app.mjs','text/javascript'],
+  '/__studio/log.mjs':['log.mjs','text/javascript'],
   '/__studio/style.css':['style.css','text/css'],
 };
 const maxBytes=64000;
@@ -29,14 +34,23 @@ async function jsonBody(req) {
   try {return JSON.parse(Buffer.concat(parts).toString('utf8'));}
   catch {throw Object.assign(Error('内容格式不正确，请重新读取。'),{status:400});}
 }
-export function createStudio(root=checkout) {
+export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
   const key=randomBytes(24).toString('hex');
+  const proofs=proofStore(root,fetcher);
+  const logOps=['state','inspect-local','inspect-public','list','preview','save'].map(s=>'/__studio/log/'+s);
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     const origin='http://'+host;
     if(req.headers.host!==host){reply(res,403,'text/plain','请使用启动窗口中的本机地址。');return;}
     const path=new URL(req.url,origin).pathname;
-    if(!path.startsWith('/__studio')){await serveSite(req,res);return;}
+    if(!path.startsWith('/__studio')){
+      if(req.method==='GET'&&(path==='/log/'||path==='/log/en/')){
+        try{reply(res,200,'text/html',await readFile(join(root,path==='/log/'?'log/index.html':'log/en/index.html')));}
+        catch{reply(res,404,'text/plain','没有找到本机日志页。');}
+        return;
+      }
+      await serveSite(req,res);return;
+    }
     try{
       if(req.method==='GET' && path==='/__studio/'){
         const {profile,revision}=await snapshot(root);
@@ -48,13 +62,30 @@ export function createStudio(root=checkout) {
         const [file,type]=resources[path];
         reply(res,200,type,await readFile(new URL('./studio/'+file,import.meta.url)));return;
       }
-      if(req.method!=='POST'||!['/__studio/preview','/__studio/save'].includes(path)){
+      if(req.method==='GET'&&path==='/__studio/log/'){
+        const state=await logState(root),template=await readFile(new URL('./studio/log.html',import.meta.url),'utf8');
+        const value=JSON.stringify({key,...state,limits:logLimits}).replaceAll('<','\\u003c');
+        reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
+      }
+      if(req.method!=='POST'||!['/__studio/preview','/__studio/save',...logOps].includes(path)){
         reply(res,404,'text/plain','没有这个编辑入口。');return;
       }
       if(req.headers.origin!==origin || req.headers['x-studio-key']!==key || req.headers['content-type']?.split(';')[0] !=='application/json'){
         reply(res,403,'application/json',JSON.stringify({message:'请在当前编辑器窗口中保存。'}));return;
       }
       const payload=await jsonBody(req);
+      if(logOps.includes(path)){
+        const op=path.split('/').at(-1),send=data=>reply(res,200,'application/json',JSON.stringify(data));
+        if(op==='state'){send(await logState(root));return;}
+        if(op==='inspect-local'||op==='inspect-public'){send(await proofs.inspect(payload?.url,op==='inspect-local'?'local':'github'));return;}
+        if(op==='list'){send(await proofs.list(payload?.token,payload?.directory));return;}
+        if(op==='preview'){
+          const entries=applyDraft((await logState(root)).entries,payload?.draft,proofs),lang=payload.locale==='en'?'en':'zh';
+          const base=origin+(lang==='en'?'/log/en/':'/log/');
+          reply(res,200,'text/html',renderLogbook(lang,entries).replace('<head>','<head><base href="'+base+'">'));return;
+        }
+        send(await saveLog(root,payload?.draft,payload?.revision,proofs));return;
+      }
       let profile;
       try{profile=validateProfile(payload?.profile);}catch(e){throw Object.assign(e,{status:400});}
       if(path==='/__studio/preview'){

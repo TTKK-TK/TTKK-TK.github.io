@@ -1,18 +1,27 @@
 import {readFileSync} from 'node:fs';
 
 const origin='https://ttkk-tk.github.io';
-const records=JSON.parse(readFileSync(new URL('../data/logbook.json',import.meta.url),'utf8'));
+const source=new URL('../data/logbook.json',import.meta.url);
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const seen=new Set();
-for(const entry of records) {
-  if(!/^\w[\w.-]+$/.test(entry.repo)||! /^[a-f0-9]{40}$/.test(entry.sha)||seen.has(entry.sha)) throw Error('Invalid logbook commit');
-  if(!/^[\w./-]+$/.test(entry.file)||entry.file.split('/').some(s=>s==='..'||s==='')) throw Error('Invalid logbook path');
-  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(entry.date)||!Number.isFinite(Date.parse(entry.date))) throw Error('Invalid logbook date');
-  if(!['zh','en'].every(lang=>Array.isArray(entry[lang])&&entry[lang].length===2&&entry[lang].every(s=>typeof s==='string'&&s.trim()))) throw Error('Incomplete bilingual logbook entry');
-  seen.add(entry.sha);
+export function safeLogPath(path){
+  return typeof path==='string'&&path.length>0&&path.length<=4096&&!/[\\\x00-\x1f\x7f]/.test(path)&&path.split('/').every(s=>s&&s!=='.'&&s!=='..'&&s.toLowerCase()!=='.git');
+}
+export function validateLogbook(records){
+  if(!Array.isArray(records))throw Error('Invalid logbook data');
+  const seen=new Set();
+  for(const entry of records) {
+    if(typeof entry?.repo!=='string'||!/^\w[\w.-]+$/.test(entry.repo)||! /^[a-f0-9]{40}$/.test(entry.sha)||seen.has(entry.sha)) throw Error('Invalid logbook commit');
+    if(!safeLogPath(entry.file))throw Error('Invalid logbook path');
+    if(entry.author!==undefined&&(typeof entry.author!=='string'||!entry.author.trim()||/[\x00-\x1f\x7f]/.test(entry.author)))throw Error('Invalid Git author');
+    if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(entry.date)||!Number.isFinite(Date.parse(entry.date))) throw Error('Invalid logbook date');
+    if(!['zh','en'].every(lang=>Array.isArray(entry[lang])&&entry[lang].length===2&&entry[lang].every(s=>typeof s==='string'&&s.trim()))) throw Error('Incomplete bilingual logbook entry');
+    seen.add(entry.sha);
+  }
+  return records;
 }
 
-export function renderLogbook(lang) {
+export function renderLogbook(lang,input=JSON.parse(readFileSync(source,'utf8'))) {
+  const records=validateLogbook(input);
   const en=lang==='en';
   const t=en?{title:'Build log',intro:'Open the file from the day a tool changed, alongside the commit that changed it.',code:'Open the file',revision:'Commit',home:'Homepage',other:'中文',tz:'Times in UTC+8',self:'Link to entry'}:
     {title:'制作日志',intro:'顺着一次改动，查看当时的文件和对应的提交。',code:'查看当时的文件',revision:'提交',home:'个人主页',other:'English',tz:'北京时间',self:'此条链接'};
@@ -25,7 +34,7 @@ export function renderLogbook(lang) {
   const sections=[...groups].map(([day,entries])=>`<section class="log-day"><h2><time datetime="${day}">${day}</time></h2><ol>${entries.map(e=>{
     const base='https://github.com/TTKK-TK/'+e.repo;
     const id='entry-'+e.sha.slice(0,7);
-    return `<li id="${id}"><div class="log-meta"><time datetime="${e.date}">${e.date.slice(11,16)}</time><span>${escape(e.repo)}</span></div><h3><a href="#${id}" title="${t.self}">${escape(e[lang][0])}</a></h3><p>${escape(e[lang][1])}</p><div class="log-links"><a href="${base}/blob/${e.sha}/${e.file}">${t.code}</a><a href="${base}/commit/${e.sha}">${t.revision} <code>${e.sha.slice(0,7)}</code></a></div></li>`;
+    return `<li id="${id}"><div class="log-meta"><time datetime="${e.date}">${e.date.slice(11,16)}</time><span>${escape(e.repo)}</span>${e.author?'<span>'+escape(e.author)+'</span>':''}</div><h3><a href="#${id}" title="${t.self}">${escape(e[lang][0])}</a></h3><p>${escape(e[lang][1])}</p><div class="log-links"><a href="${base}/blob/${e.sha}/${e.file.split('/').map(encodeURIComponent).join('/')}">${t.code}</a><a href="${base}/commit/${e.sha}">${t.revision} <code>${e.sha.slice(0,7)}</code></a></div></li>`;
   }).join('\n')}</ol></section>`).join('\n');
   const home=en?'/en/':'/';
   return `<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
