@@ -13,3 +13,11 @@ header{border-bottom:1px solid var(--rule)}header nav,header nav div,.brand,.her
 .case-share button{border:1px solid #9bb099;background:#eef4e9;border-radius:.24rem;padding:.32rem .55rem}
 .case-share input{width:100%;font:inherit}.case-share [role=status]{flex-basis:100%;color:var(--muted)}
 @media(min-width:751px) and (max-width:1049px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){
+  header nav{height:auto;min-height:64px;flex-wrap:wrap;gap:.4rem .8rem;padding-block:.5rem}
+  header nav div{flex-wrap:wrap;gap:.4rem .7rem}
+  .hero h1,.tabs strong,.case-head h2{overflow-wrap:anywhere}
+  .case-head,.readout-head,.row{flex-wrap:wrap;gap:.35rem .65rem}
+  #inputs,.config,.readout,.work>*{min-width:0}
+  #fields select{max-width:100%}
+}
