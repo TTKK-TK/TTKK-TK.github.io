@@ -1,9 +1,11 @@
 const oldProject =
   /^#project-(BasinSketch|SlotMosaic|ToneWeft|FrameQuarry|QueueWeave|FolioDelta|BranchGlass|TraceTrellis)$/;
+const ownerBookmarks=new Set((document.querySelector('[data-owner-bookmarks]')?.dataset.ownerBookmarks||'').split(' ').filter(Boolean));
 function restoreProjectLink() {
-  const hash = location.hash;
-  if (oldProject.test(hash) && !document.getElementById(hash.slice(1))) {
-    location.replace(new URL('work/' + hash, location.href));
+  let hash;try{hash=decodeURIComponent(location.hash);}catch{return;}
+  const known=oldProject.test(hash)||(hash.startsWith('#project-owner-')&&ownerBookmarks.has(hash.slice(9)));
+  if (known && !document.getElementById(hash.slice(1))) {
+    location.replace(new URL('work/' + location.hash, location.href));
   }
 }
 restoreProjectLink();

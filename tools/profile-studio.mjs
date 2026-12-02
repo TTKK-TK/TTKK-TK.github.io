@@ -146,7 +146,7 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
       reply(res,200,'application/json',JSON.stringify({revision}));
     }catch(error){
       const status=error.status||500;
-      reply(res,status,'application/json',JSON.stringify({message:status===500?'本机文件暂时无法读取或保存。':error.message}));
+      reply(res,status,'application/json',JSON.stringify({message:status===500?'本机文件暂时无法读取或保存。':error.message,code:error.publicCode}));
     }
   });
   return server;

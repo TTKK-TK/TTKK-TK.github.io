@@ -5,14 +5,23 @@ const get = id=>document.getElementById(id);
 const inputs=[...document.querySelectorAll('.choices input')];
 const alternate=get('other').getAttribute('href');
 const limit=6;
-let selected=[], step=null;
+let selected=[], step=null,missingTarget=false;
+const unavailable=document.createElement('p');
+unavailable.id='unavailable-project';unavailable.setAttribute('role','status');unavailable.hidden=true;
+unavailable.textContent=document.documentElement.lang==='en'
+  ? 'The project at this position is unavailable. Choose an available project to start the presentation.'
+  : '这个展示位置的作品已不可用。可以从清单里仍可用的作品重新开始。';
+get('heading').append(unavailable);
 const updateTakeaway=mountTakeaway(document.documentElement.lang==='en'?'en':'zh');
 
 function readLocation(){
   const query=new URLSearchParams(location.search);
-  selected=query.has('pick') ? [...new Set(query.get('pick').split(',').filter(id=>byId.has(id)))].slice(0,limit) : [...defaults];
+  const requested=query.has('pick')?query.get('pick').split(','):[...defaults];
+  selected=[...new Set(requested.filter(id=>byId.has(id)))].slice(0,limit);
   const number=Number(query.get('step'));
-  step=selected.length && Number.isInteger(number) && number>0 ? Math.min(selected.length,number)-1 : null;
+  const target=requested.length&&Number.isInteger(number)&&number>0?requested[Math.min(number,requested.length)-1]:null;
+  const position=selected.indexOf(target);missingTarget=target!==null&&position<0;
+  step=position<0?null:position;
 }
 function urlFor(path,active){
   const url=new URL(path,location.origin);
@@ -36,13 +45,13 @@ function clearMessage(){
   document.querySelector('.share-fallback').hidden=true;
 }
 function updateSelection(next, focus){
-  selected=next; step=null;
+  selected=next; step=null;missingTarget=false;
   writeLocation();
   paint();
   if(focus) focus();
 }
 function selectPosition(next,focus=true){
-  step=next;
+  step=next;missingTarget=false;
   writeLocation(true);
   paint();
   if(focus){
@@ -114,7 +123,9 @@ function drawViewer(){
 }
 function paint(){
   clearMessage();
-  get('other').href=urlFor(alternate,step).href;
+  const other=urlFor(alternate,step);
+  if(missingTarget)other.search=location.search;
+  get('other').href=other.href;unavailable.hidden=!missingTarget;
   get('editor').hidden=step!==null;get('heading').hidden=step!==null;
   get('viewer').hidden=step===null;
   if(step===null) drawEditor(); else drawViewer();

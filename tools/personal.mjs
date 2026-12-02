@@ -1,7 +1,7 @@
 import { projects } from '../data/projects.mjs';
 import { field, labs, notes } from '../data/personal-pages.mjs';
 import { htmlProfile, loadProfile } from './profile.mjs';
-import { loadOwnerProjects,ownerProjectViews } from './owner-projects.mjs';
+import { loadOwnerProjects,ownerProjectID,ownerProjectViews } from './owner-projects.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const profile = 'https://github.com/TTKK-TK';
@@ -137,6 +137,9 @@ export function renderFeatured(locale,ids,records){
 }
 export function renderPersonal(locale, profileData = loadProfile(), ownerRecords = loadOwnerProjects()) {
   const {ids}=resolveFeatured(profileData.featured,featuredCatalog(ownerRecords));
+  const bookmarkData=ownerRecords.length?' data-owner-bookmarks="'+esc(ownerRecords.map(ownerProjectID).join(' '))+'"':'';
+  const unfeatured=ownerProjectViews(locale,ownerRecords).filter(p=>!ids.includes(p.id));
+  const fallbackLinks=unfeatured.length?'<noscript><ul style="overflow-wrap:anywhere">'+unfeatured.map(p=>'<li><a id="project-'+esc(p.id)+'" href="work/#project-'+esc(p.id)+'">'+esc(p.title)+'</a></li>').join('')+'</ul></noscript>':'';
   const t = { ...words[locale], ...htmlProfile(profileData, locale) };
   const en = locale === 'en';
   const root = en ? '../' : './';
@@ -199,7 +202,7 @@ export function renderPersonal(locale, profileData = loadProfile(), ownerRecords
     <span class="sr" id="terrain-help">${t.drag}</span></figure>
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="${root}show/${en ? 'en/' : ''}">${en ? 'Build a showcase' : '自选展示清单'}</a><a class="all" href="work/">${t.all}</a></div></div>
-  <div class="cards">${renderFeatured(locale,ids,ownerRecords)}</div></section>
+  <div class="cards"${bookmarkData}>${renderFeatured(locale,ids,ownerRecords)}</div>${fallbackLinks}</section>
   <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="/bench/${en ? 'en/' : ''}">${en ? 'Run the checks' : '亲手复算'}</a><a class="all" href="/lab/${en ? 'en/' : ''}">${en ? 'All experiments' : '全部实验'}</a></div></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
     <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Choose notes for offline reading' : '选手记，断网读'}</a></div></div>

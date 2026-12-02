@@ -37,15 +37,15 @@ document.querySelector('#reset').addEventListener('click', () => {
   show();
   query.focus();
 });
-// A verification-row link must still work when its project is filtered out.
-for (const anchor of document.querySelectorAll('#verification a[href^="#project-"]')) {
-  anchor.addEventListener('click', () => {
-    const card = document.getElementById(anchor.hash.slice(1));
-    if (card?.hidden) {
-      current = 'all';
-      query.value = '';
-      show();
-    }
-  });
+function revealProject(hash){
+  let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+  const card=document.getElementById(id);
+  if(!card?.matches('.project[hidden]'))return;
+  current='all';query.value='';show();card.scrollIntoView();
 }
+// Clear a restrictive filter only when it hides the specific bookmarked project.
+for (const anchor of document.querySelectorAll('#verification a[href^="#project-"]')) {
+  anchor.addEventListener('click',()=>revealProject(anchor.hash));
+}
+window.addEventListener('hashchange',()=>revealProject(location.hash));
 show();

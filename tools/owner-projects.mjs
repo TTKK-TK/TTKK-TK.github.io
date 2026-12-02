@@ -13,6 +13,15 @@ export function repositoryURL(value){
   return {owner,repo,source:'https://github.com/'+owner+'/'+repo,
     id:'owner-'+(owner.toLowerCase()==='ttkk-tk'?repo.toLowerCase():owner.toLowerCase()+'~'+repo.toLowerCase())};
 }
+// A project's address on this site belongs to the work, even if its Git repository moves.
+export function ownerProjectID(record){return record.permalink??repositoryURL(record.source).id;}
+function validPermalink(value){
+  if(typeof value!=='string'||!value.startsWith('owner-')||value.length>146)return false;
+  const parts=value.slice(6).split('~');
+  if(parts.length>2)return false;
+  const [owner,repo]=parts.length===2?parts:['TTKK-TK',parts[0]];
+  try{return repositoryURL('https://github.com/'+owner+'/'+repo).id===value;}catch{return false;}
+}
 export function optionalPublicURL(value){
   if(value===undefined||value===null||value==='')return null;
   if(typeof value!=='string'||value.length>2048||/[\s\x00-\x1f\x7f\\]/.test(value))throw Error('演示与验证链接请使用公开 HTTPS 网址。');
@@ -34,6 +43,10 @@ export function ownerRecord(input){
   const cover=input.cover??null;
   if(cover!==null&&(typeof cover!=='string'||!/^\/assets\/owner-projects\/[a-f0-9]{64}\.png$/.test(cover)))throw Error('请使用本机编辑器选取的项目封面。');
   const result={source:ref.source,demo:optionalPublicURL(input.demo),verification:optionalPublicURL(input.verification),cover};
+  if(Object.hasOwn(input,'permalink')){
+    if(!validPermalink(input.permalink))throw Error('项目的永久链接标识格式无效。');
+    result.permalink=input.permalink;
+  }
   for(const lang of ['zh','en']){
     const info=input[lang]||{},tags=info.tags??[];
     if(!Array.isArray(tags)||tags.length>ownerLimits.tags)throw Error('每种语言最多可填 12 个标签。');
@@ -45,8 +58,12 @@ export function ownerRecord(input){
 export function validateOwnerProjects(input){
   if(!Array.isArray(input))throw Error('个人项目数据格式无效。');
   const seen=new Set();return input.map(raw=>{
-    const record=ownerRecord(raw),{id}=repositoryURL(record.source);if(seen.has(id))throw Error('这份清单里已经有同一个 GitHub 仓库。');
-    seen.add(id);return record;
+    const record=ownerRecord(raw);
+    for(const id of new Set([repositoryURL(record.source).id,ownerProjectID(record)])){
+      if(seen.has(id))throw Error('这个仓库地址或永久链接已属于清单里的另一件作品。');
+      seen.add(id);
+    }
+    return record;
   });
 }
 export function loadOwnerProjects(file=new URL('../data/owner-projects.json',import.meta.url)){
@@ -55,7 +72,7 @@ export function loadOwnerProjects(file=new URL('../data/owner-projects.json',imp
 export function ownerProjectViews(lang,records=loadOwnerProjects()){
   const locale=lang==='en'?'en':'zh';
   return validateOwnerProjects(records).map(record=>{
-    const {id,owner,repo,source}=repositoryURL(record.source),info=record[locale];
+    const {owner,repo,source}=repositoryURL(record.source),id=ownerProjectID(record),info=record[locale];
     return {id,owner,repo,source,title:info.title,desc:info.desc,tech:info.tags.join(' · '),tags:info.tags,url:record.demo||source,
       demo:record.demo,verification:record.verification,image:record.cover||defaultOwnerCover,
       imageAlt:record.cover?(info.imageAlt||(locale==='en'?'Cover for '+info.title:info.title+'的项目封面')):(locale==='en'?'Typographic project cover':'文字式项目封面')};

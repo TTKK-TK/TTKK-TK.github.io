@@ -1,10 +1,10 @@
 const get=id=>document.getElementById(id),initial=JSON.parse(get('config').textContent);
 const headers={'X-Studio-Key':initial.key,'Content-Type':'application/json'};
-let disk=initial,editing='',cover=null,dirty=false,saving=false,uploading=false,preview=null,latest=null,conflictID='',timer=0,version=0,imageVersion=0,repoCheck=0;
+let disk=initial,editing='',cover=null,dirty=false,saving=false,uploading=false,preview=null,latest=null,timer=0,version=0,imageVersion=0,repoCheck=0;
 const textIds=['source','demo','verification','zh-title','zh-desc','zh-tags','zh-alt','en-title','en-desc','en-tags','en-alt'];
 async function post(op,value,type='application/json'){
   const reply=await fetch('/__studio/projects/'+op,{method:'POST',headers:{...headers,'Content-Type':type},body:type==='application/json'?JSON.stringify(value):value});
-  const data=await reply.json();if(!reply.ok)throw Object.assign(Error(data.message),{status:reply.status});return data;
+  const data=await reply.json();if(!reply.ok)throw Object.assign(Error(data.message),{status:reply.status,code:data.code});return data;
 }
 function draftRecord(){
   const data={source:get('source').value.trim(),demo:get('demo').value.trim(),verification:get('verification').value.trim(),cover};
@@ -95,26 +95,24 @@ get('cover-file').addEventListener('change',async e=>{
 });
 get('remove-cover').addEventListener('click',()=>{imageVersion++;uploading=false;cover=null;get('cover-file').value='';get('cover-status').textContent='已改用文字封面。';schedule();});
 async function compareDisk(id){
-  conflictID=id;
-  latest=await post('state',{});const target=latest.records.find(r=>latest.ids[r.source]===id||latest.ids[r.source]===editing);
+  latest=await post('state',{});const target=latest.records.find(r=>latest.ids[r.source]===(editing||id));
   get('disk-project').textContent=target?target.source+'\n'+target.zh.title+'\n'+target.zh.desc+'\n\n'+target.en.title+'\n'+target.en.desc:'磁盘上还没有这个仓库，其他项目会保留。';
   get('project-conflict').hidden=false;get('project-save').disabled=true;get('project-status').textContent='磁盘数据已变，输入框和封面选择仍保留。';
 }
 get('resolve-project').addEventListener('click',()=>{
   if(!latest)return;
-  const target=latest.records.find(r=>latest.ids[r.source]===editing)||latest.records.find(r=>latest.ids[r.source]===conflictID);
-  disk=latest;latest=null;editing=target?disk.ids[target.source]:'';get('project-conflict').hidden=true;populate();schedule();
+  disk=latest;latest=null;get('project-conflict').hidden=true;populate();schedule();
 });
 get('project-form').addEventListener('submit',async e=>{
   e.preventDefault();if(!preview||!dirty||saving||uploading||latest)return;
   const accepted=preview,id=accepted.id,draft={mode:editing?'edit':'new',id:editing,record:draftRecord()};
   saving=true;get('project-form').inert=true;get('project-entry').disabled=true;get('project-lang').disabled=true;
   try{
-    disk=await post('save',{draft,revision:disk.revision});enter(id);
+    disk=await post('save',{draft,revision:disk.revision});enter(disk.ids[accepted.source]);
     clearTimeout(timer);get('project-status').textContent='已保存到本机，中英作品目录、全站搜索和展示清单均已更新。';
     showCard(accepted,get('project-lang').value);
   }catch(err){
-    if(err.status===409){try{await compareDisk(id);}catch(retry){get('project-status').textContent=retry.message;}}
+    if(err.status===409&&err.code!=='project-link-conflict'){try{await compareDisk(id);}catch(retry){get('project-status').textContent=retry.message;}}
     else get('project-status').textContent=err.message;
   }finally{saving=false;get('project-form').inert=false;get('project-entry').disabled=false;get('project-lang').disabled=false;get('project-save').disabled=!dirty||!preview||Boolean(latest);}
 });

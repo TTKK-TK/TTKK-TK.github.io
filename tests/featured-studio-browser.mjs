@@ -31,7 +31,7 @@ try{
   assert.deepEqual(await cards.locator('h3').allTextContents(),[fixtureProject.en.title,'BasinSketch','ToneWeft']);
   assert.equal(await cards.first().locator('.card-links a').count(),1);
   assert.equal(await cards.first().locator('img').evaluate(im=>im.decode().then(()=>im.naturalWidth>0)),true);
-  assert.ok(!(await readFile(join(f.root,'index.html'),'utf8')).includes(fixtureProject.zh.title));
+  assert.ok(!(await readFile(join(f.root,'index.html'),'utf8')).includes('<article class="work-card" id="project-'+id+'"'));
   await page.locator('#save').click();await page.getByText('已保存，中英文首页已更新。',{exact:true}).waitFor();
   const publicTab=await context.newPage();
   for(const [path,lang] of [['/','zh'],['/en/','en']]){

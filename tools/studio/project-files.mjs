@@ -5,7 +5,7 @@ import {join,relative} from 'node:path';
 import {render} from '../build.mjs';
 import {renderFind} from '../find.mjs';
 import {renderShowcase} from '../showcase.mjs';
-import {ownerRecord,repositoryURL,validateOwnerProjects,ownerProjectViews,defaultOwnerCover} from '../owner-projects.mjs';
+import {ownerRecord,ownerProjectID,repositoryURL,validateOwnerProjects,ownerProjectViews,defaultOwnerCover} from '../owner-projects.mjs';
 import {homeLock,homePaths,snapshotFiles,writeSet} from './files.mjs';
 import {renderPersonal} from '../personal.mjs';
 import {problem} from './proofs.mjs';
@@ -48,19 +48,24 @@ export async function ownerState(root){
   const state=await snapshotFiles(root,editedPaths);return stateFor(parse(state.bytes),state.revision);
 }
 function stateFor(records,revision){
-  return {records,revision,ids:Object.fromEntries(records.map(r=>[r.source,repositoryURL(r.source).id]))};
+  return {records,revision,ids:Object.fromEntries(records.map(r=>[r.source,ownerProjectID(r)]))};
 }
+const linkConflict=message=>Object.assign(problem(409,message),{publicCode:'project-link-conflict'});
 export function updateOwner(records,draft){
   let incoming;try{incoming=ownerRecord(draft?.record);}catch(e){throw problem(400,e.message);}
-  const id=repositoryURL(incoming.source).id,index=records.findIndex(r=>repositoryURL(r.source).id===id);
+  // Only the previous disk record may supply a permanent link; never take it from a draft.
+  delete incoming.permalink;
+  const id=repositoryURL(incoming.source).id;
+  const index=records.findIndex(r=>repositoryURL(r.source).id===id||ownerProjectID(r)===id);
   if(draft.mode==='new'){
-    if(index>=0)throw problem(409,'这个仓库已有项目，请打开现有条目再修改。');
+    if(index>=0)throw linkConflict('这个仓库地址或永久链接已被现有作品使用。请更换地址，或从列表选择原作品。');
     return [...records,incoming];
   }
   if(draft.mode!=='edit'||typeof draft.id!=='string')throw problem(400,'项目编辑方式无效。');
-  const original=records.findIndex(r=>repositoryURL(r.source).id===draft.id);
+  const original=records.findIndex(r=>ownerProjectID(r)===draft.id);
   if(original<0)throw problem(409,'原项目已经移除或改名。请对照最新数据后再保存。');
-  if(index>=0&&index!==original)throw problem(409,'这个仓库地址已用于另一个项目。');
+  if(index>=0&&index!==original)throw linkConflict('这个仓库地址或永久链接已用于另一件作品，请更换仓库地址。');
+  if(id!==draft.id)incoming.permalink=draft.id;
   return records.map((r,i)=>i===original?incoming:r);
 }
 export function renderOwnerPages(records){
@@ -108,13 +113,9 @@ export async function saveOwner(root,draft,expected,images){
   let records;
   const revision=await writeSet(root,editedPaths,homeLock,expected,({bytes})=>{
     records=updateOwner(parse(bytes),draft);
-    const record=records.find(r=>repositoryURL(r.source).id===repositoryURL(draft.record.source).id);
-    let homes=bytes.slice(ownerPaths.length);
-    const profile=JSON.parse(homes[0]),nextId=repositoryURL(record.source).id;
-    if(Array.isArray(profile.featured)&&(profile.featured.includes(nextId)||profile.featured.includes(draft.id))){
-      if(draft.mode==='edit'&&nextId!==draft.id)profile.featured=profile.featured.map(id=>id===draft.id?nextId:id);
-      homes=[JSON.stringify(profile,null,2)+'\n',...['zh','en'].map(lang=>renderPersonal(lang,profile,records))];
-    }
+    const record=records.find(r=>r.source===repositoryURL(draft.record.source).source);
+    const profileBytes=bytes[ownerPaths.length],profile=JSON.parse(profileBytes);
+    const homes=[profileBytes,...['zh','en'].map(lang=>renderPersonal(lang,profile,records))];
     return {content:[JSON.stringify(records,null,2)+'\n',...renderOwnerPages(records),...homes],install:()=>images.install(record.cover)};
   });
   return stateFor(records,revision);
