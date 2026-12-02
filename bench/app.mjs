@@ -1,4 +1,5 @@
 import {ids,defaults,sources,edgeIds,terrainFixture,cleanInput,importInputs,exportRecord} from './cases.mjs';
+import {readSharedCase,caseURL} from './share.mjs';
 
 const $=id=>document.getElementById(id),en=document.documentElement.lang==='en',t=(zh,english)=>en?english:zh;
 const base=new URL('../',import.meta.url);
@@ -31,6 +32,8 @@ const rowNames={
 const labels={idle:t('尚未运行','Not run'),queued:t('已排队','Queued'),running:t('计算中','Running'),pass:t('通过','Pass'),difference:t('发现差异','Difference'),error:t('计算失败','Error'),canceled:t('已停止','Canceled')};
 const fields=$('fields'),saved={},inputs=structuredClone(defaults),status=Object.fromEntries(ids.map(id=>[id,'idle']));
 let selected='water',ready=false,busy=false,token=0,job=[],phase='',active=null,lastURL='';
+const linked=readSharedCase(location.search);
+if(linked){selected=linked.id;inputs[selected]=linked.input;}
 const make=(tag,content,klass)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;if(klass)el.className=klass;return el;};
 function configure(key,value){
   try{inputs[selected]=cleanInput(selected,{...inputs[selected],[key]:value});}
@@ -88,6 +91,14 @@ function conditionFields(){
 }
 function preview(){
   const id=selected,c=inputs[id],dest=new URL(meta[id].tool+'/'+(en?'en/':''),base);
+  const shared=caseURL(en?'en':'zh',id,c);
+  $('case-address').href=shared.href;
+  const alternate=document.querySelector('header .lang');
+  const localized=new URL(alternate.href);
+  localized.search=shared.search;
+  alternate.href=localized.href;
+  $('share-status').textContent='';
+  $('case-copy-fallback').hidden=true;
   if(id==='routes')dest.search=new URLSearchParams({from:c.from,to:c.to,off:c.closed.join(',')});
   if(id==='audio')dest.search=new URLSearchParams({net:c.profile,a:c.buffer});
   if(id==='print')dest.search=new URLSearchParams({a:c.angle,gap:c.gap,ink:c.ink});
@@ -183,6 +194,16 @@ function start(items){
   worker.postMessage({type:'start',token,ids:items,inputs});
 }
 $('all').addEventListener('click',()=>start(ids));$('one').addEventListener('click',()=>start([selected]));
+$('copy-case').addEventListener('click',async()=>{
+  const url=$('case-address').href;
+  try{
+    await navigator.clipboard.writeText(url);
+    $('share-status').textContent=t('已复制这组输入的公开链接。','Copied the public link to these inputs.');
+  }catch{
+    const field=$('case-copy-fallback');field.value=url;field.hidden=false;field.focus();field.select();
+    $('share-status').textContent=t('已选中网址，可以复制。','The address is selected for copying.');
+  }
+});
 $('cancel').addEventListener('click',()=>{worker.postMessage({type:'cancel',token});$('activity').textContent=t('正在停止…','Canceling…');});
 document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.case;conditionFields();refresh();}));
 $('download').addEventListener('click',()=>{

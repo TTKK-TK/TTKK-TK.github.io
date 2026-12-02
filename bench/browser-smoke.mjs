@@ -76,6 +76,17 @@ try{
   await p.waitForFunction(()=>document.querySelector('#file-status').textContent.includes('无法载入'));
   assert.equal(requested.length,count,'no further network requests while running, canceling, importing, and exporting');
   await context.setOffline(false);await p.locator('.lang').click();await p.waitForFunction(()=>!document.querySelector('#all').disabled);
+  assert.equal(new URL(p.url()).searchParams.get('case'),'routes');
+  assert.ok(await p.locator('[data-case=routes]').getAttribute('aria-pressed')==='true');
+  assert.equal(await p.locator('#state-routes').innerText(),'Not run');
+  assert.deepEqual(await p.locator('#fields input:checked').evaluateAll(nodes=>nodes.map(n=>n.value)),['EG','FG']);
+  const publicCase=await p.locator('#case-address').getAttribute('href');
+  assert.equal(new URL(publicCase).origin,'https://ttkk-tk.github.io');
+  if(engine==='chromium'){
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    await p.locator('#copy-case').click();
+    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),publicCase);
+  }
   await p.locator('#file').setInputFiles({name:'record.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(first))});
   await p.waitForFunction(()=>document.querySelector('#file-status').textContent.includes('Inputs loaded.'));
   await p.locator('[data-case=print]').click();await p.locator('#one').click();await p.waitForFunction(()=>document.querySelector('#state-print').textContent==='Pass'&&!document.querySelector('#one').disabled);

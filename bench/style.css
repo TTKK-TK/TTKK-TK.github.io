@@ -8,4 +8,8 @@ header{border-bottom:1px solid var(--rule)}header nav,header nav div,.brand,.her
 .computed{margin-top:.7rem;padding:.44rem .57rem;background:#edf3e8;border-left:3px solid #8da77b;color:#304b3b;font-size:.79rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .paste{grid-column:1/-1;color:var(--muted);font-size:.82rem}.paste summary{width:fit-content}.paste label,.paste textarea{display:block;margin:.3rem 0}.paste textarea{width:min(100%,34rem);font: .8rem/1.45 ui-monospace,monospace;border:1px solid var(--rule)}.paste button{border:1px solid #9bb099;border-radius:.24rem;background:#eef4e9;padding:.3rem .6rem}
 @media(min-width:1050px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.case-share{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;margin-top:.8rem;font-size:.83rem}
+.case-share a{text-decoration:underline;text-underline-offset:.2em}
+.case-share button{border:1px solid #9bb099;background:#eef4e9;border-radius:.24rem;padding:.32rem .55rem}
+.case-share input{width:100%;font:inherit}.case-share [role=status]{flex-basis:100%;color:var(--muted)}
 @media(min-width:751px) and (max-width:1049px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

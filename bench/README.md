@@ -19,6 +19,8 @@ The drainage reference permits ties between outlets; it checks admissibility wit
 
 A version-2 `ttkk-reproduction-bench` file stores the six inputs, completed cases, and each pair of measured and expected values. Version-1 reports reopen with their original four inputs and default settings for the two newer experiments. Importing restores the input settings. Replaying the cases calculates fresh results. Changing an input clears that case's previous result.
 
+Each case also has a public link to its current inputs. For example, [try the shifted fourth clock exchange](https://ttkk-tk.github.io/bench/en/?case=clocks&mode=fault). Opening a shared URL or switching languages restores the selected case and its settings. The visitor can then run a fresh comparison.
+
 Loading a JSON file or pasting its contents restores only validated inputs; the bench ignores previously claimed passes and differences and requires a new calculation. The paste option also works on browser ports whose network-offline mode disables file reads. Each case is bounded. Cancellation is cooperative at phase boundaries; the page remains interactive while the worker runs.
 
 ## Checks

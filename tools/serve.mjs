@@ -34,7 +34,7 @@ const publicPaths = [
   /^\/clocks\/(?:(?:en\/)?index\.html|style\.css|(?:app|model)\.mjs)$/,
   /^\/lab\/(?:(?:en\/)?index\.html|lab\.css)$/,
   /^\/score\/(?:(?:en\/)?index\.html|score\.css|(?:score|model|sound|view)\.mjs|assets\/(?:default\.(?:wav|mid)|cover\.webp|terrain\.png))$/,
-  /^\/bench\/(?:(?:en\/)?index\.html|style\.css|(?:app|worker|checks|reference|music-clock-reference|cases)\.mjs)$/,
+  /^\/bench\/(?:(?:en\/)?index\.html|style\.css|(?:app|worker|checks|reference|music-clock-reference|cases|share)\.mjs)$/,
   /^\/show\/(?:(?:en\/)?index\.html|show\.(?:css|mjs)|(?:takeaway|poster)\.mjs|vendor\/qrcode(?:\.mjs|-LICENSE\.txt))$/,
   /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/(?:default(?:-[ab]\.wav|\.csv)|(?:pulse|steady)-(?:15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100|105|110|115|120|125|130|135|140|145|150)\.wav))$/,
   /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,
