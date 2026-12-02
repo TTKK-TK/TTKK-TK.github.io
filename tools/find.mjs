@@ -1,5 +1,5 @@
 import {projects, categories} from '../data/projects.mjs';
-import {field, notes} from '../data/personal-pages.mjs';
+import {labs, notes} from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const labels = {
@@ -8,7 +8,7 @@ const labels = {
 };
 const sitePages = [
   {zh:['作品一页纸','浏览、打印或下载单页项目介绍 PDF。','/brief/'],en:['One-page portfolio','Read, print or download the illustrated project brief as a PDF.','/brief/en/']},
-  field, ...notes,
+  ...labs.map(lab=>lab.page), ...notes,
   {zh:['项目手记','从一次真实改动读懂一个项目。','/notes/'],en:['Project notes','A closer look at three changes in real projects.','/notes/en/']},
   {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
   {zh:['27 秒实操','看三段真实操作，配中文字幕。','/tour/'],en:['27-second tour','Watch three real workflows with Chinese captions.','/tour/']},

@@ -25,7 +25,7 @@ const types = {
 const publicPaths = [
   /^\/pocket\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|(?:app|note)\.mjs|sw\.js|(?:note|style)\.css|edition\.json)$/,
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp))$/,
-  /^\/prints\/(?:(?:en\/)?index\.html|style\.css|(?:app|plate|png)\.mjs|proof\.svg)$/,
+  /^\/prints\/(?:(?:en\/)?index\.html|style\.css|(?:app|plate|png|lettering)\.mjs|proof\.svg)$/,
   /^\/brief\/(?:(?:en\/)?(?:index\.html|TTKK-TK-Portfolio\.pdf)|brief\.css|print\.mjs|home-(?:zh|en)\.png)$/,
   /^\/(?:404\.html|sitemap\.xml|robots\.txt|assets\/not-found\.mjs)$/,
   /^\/find\/(?:(?:en\/)?index\.html|search\.(?:css|mjs))$/,

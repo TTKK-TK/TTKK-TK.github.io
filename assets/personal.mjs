@@ -7,6 +7,21 @@ function restoreProjectLink() {
 }
 restoreProjectLink();
 window.addEventListener('hashchange', restoreProjectLink);
+const menu = document.querySelector('.compact-menu');
+menu.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor) return;
+  menu.open = false;
+  const section = document.getElementById(anchor.hash.slice(1));
+  section.tabIndex = -1;
+  section.focus({ preventScroll:true });
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
 window.addEventListener('keydown', event => {
   if (!event.defaultPrevented && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
     event.preventDefault();

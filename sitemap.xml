@@ -71,6 +71,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/field/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/routes/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/routes/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/notes/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/"/>

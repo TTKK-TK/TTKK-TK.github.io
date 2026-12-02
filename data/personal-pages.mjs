@@ -2,6 +2,14 @@ export const field = {
   zh:['一滴水的旅行','在首页的山体上选一格，看看一滴水会走哪条路。','/field/'],
   en:['Follow a raindrop','Pick a point on the homepage terrain and trace the water to an outlet.','/field/en/'],
 };
+export const routes = {
+  zh:['两点之间','关闭一条链路，看看从 A 到 G 的消息会换哪条路。','/routes/'],
+  en:['Between two nodes','Close a link and see how a message gets from A to G.','/routes/en/'],
+};
+export const labs = [
+  {page:field,image:'lab-field.webp',alt:{zh:'从主峰走向北侧出口的白色水路',en:'A white drainage path from the peak to the northern outlet'},tag:{zh:'地形 · 汇流',en:'Terrain · Drainage'}},
+  {page:routes,image:'lab-routes.webp',alt:{zh:'七个节点之间的最短路，沿 A、B、D、E 到 G',en:'The shortest route crosses A, B, D and E to reach G'},tag:{zh:'网络 · 寻路',en:'Networks · Routing'}},
+];
 
 export const notes = [
   {repo:'BasinSketch',metric:'25',unit:{zh:'格',en:'cells'},

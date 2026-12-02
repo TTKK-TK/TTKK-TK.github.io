@@ -1,10 +1,10 @@
-import {field, notes} from '../data/personal-pages.mjs';
+import {labs, notes} from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const paired = [
   ['/', '/en/'], ['/work/', '/en/work/'], ['/find/', '/find/en/'], ['/brief/', '/brief/en/'],
   ['/checks/', '/checks/en/'], ['/download/', '/download/en/'],
-  [field.zh[2], field.en[2]], ['/notes/', '/notes/en/'],
+  ...labs.map(({page})=>[page.zh[2],page.en[2]]), ['/notes/', '/notes/en/'],
   ...notes.map(note => [note.zh[2], note.en[2]]),
 ];
 

@@ -1,5 +1,5 @@
 import { projects } from '../data/projects.mjs';
-import { field, notes } from '../data/personal-pages.mjs';
+import { field, labs, notes } from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const profile = 'https://github.com/TTKK-TK';
@@ -10,7 +10,7 @@ const words = {
     work: '作品', about: '关于我', language: 'English', home: '个人主页',
     greet: '你好，我是', role: '创意编程 / 开源工具',
     intro: '我把声音、地形和日常难题做成可以动手试的小工具。',
-    browse: '看我的作品', tour: '看 27 秒演示', selected: '精选作品', all: '全部 8 件作品',
+    browse: '看我的作品', tour: '看 27 秒演示', selected: '精选作品', all: '工具目录（8）',
     specimen: '地形习作', rotate: '旋转', reset: '复位', drag: '拖动可旋转，键盘可用左右键。',
     terrainAlt: '一块有山脊、河谷和岩层的合成地形',
     bioHead: '关于我', bio: '在 GitHub 上，你可以叫我 TTKK-TK。我喜欢追着一个小问题写程序。把山口挖低一点，雨水会换个出口吗？一间教室突然关门，哪几节课得挪？',
@@ -27,7 +27,7 @@ const words = {
     work: 'Work', about: 'About', language: '中文', home: 'Homepage',
     greet: 'Hello, I’m', role: 'Creative coding / Open source',
     intro: 'I build hands-on tools for exploring sound, terrain and everyday puzzles.',
-    browse: 'Explore my work', tour: 'Watch the 27s tour', selected: 'Selected work', all: 'All 8 projects',
+    browse: 'Explore my work', tour: 'Watch the 27s tour', selected: 'Selected work', all: 'Tool directory (8)',
     specimen: 'Terrain study', rotate: 'Rotate', reset: 'Reset', drag: 'Drag to rotate, or use the left and right arrow keys.',
     terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
     bioHead: 'About me', bio: 'I go by TTKK-TK on GitHub. A small question is usually where I start. If I lower a saddle, will rain find a different outlet? If a classroom closes, which lessons have to move?',
@@ -61,6 +61,11 @@ export function renderPersonal(locale) {
   const page = origin + (en ? '/en/' : '/');
   const journalPath = '/notes/' + (en ? 'en/' : '');
   const journal = en ? 'Project notes' : '项目手记';
+  const experiment = en ? 'Experiments' : '互动实验';
+  const menu = en ? 'Menu' : '导航';
+  const sections = [['projects',t.work],['experiments',en?'Lab':'实验'],['notes',en?'Notes':'手记'],['about',t.about]];
+  const sectionLinks = sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
+  const labRows = labs.map(({page,tag,image,alt})=>`<a class="lab-card" href="${page[locale][2]}"><div class="lab-image"><img loading="lazy" src="${root}assets/personal/${image}" alt="${alt[locale]}"></div><div class="lab-copy"><span>${tag[locale]}</span><h3>${page[locale][0]}</h3><p>${page[locale][1]}</p></div></a>`).join('\n');
   const person = {'@context':'https://schema.org','@type':'Person',name:'TTKK-TK',url:origin+'/',sameAs:[profile]};
   const noteRows = notes.map(note => `<li><a href="${note[locale][2]}"><span class="note-name">${note.repo}</span><strong>${note[locale][0]}</strong><span class="note-value">${note.metric} <small>${note.unit[locale]}</small></span></a></li>`).join('\n');
   return `<!doctype html>
@@ -74,7 +79,7 @@ export function renderPersonal(locale) {
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header class="mast"><div class="shell bar"><a class="brand" href="${en ? '../en/' : './'}" aria-label="TTKK-TK · ${t.home}"><img src="${root}mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
-  <nav aria-label="${en ? 'Main menu' : '主导航'}"><a href="#projects">${t.work}</a><a href="#about">${t.about}</a><a class="find" href="${root}find/${en ? 'en/' : ''}" title="${en ? 'Search the site' : '站内搜索'} (Ctrl / ⌘ K)" aria-label="${en ? 'Search the site' : '站内搜索'}" data-find><i class="magnifier" aria-hidden="true"></i></a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
+  <nav aria-label="${en ? 'Main menu' : '主导航'}"><div class="wide-links">${sectionLinks}</div><details class="compact-menu"><summary>${menu}</summary><div>${sectionLinks}</div></details><a class="find" href="${root}find/${en ? 'en/' : ''}" title="${en ? 'Search the site' : '站内搜索'} (Ctrl / ⌘ K)" aria-label="${en ? 'Search the site' : '站内搜索'}" data-find><i class="magnifier" aria-hidden="true"></i></a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
 </div></header>
 <main id="main">
   <section class="hero" aria-labelledby="identity"><div class="shell hero-layout">
@@ -90,6 +95,7 @@ export function renderPersonal(locale) {
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><a class="all" href="work/">${t.all}</a></div>
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
+  <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
     <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a></div>
     <ul>${noteRows}</ul></div></section>
