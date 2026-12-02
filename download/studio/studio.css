@@ -97,7 +97,12 @@
   display: block;
   font-weight: 620;
   margin: 0.85rem 0;
+  padding:.85rem;border:1px dashed #81977c;border-radius:.3rem;
 }
+#pick.drag-over{background:#dceacb;outline:2px solid #3a633e}
+#pick .drop-hint{display:block;margin-top:.35rem;font-weight:400}
+#chosen-archive,#replacement-files{overflow-wrap:anywhere}
+#replacement-files a{text-decoration:underline;text-underline-offset:.2em}
 #archive-file {
   display: block;
   font: inherit;
