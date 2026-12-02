@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { renderSocialHead } from '../social/meta.mjs';
+import { socialHeadFor } from '../social/sections.mjs';
 
 const site = 'https://ttkk-tk.github.io';
 const github = 'https://github.com/TTKK-TK/TTKK-TK.github.io';
@@ -96,7 +96,7 @@ export function renderTerrainStory(lang) {
     <noscript><p>${t('启用 JavaScript 可以在本机测量。前面的图表和原始读数可以直接查看。', 'Enable JavaScript to run a local comparison. The recorded charts and raw measurements above are available here.')}</p></noscript>
     <p id="status" role="status"></p><div id="result" hidden></div></section></article>`;
   return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · TTKK-TK</title><meta name="description" content="${desc}"><link rel="canonical" href="${site}${url}"><link rel="alternate" hreflang="zh-CN" href="${site}${dir}"><link rel="alternate" hreflang="en" href="${site}${dir}en/"><link rel="icon" href="/mark.svg">
-  ${renderSocialHead({ lang, title, description: desc, path: url, image: '/assets/personal/share-' + lang + '.jpg', alt: t('TTKK-TK 首页上的等高线山体', 'The contour relief on the TTKK-TK homepage') })}
+  ${socialHeadFor(dir, lang)}
   <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/log/terrain/story.css"></head><body><a class="skip" href="#main">${t('跳到正文', 'Skip to the study')}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${en ? 'en/' : ''}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/log/${en ? 'en/' : ''}">${t('制作日志', 'Build log')}</a><a class="language" href="${dir}${en ? '' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t('English', '中文')}</a></nav></div></header>
   <main id="main">${body}</main><script type="module" src="/log/terrain/story.mjs"></script></body></html>\n`;
 }

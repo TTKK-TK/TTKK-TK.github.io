@@ -19,7 +19,7 @@ export function socialHeadFor(path, lang) {
     title: title + " · TTKK-TK",
     description,
     alt,
-    type: "website",
+    type: section.type || "website",
     path: section.path + (lang === "en" ? "en/" : ""),
     image: "/social/cards/" + key + "-" + lang + ".jpg",
   });

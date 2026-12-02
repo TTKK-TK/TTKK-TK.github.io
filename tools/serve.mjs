@@ -28,7 +28,7 @@ const types = {
 const publicPaths = [
   /^\/assets\/owner-projects\/(?:project-cover|[a-f0-9]{64})\.png$/,
   /^\/code\/(?:(?:en\/)?index\.html|code\.css|navigation\.mjs)$/,
-  /^\/social\/cards\/(?:saddle|whistle|room|beats|reflog|self-time|figures|shift|lab|atlas|show|code|brief|bench|studio)-(?:zh|en)\.jpg$/,
+  /^\/social\/cards\/(?:saddle|whistle|room|beats|reflog|self-time|figures|shift|lab|atlas|show|code|brief|bench|studio|terrain-story)-(?:zh|en)\.jpg$/,
   /^\/download\/studio\/(?:(?:en\/)?index\.html|studio\.css|check-file\.mjs)$/,
   /^\/atlas\/(?:(?:en\/)?index\.html|atlas\.css|(?:atlas|model|copy|card)\.mjs|default-(?:map|zh|en)\.svg|default\.json|audio\/\d{2}\.wav)$/,
   /^\/clocks\/(?:(?:en\/)?index\.html|style\.css|(?:app|model)\.mjs)$/,

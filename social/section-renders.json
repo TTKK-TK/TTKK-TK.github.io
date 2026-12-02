@@ -87,6 +87,20 @@
       "sha256": "61e07dcb750f3c965805ce5e7fffd3656a41fcf582ba40bb9a20f13ee962fbdf"
     },
     {
+      "file": "terrain-story-zh.jpg",
+      "locale": "zh",
+      "path": "/log/terrain/",
+      "bytes": 70326,
+      "sha256": "62c880f37db0cc2c473a89552f1614e5fd5244ec86f8b4b04579c0898d733e3b"
+    },
+    {
+      "file": "terrain-story-en.jpg",
+      "locale": "en",
+      "path": "/log/terrain/en/",
+      "bytes": 77343,
+      "sha256": "81bfe1adba14cf3a28a312eefbfd21599caeb378635f2e812d3853631227637a"
+    },
+    {
       "file": "studio-zh.jpg",
       "locale": "zh",
       "path": "/download/studio/",

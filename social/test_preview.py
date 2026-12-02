@@ -147,13 +147,13 @@ class PreviewTests(unittest.TestCase):
                 sha256((ROOT / path).read_bytes()).hexdigest(), fingerprint
             )
 
-    def test_seven_section_pairs_are_static_and_have_their_own_jpegs(self):
+    def test_section_pairs_are_static_and_have_their_own_jpegs(self):
         catalog = json.loads((DIR / "sections.json").read_text(encoding="utf8"))
         manifest = json.loads((DIR / "section-renders.json").read_text(encoding="utf8"))
         records = {item["file"]: item for item in manifest["files"]}
-        self.assertEqual(len(catalog), 7)
-        self.assertEqual(len(records), 14)
-        self.assertEqual(len({item["sha256"] for item in records.values()}), 14)
+        self.assertEqual(len(catalog), 8)
+        self.assertEqual(len(records), len(catalog) * 2)
+        self.assertEqual(len({item["sha256"] for item in records.values()}), len(records))
         for key, section in catalog.items():
             for lang in ("zh", "en"):
                 with self.subTest(key=key, lang=lang):
@@ -165,7 +165,7 @@ class PreviewTests(unittest.TestCase):
                     picture = ORIGIN + "/social/cards/" + name
                     self.assertEqual(doc.canonical, ORIGIN + path)
                     self.assertEqual(doc.meta["og:url"], doc.canonical)
-                    self.assertEqual(doc.meta["og:type"], "website")
+                    self.assertEqual(doc.meta["og:type"], section.get("type", "website"))
                     self.assertEqual(doc.meta["og:locale"], "en_US" if lang == "en" else "zh_CN")
                     self.assertEqual(doc.meta["twitter:card"], "summary_large_image")
                     for tag in ["og:", "twitter:"]:

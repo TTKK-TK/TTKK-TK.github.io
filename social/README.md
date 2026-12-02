@@ -52,11 +52,13 @@ const html = renderSocialHead({
 
 Insert the returned markup into the static head at build time. The function escapes supplied text, makes canonical site addresses absolute and emits Open Graph, locale and Twitter large-image fields.
 
-## Seven site sections
+## Site sections and the terrain performance study
 
 The lab, terrain sample card, showcase, code walkthrough, one-page portfolio, reproduction bench and offline download page each have a Chinese and an English JPEG. Six page generators call `socialHeadFor(path, lang)` directly. The two hand-authored bench pages use `node social/build-head.mjs`. Ordinary page images and the Pocket cache use their own assets.
 
 The lab and showcase use the original covers. Atlas uses its actual default SVG and coordinates. The brief reproduces the committed one-page PDF in each language. The code card reads the pinned JavaScript excerpt and highlights its equal-cost predecessor. The bench draws all 25 actual input elevations and checks the center against both algorithms. The download card shows the first eight hexadecimal digits of each archive digest and a color bar for each byte. Its three [v1.0.0 fingerprints](https://github.com/TTKK-TK/TTKK-TK.github.io/blob/fa2579ad72eed6c08ec01ab86d36fc5225445eb2/data/personal-release.json) are labelled on the image.
+
+The terrain study adds a bilingual article card based on [the recorded benchmark](../tools/terrain-perf/sample-windows.json). Both horizontal bars use the same baseline of 244,608 triangle visits on a 57 × 57 grid at 39 levels. The shorter bar adds 6,272 index visits and 7,659 clip visits. The logged first-build and warmed-up timings are separate measurements in the article.
 
 ```sh
 node social/render-sections.mjs

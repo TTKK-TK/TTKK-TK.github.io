@@ -29,6 +29,12 @@
     "zh": ["亲手复算", "这片洼地要填多高？", "默认 5×5 高程样例的中央格从 0 填到 4。可改输入，比较原工具与另一种算法，再导出结果。", "默认 25 格原始高程。中央格高程为 0，溢水高度由产品算法及独立参照共同算得 4。"],
     "en": ["Reproduction bench", "How high does the basin fill?", "In the default 5×5 terrain, the center fills from 0 to 4. Change an input, compare two calculations and export the results.", "Actual 25-cell input elevation grid, with its central zero highlighted. The product and reference both give a spill level of four."]
   },
+  "terrain-story": {
+    "path": "/log/terrain/", "type": "article",
+    "art": "Homepage terrain poster and before/after triangle visits from tools/terrain-perf/sample-windows.json",
+    "zh": ["画同一座山", "57 × 57 的山体，39 层等高线", "同一份山体，三角形检查从 244,608 次变为 13,931 次，后者包含建索引的 6,272 次。文章提供逐次计时和可在本机运行的几何核对。", "真实山体图及两条同尺度计数条。旧实现检查 244,608 次，索引加裁切一共检查 13,931 次。"],
+    "en": ["Drawing one mountain", "A 57 × 57 grid, 39 contour levels", "Triangle visits for the same relief fell from 244,608 to 13,931, including 6,272 indexing visits. Explore the raw timings and check the geometry on your device.", "Actual terrain relief with two count bars on a common scale. The old process made 244,608 triangle visits. Indexing plus clipping used 13,931."]
+  },
   "studio": {
     "path": "/download/studio/", "art": "Original site terrain and SHA-256 bytes from published release records",
     "zh": ["整站离线演示版", "把个人网站带走", "下载 Windows、Linux 或 macOS 版本，在本机打开个人网站和八个项目工具。下载页可以核对 ZIP 的 SHA-256。", "真实首页地形及历史样例：v1.0.0 的 Windows、Linux 和 macOS 发行包摘要。"],

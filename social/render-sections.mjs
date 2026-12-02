@@ -62,9 +62,24 @@ main{position:relative;display:grid;grid-template-columns:445px 1fr;width:100%;h
 .water{height:100%;display:flex;align-items:center;justify-content:center;gap:21px;background:#1a392f;color:#ecf0ce}.water-grid{display:grid;grid-template-columns:repeat(5,65px);grid-template-rows:repeat(5,65px);gap:3px}.water-grid i{font-size:30px;font-style:normal;display:grid;place-items:center}
 .water-grid .center{outline:4px solid #de8350;outline-offset:-4px}.spill{display:grid;gap:7px;justify-items:start;max-width:123px;color:#c4d9ad;font-size:19px;line-height:1.13}.spill strong{font-size:100px;line-height:1;color:#fff3bd;letter-spacing:-.075em}
 .studio{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#1f3a31;color:#ebedd7}.studio>img{width:100%;height:100%;object-fit:cover}
+.terrain-work{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#dbe4cb}
+.terrain-work img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.visit-counts{background:#203b30;color:#f2f2d9;padding:13px 25px 22px;display:grid;gap:12px}
+.visit-counts header{display:flex;align-items:baseline;justify-content:space-between;gap:15px;font-size:20px}
+.visit-counts b{font-size:42px;line-height:1.1;letter-spacing:-.045em}
+.visit-counts i{display:block;margin-top:3px;height:6px;background:#d8ad79}
+.visit-counts div+div i{background:#b5ce85}
 .hashes{padding:9px 25px 15px}.hashes header{font-size:16px;letter-spacing:.06em;color:#cfdeac}.hashes div{display:grid;grid-template-columns:135px 1fr 107px;align-items:center;gap:13px;padding:7px 0;border-bottom:1px solid #536657;font-size:17px}.hashes div:last-child{border:0}.hashes span{display:flex;height:16px;gap:2px}.hashes i{flex:1}.hashes code{font:16px Latin;letter-spacing:.035em}
 `;
 const colors = {
+  "terrain-story": [
+    "#eff0df",
+    "#233c30",
+    "#536953",
+    "#bcc9b0",
+    "#de9d62",
+    "#dbe4cb",
+  ],
   lab: ["#edf0de", "#1c3b30", "#4b6353", "#c1cead", "#bfcf72", "#ced9be"],
   atlas: ["#e9edda", "#1f3b2b", "#446448", "#b6c2a7", "#ba6b3d", "#d2dfb9"],
   show: ["#213b32", "#f7f0d5", "#cfddc0", "#567062", "#dfbd74", "#314b3d"],
@@ -77,6 +92,37 @@ const suffix = (lang) => (lang === "en" ? "en/" : "");
 
 async function artwork(key, lang) {
   const en = lang === "en";
+  if (key === "terrain-story") {
+    const study = await record("tools/terrain-perf/sample-windows.json");
+    const { baseline, optimized } = study.counts;
+    const before = baseline.indexTriangles + baseline.clipVisits;
+    const after = optimized.indexTriangles + optimized.clipVisits;
+    assert.equal(study.size.triangles * study.size.waterlines, before);
+    assert.deepEqual([before, after], [244608, 13931]);
+    const rows = [
+      [en ? "Before · triangle visits" : "改动前 · 三角形检查", before],
+      [en ? "Index + clip visits" : "改动后 · 索引与裁切", after],
+    ];
+    const bars = rows
+      .map(
+        ([label, n]) =>
+          "<div><header>" +
+          label +
+          "<b>" +
+          n.toLocaleString("en-US") +
+          '</b></header><i style="width:' +
+          (100 * n) / before +
+          '%"></i></div>',
+      )
+      .join("");
+    return (
+      '<div class="terrain-work"><img src="' +
+      (await image("assets/personal/terrain-poster.webp")) +
+      '"><div class="visit-counts">' +
+      bars +
+      "</div></div>"
+    );
+  }
   if (key === "lab") {
     const files = [
       "lab-field",
@@ -245,7 +291,8 @@ async function artwork(key, lang) {
     '<div class="studio"><img src="' +
     (await image("assets/personal/terrain-poster.webp")) +
     '"><div class="hashes"><header>' +
-    (en ? "Historical sample · " : "历史样例 · ") + "SHA-256 · v" +
+    (en ? "Historical sample · " : "历史样例 · ") +
+    "SHA-256 · v" +
     release.version +
     "</header>" +
     rows +
