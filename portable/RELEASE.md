@@ -4,6 +4,8 @@
 
 From a clone of this repository, run these with Node.js 22 or later. The first command makes two anonymous GET requests per version to read its public Release record and its published `SHA256SUMS`. It checks the tag, publication status and website source. It also compares every uploaded asset's name, size and SHA-256 with the checksum list and the [release catalogue](../data/personal-release.json).
 
+When the catalogue records the exact UTC publication time, the command compares it to GitHub's `published_at` for that release.
+
 ```sh
 node portable/check-public.mjs
 node portable/check-public.mjs --bytes 1.2.0

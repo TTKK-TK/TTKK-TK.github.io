@@ -45,6 +45,9 @@ export async function checkVersion(entry, {scanBytes=false, request=fetch}={}) {
   assert.equal(release.draft,false,'Release is still a draft');
   assert.equal(release.prerelease,false,'Release is marked as a prerelease');
   assert.ok(Number.isFinite(Date.parse(release.published_at)),'Missing publication date');
+  if (entry.publishedAt !== undefined) {
+    assert.equal(release.published_at,entry.publishedAt,'Publication time differs from catalogue');
+  }
   assert.ok(release.body?.split(/\r?\n/).includes('Website source: ' + entry.siteCommit),'Website source differs from the catalogue');
 
   const manifest = await readPublic(download + 'SHA256SUMS',8 * 1024,true,request);

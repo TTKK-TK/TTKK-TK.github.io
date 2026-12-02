@@ -42,6 +42,7 @@ test('metadata only needs two anonymous GETs and full verification fetches three
   const f=fixture();
   assert.equal((await checkVersion(f.entry,{request:f.request})).manifest,sha256(f.bodies.SHA256SUMS));
   assert.equal(f.calls.length,2);
+  f.entry.publishedAt=f.release.published_at;
   const result=await checkVersion(f.entry,{request:f.request,scanBytes:true});
   assert.ok(result.scanBytes);
   assert.deepEqual(f.calls.slice(-3),f.entry.files.map(a=>download+filename(a.platform)));
@@ -55,6 +56,7 @@ test('rejects a changed catalogue digest, size, publication state, source or a m
     [f=>{f.release.prerelease=true;},/prerelease/],
     [f=>{f.release.tag_name='personal-v9.0.0';},/release tag/],
     [f=>{f.release.published_at=null;},/publication date/],
+    [f=>{f.entry.publishedAt='2026-12-02T20:27:01Z';},/Publication time differs/],
     [f=>{f.entry.siteCommit='b'.repeat(40);},/Website source/],
     [f=>{f.release.assets.pop();},/Expected values/],
     [f=>{f.release.assets[0].state='pending';},/uploaded/],
