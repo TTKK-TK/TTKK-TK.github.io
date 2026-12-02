@@ -4,6 +4,7 @@ The **Verify and release the portable personal site** workflow has two entry poi
 
 - To rehearse, choose **Run workflow** on the branch containing the reviewed packaging code. Paste the full 40-character website content SHA into `commit`. The content commit must be an ancestor of the packaging checkout, which must itself be in the history of `main`. A successful run leaves the checksums, all three ZIPs and the native test records available as Actions artifacts for seven days.
 - To publish, create a new annotated tag such as `personal-v1.0.0` on the reviewed packaging commit. Include a line `Site-Commit: FULL_40_CHARACTER_WEBSITE_SHA` in the annotation. The tag push runs the same checks. The publication job verifies both the tag object and its packaging commit again before making the GitHub Release public. Release notes identify the site and packaging revisions separately.
+- To recover a failed tag run, choose **Run workflow** on `main`. Enter the same `commit` and set `recover` to `personal-vX.Y.Z@FULL_40_CHARACTER_TAG_OBJECT`. The workflow fetches that annotated object into a separate local ref, checks its annotation, and rebuilds and tests using the code at the original tag. An empty `recover` remains a verification-only run. If an unrelated draft or public release already exists, this path stops before changing it.
 
 ## What the workflow actually runs
 

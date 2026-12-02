@@ -105,8 +105,14 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   delete process.env.GH_TOKEN;
   assert.ok(token,'The protected publication step needs its ephemeral GitHub token');
   assert.equal(process.env.GITHUB_REPOSITORY,repo);
-  assert.equal(process.env.GITHUB_EVENT_NAME,'push');
-  assert.equal(process.env.GITHUB_REF,'refs/tags/'+tag);
+  if (process.env.GITHUB_EVENT_NAME === 'push') {
+    assert.equal(process.env.GITHUB_REF,'refs/tags/'+tag);
+  } else {
+    assert.equal(process.env.GITHUB_EVENT_NAME,'workflow_dispatch');
+    assert.equal(process.env.GITHUB_REF,'refs/heads/main');
+    assert.equal(process.env.RECOVER,tag+'@'+object);
+    assert.equal(process.env.EXPECTED,commit);
+  }
   assert.match(tag,/^personal-v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
   sha(object); sha(commit); sha(toolsCommit);
   assert.equal(command('git',['rev-parse','HEAD']).trim(),toolsCommit);

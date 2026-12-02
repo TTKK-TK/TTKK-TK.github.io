@@ -3,8 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: Full 40-character website content commit to package (verification only)
+        description: Full 40-character website content commit to package
         required: true
+        type: string
+      recover:
+        description: To publish an existing annotated tag only, enter tag@40-character-tag-object. Leave empty for a rehearsal.
+        required: false
         type: string
   push:
     tags: ['personal-v*']
@@ -23,34 +27,55 @@ jobs:
       commit: ${{ steps.identity.outputs.commit }}
       tools_commit: ${{ steps.identity.outputs.tools_commit }}
       tag_object: ${{ steps.identity.outputs.tag_object }}
+      release_tag: ${{ steps.identity.outputs.release_tag }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false}
       - name: Match the selected commit and annotated tag
         id: identity
         shell: bash
         env:
           EXPECTED: ${{ inputs.commit }}
+          RECOVER: ${{ inputs.recover }}
         run: |
           set -euo pipefail
-          tools=$(git rev-parse 'HEAD^{commit}')
-          git merge-base --is-ancestor "$tools" refs/remotes/origin/main
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            commit="$EXPECTED"
-          else
-            [[ "$GITHUB_REF" =~ ^refs/tags/personal-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-            [[ "$(git cat-file -t "$GITHUB_REF")" == tag ]]
-            [[ "$(git rev-parse "$GITHUB_REF^{commit}")" == "$tools" ]]
-            mapfile -t entries < <(git for-each-ref --format='%(contents)' "$GITHUB_REF" | sed -nE 's/^Site-Commit: ([0-9a-f]{40})$/\1/p')
+          driver=$(git rev-parse 'HEAD^{commit}')
+          git merge-base --is-ancestor "$driver" refs/remotes/origin/main
+          tools="$driver"
+          commit="$EXPECTED"
+          tag=''
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tag="$GITHUB_REF_NAME"
+          elif [[ -n "$RECOVER" ]]; then
+            [[ "$GITHUB_REF" == refs/heads/main && "$RECOVER" =~ ^([^@]+)@([0-9a-f]{40})$ ]]
+            tag="${BASH_REMATCH[1]}"
+          fi
+          if [[ -n "$tag" ]]; then
+            [[ "$tag" =~ ^personal-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+            checked=refs/personal-release/validated
+            # Fetch the annotated object separately. A tag checkout can contain a peeled local tag ref.
+            git fetch --no-tags origin "refs/tags/$tag:$checked"
+            [[ "$(git cat-file -t "$checked")" == tag ]]
+            object=$(git rev-parse "$checked")
+            tools=$(git rev-parse "$checked^{commit}")
+            git merge-base --is-ancestor "$tools" "$driver"
+            mapfile -t entries < <(git for-each-ref --format='%(contents)' "$checked" | sed -nE 's/^Site-Commit: ([0-9a-f]{40})$/\1/p')
             [[ ${#entries[@]} == 1 ]]
             commit="${entries[0]}"
-            echo "tag_object=$(git rev-parse "$GITHUB_REF")" >> "$GITHUB_OUTPUT"
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              [[ "$GITHUB_REF" == "refs/tags/$tag" && "$tools" == "$driver" ]]
+            else
+              [[ "$RECOVER" == "$tag@$object" && "$EXPECTED" == "$commit" ]]
+            fi
+            echo "release_tag=$tag" >> "$GITHUB_OUTPUT"
+            echo "tag_object=$object" >> "$GITHUB_OUTPUT"
           fi
           [[ "$commit" =~ ^[0-9a-f]{40}$ && "$(git rev-parse "$commit^{commit}")" == "$commit" ]]
           git merge-base --is-ancestor "$commit" "$tools"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "tools_commit=$tools" >> "$GITHUB_OUTPUT"
+          git checkout --detach "$tools"
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: actions/setup-python@v5
@@ -126,14 +151,20 @@ jobs:
 
   publish:
     needs: [package, native]
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/personal-v')
+    if: needs.package.outputs.release_tag != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with: {ref: '${{ needs.package.outputs.tools_commit }}', persist-credentials: false}
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false}
+      - name: Keep the publication driver and verify proofs against the tagged checkout
+        env:
+          TOOLS_COMMIT: ${{ needs.package.outputs.tools_commit }}
+        run: |
+          cp portable/verify-release.mjs "$RUNNER_TEMP/portable-publication.mjs"
+          git checkout --detach "$TOOLS_COMMIT"
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: actions/download-artifact@v4
@@ -146,11 +177,14 @@ jobs:
           pattern: native-*-${{ github.run_id }}-*
           path: proofs
       - name: Select native proofs matching this run and the tested archive bytes
-        run: node portable/verify-release.mjs proofs dist proofs selected "${{ needs.package.outputs.commit }}"
+        run: node "$RUNNER_TEMP/portable-publication.mjs" proofs dist proofs selected "${{ needs.package.outputs.commit }}"
       - name: Publish the verified draft without replacing existing downloads
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ needs.package.outputs.commit }}
           TOOLS_COMMIT: ${{ needs.package.outputs.tools_commit }}
           TAG_OBJECT: ${{ needs.package.outputs.tag_object }}
-        run: node portable/verify-release.mjs publish dist selected "$GITHUB_REF_NAME" "$TAG_OBJECT" "$COMMIT" "$TOOLS_COMMIT"
+          RELEASE_TAG: ${{ needs.package.outputs.release_tag }}
+          RECOVER: ${{ inputs.recover }}
+          EXPECTED: ${{ inputs.commit }}
+        run: node "$RUNNER_TEMP/portable-publication.mjs" publish dist selected "$RELEASE_TAG" "$TAG_OBJECT" "$COMMIT" "$TOOLS_COMMIT"
