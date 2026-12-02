@@ -51,6 +51,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/log/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/log/terrain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/log/terrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/log/terrain/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/log/terrain/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/log/terrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/log/terrain/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/pocket/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/"/>

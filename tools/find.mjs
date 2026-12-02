@@ -44,6 +44,10 @@ const labels = {
 };
 const sitePages = [
   {
+    zh:['画同一座山，要查多少个三角形？','首页地形优化的原始用时、三角形检查次数与浏览器几何对照。','/log/terrain/'],
+    en:['How many triangles does one mountain take?','Raw terrain benchmark timings, contour indexing and an in-browser geometry comparison.','/log/terrain/en/'],
+  },
+  {
     zh: [
       '读一段源码',
       '读 C、C++20、Go、Python、JavaScript 的五段实现和对应测试，查原文件与具体行。',

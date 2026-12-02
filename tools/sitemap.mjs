@@ -8,6 +8,7 @@ const paired = [
   ['/find/', '/find/en/'],
   ['/brief/', '/brief/en/'],
   ['/log/', '/log/en/'],
+  ['/log/terrain/', '/log/terrain/en/'],
   ['/pocket/', '/pocket/en/'],
   ['/show/', '/show/en/'],
   ['/lab/', '/lab/en/'],

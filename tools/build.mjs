@@ -15,6 +15,7 @@ import { renderStudioDownload } from './studio-download.mjs';
 import { renderSourceWalk } from './source-walk.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
+import { renderTerrainStory } from './terrain-story.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const github = 'https://github.com/TTKK-TK/',
   live = 'https://ttkk-tk.github.io/';
@@ -336,6 +337,7 @@ export async function build(check = false) {
       [join(root, 'find', locale === 'en' ? 'en' : ''), renderFind(locale)],
       [join(root, 'brief', locale === 'en' ? 'en' : ''), renderBrief(locale)],
       [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogbook(locale)],
+      [join(root, 'log','terrain',locale==='en'?'en':''),renderTerrainStory(locale)],
       [join(root, 'show', locale === 'en' ? 'en' : ''), renderShowcase(locale)],
       [join(root, 'lab', locale === 'en' ? 'en' : ''), renderLab(locale)],
       [join(root, 'atlas', locale === 'en' ? 'en' : ''), renderAtlas(locale)],

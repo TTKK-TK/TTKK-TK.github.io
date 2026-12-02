@@ -41,5 +41,5 @@ export function renderLogbook(lang,input=JSON.parse(readFileSync(source,'utf8'))
     <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${origin}/log/${en?'en/':''}"><link rel="alternate" hreflang="zh-CN" href="${origin}/log/"><link rel="alternate" hreflang="en" href="${origin}/log/en/">
     <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/log/log.css"></head><body>
     <a href="#log" class="skip">${en?'Skip to entries':'跳到记录'}</a><header class="mast"><div class="shell bar"><a class="brand" href="${home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${home}">${t.home}</a><a class="language" hreflang="${en?'zh-CN':'en'}" href="${en?'/log/':'/log/en/'}">${t.other}</a></nav></div></header>
-    <main id="log" class="shell logbook"><h1>${t.title}<span>.</span></h1><p class="log-intro">${t.intro}</p><p class="tz">${t.tz}</p>${sections}</main></body></html>`;
+    <main id="log" class="shell logbook"><h1>${t.title}<span>.</span></h1><p class="log-intro">${t.intro}</p><p><a href="/log/terrain/${en?'en/':''}">${en?'Read the terrain optimization study':'读首页地形的性能实测'} →</a></p><p class="tz">${t.tz}</p>${sections}</main></body></html>`;
 }

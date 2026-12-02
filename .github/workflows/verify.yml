@@ -19,6 +19,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node tools/browser-smoke.mjs
+      - run: node log/terrain/story-browser.mjs
       - run: node tools/checks-browser.mjs
       - run: node field/browser-smoke.mjs
       - run: node notes/tests/browser.mjs
