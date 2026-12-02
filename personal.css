@@ -652,6 +652,10 @@ h3 {
 .bio {
   max-width: 42rem;
 }
+.about-section .bio a.all {
+  color: #d1ed89;
+  background-color: #20382a;
+}
 .bio p {
   font-size: clamp(1.06rem, 1.45vw, 1.35rem);
   line-height: 1.78;
@@ -836,7 +840,7 @@ footer p {
   }
 }
 @media screen and (max-width: 760px) {
-  html:not(:has(:target)) :is(.work, .experiments, .journal, .about-section) {
+  html:not(:has(:target)) :is(.work, .experiments, .journal) {
     content-visibility: auto;
   }
   .work {
