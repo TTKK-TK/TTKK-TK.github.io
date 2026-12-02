@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一滴水的旅行 · TTKK-TK</title>
+<meta name="description" content="在首页的山体上选一格，看看一滴水会流到哪个出口。">
+<meta name="theme-color" content="#f8f9f4"><link rel="icon" href="../mark.svg">
+<link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/field/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/field/en/">
+<link rel="canonical" href="https://ttkk-tk.github.io/field/"><link rel="stylesheet" href="./style.css">
+</head><body>
+<a class="skip" href="#main">跳到地图</a>
+<header><nav class="shell" aria-label="网站导航">
+<a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">TTKK-TK</a>
+<div class="navlinks"><a href="../">← 个人主页</a><a id="lang" href="en/" lang="en" hreflang="en">English</a></div>
+</nav></header>
+<main class="shell" id="main"><div class="intro"><h1>一滴水的旅行<span>.</span></h1><p>在首页的山体上选一格，让一滴水顺坡流到边界。换个落点，看它会和哪些格子的水在同一处离开。</p></div>
+<noscript><p class="notice">交互地图需要启用 JavaScript。下方“水路怎么算”介绍了计算方法。</p></noscript>
+<div class="spread" id="lab" hidden>
+<section class="plate" aria-labelledby="map-title">
+<div class="plate-title"><h2 id="map-title">地形俯视图</h2><span>57 × 57</span></div>
+<div class="map-shell"><canvas id="relief" aria-hidden="true"></canvas>
+<svg id="map" viewBox="0 0 57 57" tabindex="0" role="img" aria-labelledby="map-title map-help">
+<path id="basin"></path><path id="route-shadow"></path><path id="route"></path>
+<circle id="source" r=".67"></circle><path id="outlet" d="M0 -.63 L.63 0 0 .63 -.63 0z"></path><circle id="traveler" r=".39" visibility="hidden"></circle>
+</svg><span class="north" aria-hidden="true">↑ N</span></div>
+<div class="legend"><span><i class="dot"></i>落雨点</span><span><i class="line"></i>水路</span><span><i class="diamond"></i>出口</span><label><input id="catchment" type="checkbox" checked>同出口范围</label></div>
+<p id="map-help">点地图换落点。键盘聚焦地图后，可用方向键移动一格。</p>
+</section>
+<div class="rail">
+<section class="log" aria-labelledby="log-title"><div class="loghead"><h2 id="log-title">这滴水去了哪里？</h2></div>
+<h3 id="edge">—</h3><p class="coords" id="coords">—</p>
+<dl class="figures"><div><dt>经过网格</dt><dd id="cells">—</dd></div><div><dt>净落差</dt><dd id="drop">—</dd></div><div><dt>同出口格数</dt><dd id="area">—</dd></div></dl>
+<div class="profile-head"><h4 id="profile-title">沿程地面高度</h4><span>相对高度 0–100</span></div>
+<svg id="profile" role="img" aria-labelledby="profile-title profile-desc" viewBox="0 0 260 64" preserveAspectRatio="none"><desc id="profile-desc"></desc><path class="chart-grid" d="M1 2H259 M1 32H259 M1 62H259"/><path id="profile-fill"></path><path id="profile-line"></path><path id="profile-water"></path><circle id="profile-point" r="2.3"></circle></svg>
+<button type="button" id="replay" class="play">▷&ensp;重放水路</button></section>
+<section class="picks" aria-labelledby="pick-title"><h2 id="pick-title">换个落点</h2>
+<div class="presets"><button type="button" data-site="peak">主峰</button><button type="button" data-site="west">西坡</button><button type="button" data-site="south">南坡</button></div>
+<details><summary>按坐标选点</summary><form id="location">
+<label for="col">列（西 → 东）</label><label for="row">行（北 → 南）</label>
+<input type="number" id="col" min="1" max="57" step="1" required><input type="number" id="row" min="1" max="57" step="1" required>
+<button>在这里落雨</button></form></details></section></div></div>
+<p class="sr" aria-live="polite" id="announce"></p>
+<section class="method"><h2>水路怎么算</h2>
+<p>这张图取自首页山体的 57 × 57 个高程点。最低点记为 0，最高点记为 100；行、列从 1 开始计数。</p>
+<p>水在八个相邻格里选下坡最陡的一格，计算坡度时会算上斜行距离。遇到封闭洼地，模型先把洼地填到溢出口高度，再沿平面通向边界；剖面上的虚线标出填高的水面。</p>
+<p>水路走到第一格边界就结束。浅黄色区域里的格子与这滴水共用一个出口。图中的高度没有米制单位，模型也不计算流速和到达时间。</p></section>
+</main><script type="module" src="./app.mjs"></script></body></html>

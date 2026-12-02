@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow a raindrop · TTKK-TK</title>
+<meta name="description" content="Pick a cell on the homepage terrain and trace a raindrop to its outlet.">
+<meta name="theme-color" content="#f8f9f4"><link rel="icon" href="../../mark.svg">
+<link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/field/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/field/en/">
+<link rel="canonical" href="https://ttkk-tk.github.io/field/en/"><link rel="stylesheet" href="../style.css">
+</head><body>
+<a class="skip" href="#main">Skip to the map</a>
+<header><nav class="shell" aria-label="Site navigation">
+<a class="brand" href="../../en/"><img src="../../mark.svg" width="32" height="32" alt="">TTKK-TK</a>
+<div class="navlinks"><a href="../../en/">← Home</a><a id="lang" href="../" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+</nav></header>
+<main class="shell" id="main"><div class="intro"><h1>Follow a raindrop<span>.</span></h1><p>Pick a spot on the homepage terrain. Follow the water to the edge, then move your drop to see which cells share its outlet.</p></div>
+<noscript><p class="notice">The interactive map needs JavaScript. Read “How the route is calculated” below for the method.</p></noscript>
+<div class="spread" id="lab" hidden>
+<section class="plate" aria-labelledby="map-title">
+<div class="plate-title"><h2 id="map-title">Terrain map</h2><span>57 × 57</span></div>
+<div class="map-shell"><canvas id="relief" aria-hidden="true"></canvas>
+<svg id="map" viewBox="0 0 57 57" tabindex="0" role="img" aria-labelledby="map-title map-help">
+<path id="basin"></path><path id="route-shadow"></path><path id="route"></path>
+<circle id="source" r=".67"></circle><path id="outlet" d="M0 -.63 L.63 0 0 .63 -.63 0z"></path><circle id="traveler" r=".39" visibility="hidden"></circle>
+</svg><span class="north" aria-hidden="true">↑ N</span></div>
+<div class="legend"><span><i class="dot"></i>Drop</span><span><i class="line"></i>Route</span><span><i class="diamond"></i>Outlet</span><label><input id="catchment" type="checkbox" checked>Show catchment</label></div>
+<p id="map-help">Click to place a drop. Focus the map and use the arrow keys to move one cell.</p>
+</section>
+<div class="rail">
+<section class="log" aria-labelledby="log-title"><div class="loghead"><h2 id="log-title">Where does it go?</h2></div>
+<h3 id="edge">—</h3><p class="coords" id="coords">—</p>
+<dl class="figures"><div><dt>Cells on route</dt><dd id="cells">—</dd></div><div><dt>Net drop</dt><dd id="drop">—</dd></div><div><dt>Catchment cells</dt><dd id="area">—</dd></div></dl>
+<div class="profile-head"><h4 id="profile-title">Ground along the route</h4><span>Relative height 0–100</span></div>
+<svg id="profile" role="img" aria-labelledby="profile-title profile-desc" viewBox="0 0 260 64" preserveAspectRatio="none"><desc id="profile-desc"></desc><path class="chart-grid" d="M1 2H259 M1 32H259 M1 62H259"/><path id="profile-fill"></path><path id="profile-line"></path><path id="profile-water"></path><circle id="profile-point" r="2.3"></circle></svg>
+<button type="button" id="replay" class="play">▷&ensp;Replay route</button></section>
+<section class="picks" aria-labelledby="pick-title"><h2 id="pick-title">Place another drop</h2>
+<div class="presets"><button type="button" data-site="peak">Summit</button><button type="button" data-site="west">West slope</button><button type="button" data-site="south">South slope</button></div>
+<details><summary>Enter coordinates</summary><form id="location">
+<label for="col">Column (W → E)</label><label for="row">Row (N → S)</label>
+<input type="number" id="col" min="1" max="57" step="1" required><input type="number" id="row" min="1" max="57" step="1" required>
+<button>Place drop</button></form></details></section></div></div>
+<p class="sr" aria-live="polite" id="announce"></p>
+<section class="method"><h2>How the route is calculated</h2>
+<p>The map uses the same 57 × 57 elevations as the homepage terrain. Its lowest point is 0 and its highest is 100. Rows and columns start at 1.</p>
+<p>Each cell drains to the steepest of its eight neighbors, accounting for diagonal distance. Enclosed hollows fill to their spill level, then drain across the flat surface to the edge. A dashed line on the profile marks raised water levels.</p>
+<p>A route ends at its first boundary cell. The pale yellow area drains through that same outlet. Heights are unitless. The model does not estimate travel time or flow speed.</p></section>
+</main><script type="module" src="../app.mjs"></script></body></html>
