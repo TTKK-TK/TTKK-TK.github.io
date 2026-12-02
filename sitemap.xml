@@ -181,6 +181,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/score/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/clocks/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/clocks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/clocks/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/clocks/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/clocks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/clocks/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/notes/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/"/>

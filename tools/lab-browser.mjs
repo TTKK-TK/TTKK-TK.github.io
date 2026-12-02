@@ -4,8 +4,8 @@ export async function checkLabHub(page, base) {
   for(const locale of ['','en/']){
     const url=new URL('/lab/'+locale,base);
     await page.goto(url.href);
-    const links=await page.locator('a.try').evaluateAll(nodes=>nodes.map(a=>a.href));
-    assert.equal(links.length,5);
+    const links=await page.locator('.lab-cards a.try').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.equal(links.length,6);
     const cases=[
       ['field/','#cells',/^15$/],
       ['prints/','#caption',/330°/],

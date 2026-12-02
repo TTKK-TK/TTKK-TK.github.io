@@ -62,7 +62,8 @@ export function renderPersonal(locale, profileData=loadProfile()) {
   const menu = en ? 'Menu' : '导航';
   const sections = [['projects',t.work],['experiments',en?'Lab':'实验'],['notes',en?'Notes':'手记'],['about',t.about]];
   const sectionLinks = sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
-  const labRows = labs.filter(lab => lab.page !== field).map(({page,tag,image,alt})=>`<a class="lab-card" href="${page[locale][2]}"><div class="lab-image"><img loading="lazy" src="${root}assets/personal/${image}" alt="${alt[locale]}"></div><div class="lab-copy"><span>${tag[locale]}</span><h3>${page[locale][0]}</h3><p>${page[locale][1]}</p></div></a>`).join('\n');
+  const highlightedLabPaths = ['/routes/','/prints/','/jitter/','/score/'];
+  const labRows = labs.filter(lab => highlightedLabPaths.includes(lab.page.zh[2])).map(({page,tag,image,alt})=>`<a class="lab-card" href="${page[locale][2]}"><div class="lab-image"><img loading="lazy" src="${root}assets/personal/${image}" alt="${alt[locale]}"></div><div class="lab-copy"><span>${tag[locale]}</span><h3>${page[locale][0]}</h3><p>${page[locale][1]}</p></div></a>`).join('\n');
   const person = {'@context':'https://schema.org','@type':'Person',name:'TTKK-TK',url:origin+'/',sameAs:[profile]};
   const noteRows = notes.map(note => `<li><a href="${note[locale][2]}"><span class="note-name">${note.repo}</span><strong>${note[locale][0]}</strong><span class="note-value">${note.metric} <small>${note.unit[locale]}</small></span></a></li>`).join('\n');
   return `<!doctype html>

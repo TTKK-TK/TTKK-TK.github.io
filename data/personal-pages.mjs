@@ -26,6 +26,11 @@ export const labs = [
     en:['Ridge Score','Hear sixteen heights from one mountain as a four-bar melody.','/score/en/'],
   },image:'lab-score.webp',alt:{zh:'山体剖面下方，16 个音按地势高低排成四小节',en:'Sixteen notes follow the elevation profile across four bars'},tag:{zh:'地形 · 作曲',en:'Terrain · Composition'},
     evidence:{revision:'22f3c766cbd6c34cd60222059f9025323cabc870',path:'score/verify_audio.py',zh:'默认剖面第十个音是 C6，源自第 35 列、第 26 行相对高度 95.87 的格子。',en:'The tenth note is C6 on the default transect, from column 35, row 26 at a relative height of 95.87.'}},
+  {page:{
+    zh:['两只钟之间','用四个时间戳估计钟差。去程和回程不一样快时，还能确定多少？','/clocks/'],
+    en:['Between Two Clocks','Estimate clock offset from four timestamps when the outward and return trips differ.','/clocks/en/'],
+  },image:'lab-clocks.webp',alt:{zh:'两条时钟时间线上标出消息发出、收到、回复和返回的四个时刻',en:'Two timelines mark the send, receipt, reply and return timestamps'},tag:{zh:'网络 · 时间',en:'Networks · Time'},
+    evidence:{revision:'96f73ce8f930f120e6187a59dbcdbdc6267170e6',path:'clocks/model.test.mjs',zh:'四轮交换将钟差收窄到 +10 至 +30 毫秒。实际钟差 +12 毫秒，区间中点仍偏高 8 毫秒。',en:'Four exchanges bound the offset between +10 and +30 ms. The true offset is +12 ms, eight milliseconds below the midpoint.'}},
 ];
 
 export const notes = [

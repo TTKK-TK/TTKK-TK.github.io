@@ -34,4 +34,5 @@ jobs:
       - run: python3 score/verify_audio.py
       - run: node score/browser-smoke.mjs
       - run: node atlas/browser-smoke.mjs
+      - run: node clocks/browser-smoke.mjs
       - run: node tools/accessibility-browser.mjs
