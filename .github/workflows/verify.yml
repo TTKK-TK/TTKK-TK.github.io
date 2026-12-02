@@ -22,6 +22,7 @@ jobs:
       - run: node tools/browser-smoke.mjs
       - run: node log/terrain/story-browser.mjs
       - run: node tools/not-found-browser.mjs
+      - run: node tests/studio-drop-browser.mjs
       - run: node tools/checks-browser.mjs
       - run: node field/browser-smoke.mjs
       - run: node notes/tests/browser.mjs
