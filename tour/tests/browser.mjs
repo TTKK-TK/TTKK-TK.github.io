@@ -204,6 +204,20 @@ try {
           });
         }
       }
+    if (enabled) {
+      for (const [route, duration] of [["/tour/", 27], ["/tour/en/site/", 20]]) {
+        await p.goto(base + route + "?format=mp4");
+        const video = p.locator("video");
+        const hasAVC = await video.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.64001f"'));
+        if (hasAVC) {
+          await p.waitForFunction(() => document.querySelector("video").readyState >= 1);
+          assert.ok((await video.evaluate(v => v.currentSrc)).endsWith(".mp4"));
+          assert.equal(Math.round(await video.evaluate(v => v.duration)), duration);
+          await p.locator(".seek").nth(1).click();
+          await p.waitForFunction(() => !document.querySelector("video").paused && document.querySelector("video").currentTime > 2);
+        }
+      }
+    }
     assert.deepEqual(errors, []);
     await p.close();
   }

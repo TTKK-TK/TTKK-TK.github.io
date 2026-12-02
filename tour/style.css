@@ -388,3 +388,5 @@ details .lines {
   font-size: 13px;
   color: #f4e2a8;
 }
+
+.format-links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}.format-links a{text-decoration:underline;text-underline-offset:.2rem;padding:.3rem 0}

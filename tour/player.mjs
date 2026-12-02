@@ -1,6 +1,20 @@
 const movie = document.getElementById("film");
 const links = [...document.querySelectorAll("a[data-start][data-end]")];
-const original = movie.querySelector("source").src;
+const sources = [...movie.querySelectorAll("source")];
+const supported = sources.filter((source) => movie.canPlayType(source.type));
+const compatible = supported.find((source) => source.type === "video/mp4");
+const formatLink = document.querySelector("[data-mp4]");
+if (compatible && formatLink) formatLink.href = "?format=mp4";
+if (new URLSearchParams(location.search).get("format") === "mp4" && compatible) {
+  movie.src = compatible.src;
+  movie.load();
+}
+movie.addEventListener("loadedmetadata", () => {
+  if (!movie.currentSrc || movie.currentSrc.startsWith("blob:")) return;
+  for (const link of links) {
+    link.href = movie.currentSrc + "#t=" + link.dataset.start + "," + link.dataset.end;
+  }
+});
 const playbackStatus = document.getElementById("playback-status");
 const english = document.documentElement.lang === "en";
 let clipEnd = null;
@@ -44,7 +58,7 @@ async function prepare(end) {
     // A static mirror may ignore byte ranges. These two small recordings fit in
     // memory, so an on-demand local URL permits accurate chapter seeking there.
     localMedia = (async () => {
-      const response = await fetch(original);
+      const response = await fetch(movie.currentSrc || supported[0].src);
       if (!response.ok) throw Error("Could not read the recording.");
       localURL = URL.createObjectURL(await response.blob());
       movie.src = localURL;
@@ -66,7 +80,7 @@ for (const link of links) {
       event.ctrlKey ||
       event.metaKey ||
       event.shiftKey ||
-      !movie.canPlayType("video/webm")
+      supported.length === 0
     )
       return;
     event.preventDefault();
