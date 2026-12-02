@@ -1,21 +1,287 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>27 秒看三个工具 · TTKK-TK</title>
-<link rel="stylesheet" href="style.css">
-<body>
-<header><a href="../">← 返回作品集</a></header>
-<main>
-<h1>27 秒看三个工具</h1>
-<p class="intro">改一张课表、压低一段音频的指定频率，再看看山口降低后水流去了哪里。视频为无声实录，附中文字幕。</p>
-<video id="film" controls playsinline preload="metadata" width="1120" height="720" poster="poster.jpg" aria-label="三个工具的实际操作，27 秒无声录像">
-<source src="three-tools.webm" type="video/webm"><track label="中文" kind="captions" srclang="zh" src="captions.vtt" default>
-<a href="three-tools.webm">下载视频</a></video>
-<section aria-labelledby="transcript"><h2 id="transcript">按时间看操作</h2>
-<ol>
-<li><time>00:00</time><div><h3><a href="https://ttkk-tk.github.io/SlotMosaic/">SlotMosaic · 调课</a></h3><p>一间教室临时关闭。先看移动 3 场、偏好代价 12 分的课表，再计算取舍方案。选中移动 4 场的方案，偏好代价降到 9 分。</p></div></li>
-<li><time>00:09.5</time><div><h3><a href="https://ttkk-tk.github.io/ToneWeft/">ToneWeft · 频谱编辑</a></h3><p>切换《铜阶》的原始和处理后频谱。左声道约第 3 秒、1500 Hz 的读数从 −14.40 dBFS 降到 −44.40 dBFS，相差 30.00 dB。</p></div></li>
-<li><time>00:18</time><div><h3><a href="https://ttkk-tk.github.io/BasinSketch/contrast/">BasinSketch · 比较汇流出口</a></h3><p>将东侧山口从 16 米降到 8 米，25 个格子的水改流到另一个出口。最后切换原地形、改后地形和变化图。</p></div></li>
-</ol></section>
-<footer><a href="three-tools.webm" download>下载 WebM（389 KiB）</a> · <a href="captions.vtt" download>下载中文字幕</a></footer>
-</main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f9f4" />
+    <title>27 秒看三个工具 · TTKK-TK</title>
+    <meta
+      name="description"
+      content="改一张课表，压低一声长音，再看看降低山口后，水从哪里流出去。"
+    />
+    <link rel="canonical" href="https://ttkk-tk.github.io/tour/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/tour/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/tour/en/"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/tour/style.css" />
+  </head>
+  <body>
+    <a href="#film" class="skip">跳到影片</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/"
+          ><img width="32" height="32" src="/mark.svg" alt="" />TTKK-TK</a
+        >
+        <nav aria-label="导航">
+          <a href="/">个人主页</a><a href="/notes/">项目手记</a
+          ><a class="language" href="/tour/en/" hreflang="en">English</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="main">
+      <div class="intro">
+        <p class="by">TTKK-TK <span>/</span> 实操短片</p>
+        <h1>27 秒看三个工具<b aria-hidden="true">.</b></h1>
+        <p class="lead">
+          改一张课表，压低一声长音，再看看降低山口后，水从哪里流出去。
+        </p>
+      </div>
+      <div class="screening">
+        <figure class="screen">
+          <video
+            id="film"
+            tabindex="0"
+            controls
+            playsinline
+            preload="metadata"
+            width="1120"
+            height="720"
+            poster="/tour/poster.jpg"
+            aria-label="27 秒看三个工具"
+          >
+            <source src="/tour/three-tools.webm" type="video/webm" />
+            <track
+              kind="captions"
+              srclang="zh"
+              label="中文"
+              src="/tour/captions.vtt"
+              default
+            />
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="/tour/captions.en.vtt"
+            />
+            <a href="/tour/three-tools.webm">下载 WebM</a>
+          </video>
+          <figcaption>
+            <span>无声实录 · 中文界面</span><span>27 s / 1120 × 720</span>
+          </figcaption>
+          <p id="playback-status" role="status"></p>
+        </figure>
+        <aside aria-labelledby="chapters">
+          <h2 id="chapters">分段回放</h2>
+          <ol class="chapters">
+            <li class="chapter">
+              <a
+                class="seek"
+                data-start="0"
+                data-end="9.5"
+                href="/tour/three-tools.webm#t=0,9.5"
+                aria-label="播放这一段 · 多挪一场课"
+                ><time>00:00</time><span>多挪一场课</span
+                ><i aria-hidden="true">↻</i></a
+              >
+              <p>比较维修课表的两组解。多挪一场，偏好代价从 12 分降到 9 分。</p>
+              <div class="chapter-links">
+                <a href="https://ttkk-tk.github.io/SlotMosaic/">SlotMosaic ↗</a
+                ><a href="/notes/room/">读排课手记 ↗</a>
+              </div>
+            </li>
+            <li class="chapter">
+              <a
+                class="seek"
+                data-start="9.5"
+                data-end="18"
+                href="/tour/three-tools.webm#t=9.5,18"
+                aria-label="播放这一段 · 压低 1500 Hz"
+                ><time>00:09.5</time><span>压低 1500 Hz</span
+                ><i aria-hidden="true">↻</i></a
+              >
+              <p>
+                切换两张频谱。视频里的左声道探针从 −14.40 变成 −44.40
+                dBFS。手记另取 200 毫秒音频测量。
+              </p>
+              <div class="chapter-links">
+                <a href="https://ttkk-tk.github.io/ToneWeft/">ToneWeft ↗</a
+                ><a href="/notes/whistle/">读声谱手记 ↗</a>
+              </div>
+            </li>
+            <li class="chapter">
+              <a
+                class="seek"
+                data-start="18"
+                data-end="27"
+                href="/tour/three-tools.webm#t=18,27"
+                aria-label="播放这一段 · 挖低东侧山口"
+                ><time>00:18</time><span>挖低东侧山口</span
+                ><i aria-hidden="true">↻</i></a
+              >
+              <p>把东侧垭口从 16 米降到 8 米，25 个格子更换出口。</p>
+              <div class="chapter-links">
+                <a href="https://ttkk-tk.github.io/BasinSketch/contrast/"
+                  >BasinSketch ↗</a
+                ><a href="/notes/saddle/">读地形手记 ↗</a>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+      <section class="transcript" aria-labelledby="transcript">
+        <div class="copy">
+          <h2 id="transcript">文字稿</h2>
+          <p>点击时间，从这句字幕开始回看。</p>
+          <a class="other" href="/tour/site/">20 秒走读个人网站 ↗</a>
+        </div>
+        <div>
+          <ol class="lines" lang="zh-CN">
+            <li>
+              <a
+                class="cue"
+                data-start="0"
+                data-end="4.75"
+                href="/tour/three-tools.webm#t=0,4.75"
+                >00:00</a
+              ><span>教室临时关闭。当前课表移动 3 场，偏好代价 12 分。</span>
+            </li>
+            <li>
+              <a
+                class="cue"
+                data-start="4.75"
+                data-end="9.5"
+                href="/tour/three-tools.webm#t=4.75,9.5"
+                >00:04.75</a
+              ><span>选择另一组解：移动 4 场，偏好代价降到 9 分。</span>
+            </li>
+            <li>
+              <a
+                class="cue"
+                data-start="9.5"
+                data-end="13.5"
+                href="/tour/three-tools.webm#t=9.5,13.5"
+                >00:09.5</a
+              ><span>切换原始和处理后频谱，观察左声道 1500 Hz。</span>
+            </li>
+            <li>
+              <a
+                class="cue"
+                data-start="13.5"
+                data-end="18"
+                href="/tour/three-tools.webm#t=13.5,18"
+                >00:13.5</a
+              ><span>−14.40 → −44.40 dBFS，相差 30.00 dB。</span>
+            </li>
+            <li>
+              <a
+                class="cue"
+                data-start="18"
+                data-end="22"
+                href="/tour/three-tools.webm#t=18,22"
+                >00:18</a
+              ><span>把东侧山口从 16 米降到 8 米。</span>
+            </li>
+            <li>
+              <a
+                class="cue"
+                data-start="22"
+                data-end="27"
+                href="/tour/three-tools.webm#t=22,27"
+                >00:22</a
+              ><span>25 个格子改变汇流出口。对照原图、改后地形和变化图。</span>
+            </li>
+          </ol>
+          <details>
+            <summary>英文文字稿</summary>
+            <ol class="lines" lang="en">
+              <li>
+                <a
+                  class="cue"
+                  data-start="0"
+                  data-end="4.75"
+                  href="/tour/three-tools.webm#t=0,4.75"
+                  >00:00</a
+                ><span
+                  >One room closes. The timetable moves three classes, with a
+                  preference penalty of 12.</span
+                >
+              </li>
+              <li>
+                <a
+                  class="cue"
+                  data-start="4.75"
+                  data-end="9.5"
+                  href="/tour/three-tools.webm#t=4.75,9.5"
+                  >00:04.75</a
+                ><span
+                  >Select a different solution. Moving four classes brings the
+                  penalty down to 9.</span
+                >
+              </li>
+              <li>
+                <a
+                  class="cue"
+                  data-start="9.5"
+                  data-end="13.5"
+                  href="/tour/three-tools.webm#t=9.5,13.5"
+                  >00:09.5</a
+                ><span
+                  >Switch between the original and filtered spectra. The probe
+                  reads the left channel at 1,500 Hz.</span
+                >
+              </li>
+              <li>
+                <a
+                  class="cue"
+                  data-start="13.5"
+                  data-end="18"
+                  href="/tour/three-tools.webm#t=13.5,18"
+                  >00:13.5</a
+                ><span
+                  >The on-screen level falls from −14.40 to −44.40 dBFS, a
+                  difference of 30.00 dB.</span
+                >
+              </li>
+              <li>
+                <a
+                  class="cue"
+                  data-start="18"
+                  data-end="22"
+                  href="/tour/three-tools.webm#t=18,22"
+                  >00:18</a
+                ><span>Lower the eastern pass from 16 metres to 8.</span>
+              </li>
+              <li>
+                <a
+                  class="cue"
+                  data-start="22"
+                  data-end="27"
+                  href="/tour/three-tools.webm#t=22,27"
+                  >00:22</a
+                ><span
+                  >Twenty-five cells change outlet. Compare the original,
+                  revised and change maps.</span
+                >
+              </li>
+            </ol>
+          </details>
+        </div>
+      </section>
+      <footer class="foot">
+        <span>保存到本机</span
+        ><a href="/tour/three-tools.webm" download>视频 · 389 KiB</a
+        ><a href="/tour/captions.vtt" download>中文字幕</a
+        ><a href="/tour/captions.en.vtt" download>英文字幕</a>
+      </footer>
+    </main>
+    <script type="module" src="/tour/player.mjs"></script>
+  </body>
+</html>
