@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>等高线版画 · TTKK-TK</title><meta name="description" content="把首页的山体印成一张 A4 版画。调整角度、等高距和印色，下载矢量 SVG 或 300 dpi PNG。"><link rel="icon" href="../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/prints/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/prints/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/prints/en/"><link rel="stylesheet" href="./style.css"></head>
+<body><a class="skip" href="#main">跳到版画</a><header><nav class="shell"><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">TTKK-TK</a><div><a href="../">← 个人主页</a><a id="lang" lang="en" hreflang="en" href="en/">English</a></div></nav></header>
+<main id="main" class="shell"><div class="intro"><h1>等高线版画<span>.</span></h1><p>把首页的山体印在纸上。转动山脊，选择线条的疏密，再给自己的这一张配一套墨色。</p></div>
+<div class="layout"><figure><div class="bench"><img id="proof" width="840" height="1188" src="./proof.svg" alt="苔绿版画，315 度视角，20 层真实山体等高轮廓。" decoding="async"></div><figcaption><strong>当前印样</strong><span id="caption">苔绿 · 315° · 20 层</span></figcaption></figure>
+<aside class="tools"><form id="settings" hidden><h2>调一张自己的版</h2>
+<div class="row"><label for="angle">观察方位</label><output id="angle-out" for="angle">315°</output></div>
+<input id="angle" type="range" min="0" max="345" step="15" value="315"><div class="ends" aria-hidden="true"><span>0°</span><span>345°</span></div>
+<label for="gap" class="block">等高线间隔</label><select id="gap"><option value="1">逐层取线 · 39 层</option><option value="2" selected>隔一层取线 · 20 层</option><option value="3">每三层取线 · 13 层</option></select>
+<fieldset><legend>印色</legend><div class="inks">
+<label><input type="radio" name="ink" value="moss" checked><span><i class="moss"></i>苔绿</span></label><label><input type="radio" name="ink" value="indigo"><span><i class="indigo"></i>靛蓝</span></label><label><input type="radio" name="ink" value="clay"><span><i class="clay"></i>陶红</span></label>
+</div></fieldset><button id="reset" type="button" class="plain">恢复原作参数</button></form>
+<section class="output"><h2>带走这张版画</h2><div class="downloads"><a class="primary" id="svg-save" href="./proof.svg" download="contour-press-moss-315deg-20.svg">下载矢量 SVG ↓</a><button id="png-save" type="button" hidden>导出高清 PNG ↓</button></div>
+<p class="detail">SVG 画幅为 A4（210 × 297 毫米），文字和山体均可放大。PNG 为 2480 × 3508 像素，写入 300 dpi。</p><p id="status" role="status"></p><a id="png-again" hidden>再次下载刚导出的 PNG</a>
+<div class="sharing" id="sharing" hidden><a id="share" href="./">当前参数链接</a><button class="plain" type="button" id="copy">复制</button><input aria-label="可分享链接" id="manual" readonly hidden></div></section>
+<noscript><p class="detail">上方是原作样张，可以直接下载 SVG。启用 JavaScript 可调版和导出 PNG。</p></noscript>
+<section class="info"><h2>线条从哪里来</h2><p>这件作品沿用首页 57 × 57 个高程点围出的闭合等高线。改变间隔会选取其中一部分轮廓，山体保持同一座。</p></section></aside></div></main><script type="module" src="./app.mjs"></script></body></html>
