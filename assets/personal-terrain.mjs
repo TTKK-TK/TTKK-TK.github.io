@@ -209,7 +209,7 @@ export function mountTerrain(canvas) {
   if (installed.has(canvas)) return installed.get(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  const model = makeRelief();
+  let worker = null, busy = false, pending = false;
   let angle = FIRST_ANGLE, frame = 0, motion = 0, drag = null;
   let cssWidth = 0, cssHeight = 0, ratio = 1;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -219,6 +219,36 @@ export function mountTerrain(canvas) {
   if (!canvas.hasAttribute('role')) canvas.setAttribute('role', 'img');
   if (!canvas.hasAttribute('aria-label')) canvas.setAttribute('aria-label', '立体地形切片。拖动或用左右方向键旋转。');
   if (!canvas.style.touchAction) canvas.style.touchAction = 'pan-y';
+  function markFrame(drawnAngle) {
+    canvas.dataset.ready = 'true';
+    canvas.dataset.angle = String(Math.round((drawnAngle - FIRST_ANGLE) * 180 / Math.PI * 100) / 100);
+  }
+  function useMainThread() {
+    worker?.terminate();
+    worker = null; busy = false; pending = false;
+    requestDraw();
+  }
+  if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') {
+    try {
+      worker = new Worker(new URL('./terrain-worker.mjs', import.meta.url), {type:'module'});
+      worker.onerror = error => { error.preventDefault(); useMainThread(); };
+      worker.onmessage = ({data}) => {
+        if (data.fallback) { useMainThread(); return; }
+        const {image, angle:drawnAngle} = data;
+        busy = false;
+        if (canvas.width === image.width && canvas.height === image.height) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0);
+          markFrame(drawnAngle);
+        }
+        image.close();
+        if (pending) { pending = false; requestDraw(); }
+      };
+    } catch {
+      worker = null;
+    }
+  }
   function render() {
     frame = 0;
     const rect = canvas.getBoundingClientRect();
@@ -229,13 +259,19 @@ export function mountTerrain(canvas) {
       canvas.width = Math.max(1, Math.round(cssWidth * ratio));
       canvas.height = Math.max(1, Math.round(cssHeight * ratio));
     }
+    if (worker) {
+      // Keep only the most recent requested pose while the previous frame paints.
+      if (busy) { pending = true; return; }
+      busy = true;
+      worker.postMessage({angle, width:cssWidth, height:cssHeight, pixelsX:canvas.width, pixelsY:canvas.height});
+      return;
+    }
     ctx.setTransform(canvas.width / cssWidth, 0, 0, canvas.height / cssHeight, 0, 0);
-    draw(ctx, cssWidth, cssHeight, angle, model);
-    canvas.dataset.ready = 'true';
-    canvas.dataset.angle = String(Math.round((angle - FIRST_ANGLE) * 180 / Math.PI * 100) / 100);
+    draw(ctx, cssWidth, cssHeight, angle, makeRelief());
+    markFrame(angle);
   }
   function requestDraw() {
-    if (!frame) frame = requestAnimationFrame(render);
+    if (!listeners.signal.aborted && !frame) frame = requestAnimationFrame(render);
   }
   function stopMotion() { cancelAnimationFrame(motion); motion = 0; }
   function turn(target) {
@@ -288,7 +324,7 @@ export function mountTerrain(canvas) {
   window.addEventListener('resize', requestDraw, options);
   requestDraw();
   const instance = {destroy() {
-    listeners.abort(); observer.disconnect(); stopMotion(); cancelAnimationFrame(frame);
+    listeners.abort(); observer.disconnect(); stopMotion(); cancelAnimationFrame(frame); worker?.terminate();
     installed.delete(canvas); delete canvas.dataset.ready;
   }};
   installed.set(canvas, instance);
@@ -299,7 +335,7 @@ function initialize() {
   for (const canvas of document.querySelectorAll('canvas[data-terrain]')) mountTerrain(canvas);
 }
 
-export { RESOLUTION as terrainResolution, heightAt as terrainHeight, makeRelief as terrainRelief };
+export { RESOLUTION as terrainResolution, heightAt as terrainHeight, makeRelief as terrainRelief, draw as drawTerrain };
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});
   else initialize();

@@ -88,7 +88,7 @@ export function renderPersonal(locale) {
       <div class="actions"><a class="primary" href="#projects">${t.browse}</a><a class="tour" href="${root}tour/${en ? 'en/' : ''}"><span class="play" aria-hidden="true"></span>${t.tour}</a></div>
     </div>
     <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
-      <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" width="800" height="520" alt="${t.terrainAlt}">
+      <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" width="800" height="520" fetchpriority="high" alt="${t.terrainAlt}">
       <canvas data-terrain tabindex="0" role="img" aria-label="${t.terrainAlt}" aria-describedby="terrain-help" hidden></canvas>
     </div><figcaption><a class="field-link" href="${field[locale][2]}"><i aria-hidden="true">∿</i> ${en ? 'Drop rain on this terrain' : '在这座山上落一滴雨'}</a><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
     <span class="sr" id="terrain-help">${t.drag}</span></figure>

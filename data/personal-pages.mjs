@@ -9,6 +9,10 @@ export const routes = {
 export const labs = [
   {page:field,image:'lab-field.webp',alt:{zh:'从主峰走向北侧出口的白色水路',en:'A white drainage path from the peak to the northern outlet'},tag:{zh:'地形 · 汇流',en:'Terrain · Drainage'}},
   {page:routes,image:'lab-routes.webp',alt:{zh:'七个节点之间的最短路，沿 A、B、D、E 到 G',en:'The shortest route crosses A, B, D and E to reach G'},tag:{zh:'网络 · 寻路',en:'Networks · Routing'}},
+  {page:{
+    zh:['等高线版画','选印色、转山体，把等高线印成一张 A4 版画。','/prints/'],
+    en:['Contour Press','Turn the relief and choose an ink to make an A4 contour print.','/prints/en/'],
+  },image:'lab-prints.webp',alt:{zh:'靛蓝色印墨描出倾斜的山体等高线',en:'Indigo contour lines describe the slopes of a relief block'},tag:{zh:'几何 · 版画',en:'Geometry · Printmaking'}},
 ];
 
 export const notes = [

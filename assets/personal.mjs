@@ -30,7 +30,8 @@ window.addEventListener('keydown', event => {
 });
 
 const canvas = document.querySelector('[data-terrain]');
-if (canvas && canvas.getContext('2d')) {
+async function activateTerrain() {
+  if (!canvas || !canvas.getContext('2d')) return;
   canvas.hidden = false;
   try {
     await import('./personal-terrain.mjs');
@@ -47,3 +48,8 @@ if (canvas && canvas.getContext('2d')) {
     canvas.hidden = true;
   }
 }
+// Give the static artwork and text a paint before constructing the relief.
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(activateTerrain, {timeout:450});
+  else setTimeout(activateTerrain, 0);
+}));

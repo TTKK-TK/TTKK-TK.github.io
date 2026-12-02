@@ -23,3 +23,4 @@ jobs:
       - run: node routes/browser-smoke.mjs
       - run: node tour/tests/browser.mjs
       - run: node pocket/tests/browser.mjs
+      - run: node prints/browser-smoke.mjs

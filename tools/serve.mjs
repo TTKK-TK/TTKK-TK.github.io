@@ -19,10 +19,12 @@ const types = {
   '.webp': 'image/webp',
   '.avif': 'image/avif',
   '.pdf': 'application/pdf',
+  '.csv': 'text/csv; charset=utf-8',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/default(?:-[ab]\.wav|\.csv))$/,
   /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,
   /^\/pocket\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|(?:app|note)\.mjs|sw\.js|(?:note|style)\.css|edition\.json)$/,
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp))$/,
@@ -37,9 +39,10 @@ const publicPaths = [
   /^\/notes\/(?:(?:en\/)?(?:(?:saddle|whistle|room|beats|reflog|self-time|figures|shift)\/)?index\.html|note\.(?:css|mjs))$/,
   /^\/notes\/(?:en\/)?feed\.xml$/,
   /^\/notes\/assets\/[\w-]+\.(?:webp|wav|json)$/,
+  /^\/notes\/assets\/figure-(?:before|after)\.png$/,
   /^\/(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))$/,
   /^\/(?:data\/projects\.mjs|style\.css|personal\.css|site\.mjs|mark\.svg)$/,
-  /^\/assets\/(?:[a-z]+\.jpg|personal(?:-terrain)?\.mjs)$/,
+  /^\/assets\/(?:[a-z]+\.jpg|personal(?:-terrain)?\.mjs|terrain-worker\.mjs)$/,
   /^\/assets\/personal\/bricolage-LICENSE\.txt$/,
   /^\/assets\/personal\/(?:[\w-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|svg|avif|woff2)$/,
 ];
