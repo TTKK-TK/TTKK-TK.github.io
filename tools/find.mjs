@@ -11,12 +11,13 @@ const labels = {
   en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
 };
 const sitePages = [
+  {zh:['读一段源码','读 C、C++20、Go、Python、JavaScript 的五段实现和对应测试，查原文件与具体行。','/code/'],en:['Inside the code','Explore five actual C, C++20, Go, Python and JavaScript implementations alongside their tests.','/code/en/']},
   {zh:['整站离线演示版','下载完整个人网站，断网演示四个实验、八篇手记和八个工具，在本机核对 ZIP 的 SHA-256。','/download/studio/'],en:['The offline site','Download and verify the portable snapshot of four labs, eight field notes and eight tools.','/download/studio/en/']},
   {zh:['山地采样卡','在同一格读出相对高程、水路、版画切层和音高，可下载矢量卡片。','/atlas/'],en:['Terrain sample card','Read one cell as a water route, a contour band and a musical pitch. Save its vector card.','/atlas/en/']},
   {zh:['互动实验室','三种读同一座山的方式，以及三个路由、声音和对时实验。','/lab/'],en:['Interactive lab','Three ways to read a mountain, plus experiments in routing, audio packets and clock synchronization.','/lab/en/']},
   {zh:['亲手复算','用独立算法核对水路、最短路、PCM 采样与矢量轮廓，下载本次结果。','/bench/'],en:['Reproduction Bench','Compare independent calculations of drainage, routing, audio samples and vector geometry.','/bench/en/']},
   {zh:['展示清单','选择并排序作品，生成可逐件演示的分享地址。','/show/'],en:['Build a showcase','Choose projects, change the order and share a guided presentation.','/show/en/']},
-  {zh:['随身阅读册','保存三篇双语项目手记、插图和音频，断网也能打开。','/pocket/'],en:['Pocket reader','Save three bilingual field notes, diagrams and audio for offline reading.','/pocket/en/']},
+  {zh:['随身阅读册','从八篇双语手记中挑选，按篇保存插图和音频。','/pocket/'],en:['Pocket reader','Choose any of eight bilingual field notes and save their diagrams and audio for offline reading.','/pocket/en/']},
   {zh:['制作日志','从公开提交查找作品的实现细节和历史版本。','/log/'],en:['Build log','Trace the implementation through public commits and original tests.','/log/en/']},
   {zh:['作品一页纸','浏览、打印或下载单页项目介绍 PDF。','/brief/'],en:['One-page portfolio','Read, print or download the illustrated project brief as a PDF.','/brief/en/']},
   ...labs.map(lab=>({...lab.page,group:'labs'})), ...journalEntries.map(note=>({...note,group:'notes'})),

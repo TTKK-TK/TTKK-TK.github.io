@@ -25,6 +25,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/code\/(?:(?:en\/)?index\.html|code\.css|navigation\.mjs)$/,
   /^\/social\/cards\/(?:saddle|whistle|room|beats|reflog|self-time|figures|shift)-(?:zh|en)\.jpg$/,
   /^\/download\/studio\/(?:(?:en\/)?index\.html|studio\.css|check-file\.mjs)$/,
   /^\/atlas\/(?:(?:en\/)?index\.html|atlas\.css|(?:atlas|model|copy|card)\.mjs|default-(?:map|zh|en)\.svg|default\.json|audio\/\d{2}\.wav)$/,

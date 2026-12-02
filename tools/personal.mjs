@@ -77,7 +77,7 @@ export function renderPersonal(locale, profileData=loadProfile()) {
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header class="mast"><div class="shell bar"><a class="brand" href="${en ? '../en/' : './'}" aria-label="TTKK-TK · ${t.home}"><img src="${root}mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
-  <nav aria-label="${en ? 'Main menu' : '主导航'}"><div class="wide-links">${sectionLinks}</div><details class="compact-menu"><summary>${menu}</summary><div>${sectionLinks}</div></details><a class="find" href="${root}find/${en ? 'en/' : ''}" title="${en ? 'Search the site' : '站内搜索'} (Ctrl / ⌘ K)" aria-label="${en ? 'Search the site' : '站内搜索'}" data-find><i class="magnifier" aria-hidden="true"></i></a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
+  <nav aria-label="${en ? 'Main menu' : '主导航'}"><div class="wide-links">${sectionLinks}<a href="${profile}">GitHub</a></div><details class="compact-menu"><summary>${menu}</summary><div>${sectionLinks}<a href="${profile}">GitHub</a></div></details><a class="find" href="${root}find/${en ? 'en/' : ''}" title="${en ? 'Search the site' : '站内搜索'} (Ctrl / ⌘ K)" aria-label="${en ? 'Search the site' : '站内搜索'}" data-find><i class="magnifier" aria-hidden="true"></i></a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
 </div></header>
 <main id="main">
   <section class="hero" aria-labelledby="identity"><div class="shell hero-layout">
@@ -95,10 +95,10 @@ export function renderPersonal(locale, profileData=loadProfile()) {
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
   <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="/bench/${en?'en/':''}">${en?'Run the checks':'亲手复算'}</a><a class="all" href="/lab/${en?'en/':''}">${en?'All experiments':'全部实验'}</a></div></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
-    <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Save three to read offline' : '保存三篇，断网阅读'}</a></div></div>
+    <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Choose notes for offline reading' : '选手记，断网读'}</a></div></div>
     <ul>${noteRows}</ul></div></section>
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
-    <div class="about-links"><a class="profile" href="${profile}">${t.github}</a><a class="profile" href="/brief/${en ? 'en/' : ''}">${en ? 'One-page portfolio' : '作品一页纸'}</a><a class="profile" href="/log/${en ? 'en/' : ''}">${en ? 'Build log' : '制作日志'}</a></div></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
+    <div class="about-links"><a class="profile" href="/code/${en ? 'en/' : ''}">${en ? 'Inside the code' : '读一段源码'}</a><a class="profile" href="${profile}">${t.github}</a><a class="profile" href="/brief/${en ? 'en/' : ''}">${en ? 'One-page portfolio' : '作品一页纸'}</a><a class="profile" href="/log/${en ? 'en/' : ''}">${en ? 'Build log' : '制作日志'}</a></div></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
 </main>
 <footer class="shell"><div class="footrow"><span class="signature">TTKK-TK<span>.</span></span><nav aria-label="${en ? 'Resources' : '更多入口'}"><a id="verification" href="${root}checks/${en ? 'en/' : ''}">${t.checks}</a><a href="${root}download/studio/${en ? 'en/' : ''}">${t.offline}</a><a href="#top">${t.top}</a></nav></div><p>${t.note}</p></footer>
 <script type="module" src="${root}assets/personal.mjs"></script></body></html>

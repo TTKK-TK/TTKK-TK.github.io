@@ -10,6 +10,7 @@ import { renderShowcase } from './showcase.mjs';
 import { renderLab } from './lab.mjs';
 import { renderAtlas, buildAtlasAssets } from './atlas.mjs';
 import { renderStudioDownload } from './studio-download.mjs';
+import { renderSourceWalk } from './source-walk.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -323,6 +324,7 @@ export async function build(check = false) {
       [join(root, 'lab', locale === 'en' ? 'en' : ''), renderLab(locale)],
       [join(root, 'atlas', locale === 'en' ? 'en' : ''), renderAtlas(locale)],
       [join(root,'download','studio',locale === 'en' ? 'en' : ''),renderStudioDownload(locale,studioRelease)],
+      [join(root,'code',locale === 'en' ? 'en' : ''),renderSourceWalk(locale)],
     ]) {
       const file = join(dir, 'index.html');
       if (check) {

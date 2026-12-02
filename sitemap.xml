@@ -111,6 +111,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/download/studio/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/code/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/code/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/code/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/code/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/checks/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/checks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/checks/en/"/>

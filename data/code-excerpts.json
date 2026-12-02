@@ -1,0 +1,171 @@
+{
+  "water": {
+    "code": {
+      "blob": "79d39b12b688286528ada06aa44b49711115368d",
+      "sha256": "fa41c42034a7655040d4ebf160db9d75e77b7bbb8ad9b1fc82264b8ca15a44b4",
+      "lines": [
+        "    while (heap_size) {",
+        "        const int32_t cell = pop(heap, &heap_size, filled);",
+        "        const int32_t x = cell % w, y = cell / w;",
+        "        order[visited++] = cell;",
+        "        for (int d = 0; d < 8; d++) {",
+        "            const int32_t next = neighbor(x, y, w, h, d);",
+        "            if (next < 0 || z[next] == BASIN_NODATA || filled[next] != BASIN_NODATA) continue;",
+        "            filled[next] = z[next] < filled[cell] ? filled[cell] : z[next];",
+        "            receiver[next] = cell;",
+        "            push(heap, &heap_size, next, filled);",
+        "        }",
+        "    }"
+      ]
+    },
+    "test": {
+      "blob": "c86d049926771db03269f5df292e40db99b64713",
+      "sha256": "99bc234a990aff3f5602839a944c51465b7cbbf5a28af47cc053e5d151fc42f0",
+      "lines": [
+        "static void random_reference(void) {",
+        "    for (int trial = 0; trial < 450; trial++) {",
+        "        const int w = 1 + (int)(random32()%11), h = 1 + (int)(random32()%11);",
+        "        int32_t *a = new_arena((uint32_t)w,(uint32_t)h);",
+        "        for (int i = 0; i < w*h; i++) {",
+        "            a[i] = trial%4 == 0 ? 0 : (int32_t)(random32()%13) - 6;",
+        "            if (trial%3 != 0 && random32()%11 == 0) a[i] = BASIN_NODATA;",
+        "        }",
+        "        calculate(a,(uint32_t)w,(uint32_t)h);",
+        "        verify_small(a,w,h); free(a);",
+        "    }",
+        "}"
+      ]
+    }
+  },
+  "schedule": {
+    "code": {
+      "blob": "edd15caae87d99944c0423d67229393d51265bca",
+      "sha256": "545ac6d9728d095cc5cb2c35a18288551c1e3f3f31c86e23c7ddf049b3ddd78c",
+      "lines": [
+        "  search(0, {0, 0});",
+        "  const bool feasible = best.moved != inf;",
+        "  const bool proved =",
+        "      feasible &&",
+        "      (!cut || (recorded_root && !less(root_bound, best)) || n == 0);",
+        "  const int status = proved ? 1 : feasible ? 2 : cut ? 3 : 0;",
+        "  const Score lower = proved ? best : root_bound;",
+        "  output[0] = status;",
+        "  output[1] = visited;",
+        "  output[2] = feasible ? best.moved : -1;",
+        "  output[3] = feasible ? best.preference : -1;",
+        "  output[4] = lower.moved;",
+        "  output[5] = lower.preference;"
+      ]
+    },
+    "test": {
+      "blob": "e720237aa8a85ea18e419a50784e4318f9eaf84c",
+      "sha256": "9084d2b419fa46647dccc286dcf3c1894137cfddc288ec6809db410804b48359",
+      "lines": [
+        "  assert(sm_solve(2, 2, 2, 4, 1000, 10000) == 1);",
+        "  const int32_t *out = sm_output();",
+        "  assert(out[2] == 0 && out[3] == 1 && out[10] == 1 && out[11] == 2);",
+        "  assert(sm_solve(2, 2, 2, 4, 3, 10000) == 2);",
+        "  assert(out[3] == 9 && out[5] == 0 && out[9] == 1);",
+        "  assert(sm_solve(2, 2, 2, 4, 10000, 1) == 3 && out[8] == 1 && out[9] == 2);"
+      ]
+    }
+  },
+  "shifts": {
+    "code": {
+      "blob": "ea63a7e3b3d260c923b3ca2b48c9c5ab3166bcff",
+      "sha256": "ed10873b8fdf22b4891c417add06094a21515f22e1075152a6220adef8834876",
+      "lines": [
+        "func (s *shiftClock) integrate(dt int64, waiting, busy int, desks []slot) {",
+        "\trow := s.current()",
+        "\trow.ScheduledMS += dt * int64(row.Open)",
+        "\trow.BusyMS += dt * int64(busy)",
+        "\trow.QueueAreaMS += dt * int64(waiting)",
+        "\tfor _, desk := range desks[row.Open:] {",
+        "\t\tif desk.job >= 0 {",
+        "\t\t\trow.DrainingMS += dt",
+        "\t\t}",
+        "\t}",
+        "}"
+      ]
+    },
+    "test": {
+      "blob": "903b6ec52626f3e1bb191352fc2e045a283be37c",
+      "sha256": "1b7d106cb83318bc39f4faac997966c80c1d04dc5ae080c5cbd98fc336c685c5",
+      "lines": [
+        "\t\tsums[which].ScheduledMS += int64(open)",
+        "\t\tfor k, i := range slots {",
+        "\t\t\tif i >= 0 {",
+        "\t\t\t\tsums[which].BusyMS++",
+        "\t\t\t\tif k >= open {",
+        "\t\t\t\t\tsums[which].DrainingMS++",
+        "\t\t\t\t}",
+        "\t\t\t}",
+        "\t\t}"
+      ]
+    }
+  },
+  "links": {
+    "code": {
+      "blob": "9481b4972cd8df03133aef988305a7ceab36dede",
+      "sha256": "759e3030bd0ede416fe10a717cd64223931b503782f30ea4c671dc40aa71bc8b",
+      "lines": [
+        "def changed_fields(left, right, same_text):",
+        "    if len(left) != len(right):",
+        "        return [\"count\"]",
+        "    changes = [key for key in (\"label\", \"mode\", \"destination\", \"doc_location\")",
+        "               if any(a[key] != b[key] for a, b in zip(left, right))]",
+        "    if same_text and any((a[\"start\"], a[\"end\"]) != (b[\"start\"], b[\"end\"]) for a, b in zip(left, right)):",
+        "        changes.append(\"span\")",
+        "    return changes"
+      ]
+    },
+    "test": {
+      "blob": "7f114ad447b1068fff6c3d5d20f617c5ed2a1cad",
+      "sha256": "38060abf1b523359acd95d8fc17f3f562d93d60956dd952eea9b0a163078a063",
+      "lines": [
+        "        self.assertEqual(report[\"summary\"], {\"added\": 0, \"removed\": 0, \"modified\": 4, \"moved\": 0, \"equal\": 4})",
+        "        changed = [r for r in report[\"rows\"] if r[\"link_changed\"]]",
+        "        self.assertEqual(len(changed), 4)",
+        "        self.assertEqual(sum(r[\"text_changed\"] for r in changed), 1)",
+        "        self.assertFalse(any(r[\"structure_changed\"] for r in changed))",
+        "        external, bookmark, label, header = changed",
+        "        self.assertEqual(external[\"link_details\"][\"after\"][0][\"label\"], \"下载观测表\")",
+        "        self.assertIn(\"v2?sheet=A&unit=cm\", external[\"link_details\"][\"after\"][0][\"destination\"])",
+        "        self.assertEqual(bookmark[\"link_details\"][\"after\"][0][\"destination\"], \"#PierEast\")",
+        "        self.assertEqual(label[\"link_fields\"], [\"label\"])"
+      ]
+    }
+  },
+  "routes": {
+    "code": {
+      "blob": "4b4ec4bd9d2729dbd9244ae9c23e989f0119af8e",
+      "sha256": "9f3fb04cd38b50b3afba2be765da405cb17e894ef4734218a0a7b66d745f8b37",
+      "lines": [
+        "    if(current!==to){",
+        "      for(const [next,cost] of adj[current]){",
+        "        if(settled.has(next))continue;",
+        "        const old=distance[next],candidate=best+cost;",
+        "        if(candidate<old){distance[next]=candidate;parents[next]=[current];}",
+        "        else if(candidate===old)parents[next].push(current);",
+        "        updates.push({next,cost,old,candidate,kind:candidate<old?'shorter':candidate===old?'equal':'keep'});",
+        "      }",
+        "    }"
+      ]
+    },
+    "test": {
+      "blob": "ab9cdd50e4a5d9e9af497b37e11187cb65db3d2b",
+      "sha256": "648fa4b805d1470f917566712b0f93ebf3a3b9decf7b0283bb193cb8d251bc7f",
+      "lines": [
+        "test('all 1,024 link-failure combinations and 49 ordered endpoint pairs match simple-path enumeration',()=>{",
+        "  // The reference visits every simple path. It never chooses a nearest node,",
+        "  // relaxes an edge, or consults the implementation's distance/predecessor arrays.",
+        "  for(let mask=0;mask<(1<<links.length);mask++){",
+        "    const closed=links.filter((_,i)=>mask&(1<<i)).map(l=>l.id);",
+        "    const neighbors=Object.fromEntries(nodeIds.map(id=>[id,[]]));",
+        "    for(const {id,a,b,cost} of links)if(!closed.includes(id)){neighbors[a].push([b,cost]);neighbors[b].push([a,cost]);}",
+        "    for(const from of nodeIds){",
+        "      const best=Object.fromEntries(nodeIds.map(id=>[id,Infinity])),all=Object.fromEntries(nodeIds.map(id=>[id,[]]));"
+      ]
+    }
+  }
+}
