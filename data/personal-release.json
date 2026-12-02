@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-03",
+  "siteCommit": "774dbd848d4140cfd6a973b3fe7c244a4b0c029b",
+  "run": "46940041535",
+  "files": [
+    {"platform":"windows-x64","bytes":22834663,"sha256":"5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"},
+    {"platform":"linux-x64","bytes":22758844,"sha256":"465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"},
+    {"platform":"macos-arm64","bytes":22588763,"sha256":"d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"}
+  ]
+}

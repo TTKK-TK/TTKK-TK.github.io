@@ -37,6 +37,7 @@ export function renderDownload(lang,r=record){
     '<meta name="theme-color" content="#f6f5ee"><title>'+x.title+' · TTKK-TK</title><link rel="icon" href="'+root+'mark.svg"><link rel="stylesheet" href="'+root+'style.css"><link rel="stylesheet" href="'+root+'download/style.css"></head>'+
     '<body><header><div class="inner nav"><a class="brand" href="'+gallery+'"><img src="'+root+'mark.svg" alt="">TTKK-TK</a><nav><a href="'+x.otherPath+'">'+x.other+'</a><a href="'+site+'">'+x.source+'</a></nav></div></header>'+
     '<main class="inner" data-copied="'+chars(x.copied)+'" data-failed="'+chars(x.failed)+'"><section class="download-intro"><h1>'+x.title+'</h1><p>'+x.intro(r.projectCount)+'</p><span>v'+r.version+'</span></section>'+
+    '<aside class="site-kit"><strong>'+(lang==='en'?'Looking for the entire personal site?':'想把整个个人网站一起带走？')+'</strong><p>'+(lang==='en'?'The site edition includes the bilingual homepage, four labs, both films and all eight tools.':'整站版收录中英文首页、四个互动实验、两部录像和八个工具。')+'</p><a href="/download/studio/'+(lang==='en'?'en/':'')+'">'+(lang==='en'?'Download the offline site':'下载整站演示版')+'</a></aside>'+
     '<section class="download-grid">'+cards+'</section><p class="download-note">'+x.privacy+'</p><p><a href="'+assets+'SHA256SUMS">'+x.checksum+' ↗</a></p><p id="copyStatus" role="status"></p><footer><a href="'+gallery+'">← '+x.home+'</a></footer></main>'+
     '<script type="module" src="'+root+'download/copy.mjs"></script></body></html>\n';
 }

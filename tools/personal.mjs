@@ -14,7 +14,7 @@ const words = {
     specimen: '地形习作', rotate: '旋转', reset: '复位', drag: '拖动可旋转，键盘可用左右键。',
     terrainAlt: '一块有山脊、河谷和岩层的合成地形',
     bioHead: '关于我',
-    github: '去 GitHub 看源码', checks: '查看验证记录', offline: '下载离线合集', top: '回到顶部',
+    github: '去 GitHub 看源码', checks: '查看验证记录', offline: '整站离线版', top: '回到顶部',
     note: '这些作品使用 AI 辅助开发。',
     focus: ['改一格高程，看水流改道。', '圈出一声尖响，听听前后的差别。', '关闭一间教室，算出最少要挪几场课。'],
     category: ['地形与水文', '声音与信号', '排程与优化'],
@@ -29,7 +29,7 @@ const words = {
     specimen: 'Terrain study', rotate: 'Rotate', reset: 'Reset', drag: 'Drag to rotate, or use the left and right arrow keys.',
     terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
     bioHead: 'About me',
-    github: 'Find me on GitHub', checks: 'Verification records', offline: 'Download the offline kit', top: 'Back to top',
+    github: 'Find me on GitHub', checks: 'Verification records', offline: 'Download the offline site', top: 'Back to top',
     note: 'These projects were developed with AI assistance.',
     focus: ['Change one elevation and follow the water.', 'Select a whistle, then listen to the difference.', 'Close a classroom and find the fewest sessions to move.'],
     category: ['Terrain & water', 'Sound & signal', 'Scheduling'],
@@ -99,7 +99,7 @@ export function renderPersonal(locale, profileData=loadProfile()) {
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
     <div class="about-links"><a class="profile" href="${profile}">${t.github}</a><a class="profile" href="/brief/${en ? 'en/' : ''}">${en ? 'One-page portfolio' : '作品一页纸'}</a><a class="profile" href="/log/${en ? 'en/' : ''}">${en ? 'Build log' : '制作日志'}</a></div></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
 </main>
-<footer class="shell"><div class="footrow"><span class="signature">TTKK-TK<span>.</span></span><nav aria-label="${en ? 'Resources' : '更多入口'}"><a id="verification" href="${root}checks/${en ? 'en/' : ''}">${t.checks}</a><a href="${root}download/${en ? 'en/' : ''}">${t.offline}</a><a href="#top">${t.top}</a></nav></div><p>${t.note}</p></footer>
+<footer class="shell"><div class="footrow"><span class="signature">TTKK-TK<span>.</span></span><nav aria-label="${en ? 'Resources' : '更多入口'}"><a id="verification" href="${root}checks/${en ? 'en/' : ''}">${t.checks}</a><a href="${root}download/studio/${en ? 'en/' : ''}">${t.offline}</a><a href="#top">${t.top}</a></nav></div><p>${t.note}</p></footer>
 <script type="module" src="${root}assets/personal.mjs"></script></body></html>
 `;
 }
