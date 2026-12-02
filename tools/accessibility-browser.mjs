@@ -26,19 +26,25 @@ async function scanPage(page, route, viewport) {
   });
   if (violations.length) findings.push({route,viewport,violations});
 }
+async function visibleKeyboardFocus(page) {
+  return page.evaluate(() => {
+    const node = document.activeElement;
+    if (!node?.matches(':focus-visible')) return false;
+    // Each wrapped line of an inline link has its own box. Line spacing is outside the link.
+    return [...node.getClientRects()].some(rect => {
+      const left = Math.max(rect.left,0), right = Math.min(rect.right,innerWidth);
+      const top = Math.max(rect.top,0), bottom = Math.min(rect.bottom,innerHeight);
+      if (right <= left || bottom <= top) return false;
+      return node.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+    });
+  });
+}
+
 async function tabTo(page, selector) {
   const count = await page.locator('a[href], button, input, summary, select, [tabindex]').count();
   for (let i = 0; i <= count + 8; i++) {
     if (await page.evaluate(selector => document.activeElement?.matches(selector),selector)) {
-      const exposed = await page.evaluate(() => {
-        const node = document.activeElement, rect = node.getBoundingClientRect();
-        const left = Math.max(rect.left,0), right = Math.min(rect.right,innerWidth);
-        const top = Math.max(rect.top,0), bottom = Math.min(rect.bottom,innerHeight);
-        if (right <= left || bottom <= top) return false;
-        const atCenter = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
-        return node.matches(':focus-visible') && node.contains(atCenter);
-      });
-      assert.ok(exposed,selector + ' keyboard focus obscured at ' + page.url());
+      assert.ok(await visibleKeyboardFocus(page),selector + ' keyboard focus obscured at ' + page.url());
       return;
     }
     await page.keyboard.press('Tab');
@@ -81,7 +87,13 @@ async function keyboardChecks(page, base) {
   const response = await page.request.head(pdf);
   assert.equal(response.status(),200); assert.match(response.headers()['content-type'],/pdf/);
   await page.goto(base + '/log/en/');
-  await tabTo(page,'a[href^="#entry-"]'); await page.keyboard.press('Enter');
+  await tabTo(page,'a[href^="#entry-"]');
+  // A full-screen overlay must still cause a failure, even when a title has several visible line boxes.
+  const overlay = await page.addStyleTag({content:'body::after{content:"";position:fixed;inset:0;z-index:2147483647;background:white;pointer-events:auto}'});
+  assert.equal(await visibleKeyboardFocus(page),false,'an overlay completely covers the focused entry link');
+  await overlay.evaluate(el=>el.remove());
+  assert.ok(await visibleKeyboardFocus(page));
+  await page.keyboard.press('Enter');
   assert.match(new URL(page.url()).hash,/^#entry-/);
   await page.goto(base + '/tour/en/');
   await tabTo(page,'.seek'); await page.keyboard.press('Enter');
