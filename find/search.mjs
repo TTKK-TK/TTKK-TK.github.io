@@ -79,7 +79,7 @@ function show(updateUrl) {
           .sort((a, b) => b.hits - a.hits);
         const best = ranked[0];
         if (best?.hits && !title.includes(phrase)) {
-          link.setAttribute('href', href + '#' + best.part.id);
+          link.setAttribute('href', href.split('#')[0] + '#' + best.part.id);
           link.append(excerpt(best.part, terms));
           score += best.hits * 2;
         }

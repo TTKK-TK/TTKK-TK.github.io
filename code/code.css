@@ -147,6 +147,11 @@
   gap: 1rem;
   padding: 0 0.9rem;
 }
+.source-line:target {
+  box-shadow: inset .22rem 0 #f0dc81, inset 0 -1px #c1cd92;
+  background:#3a4c32;
+  color:#fffbe8;
+}
 .ln {
   display: inline-block;
   min-width: 3ch;

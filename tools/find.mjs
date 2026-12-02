@@ -1,5 +1,6 @@
 import { projects, categories } from '../data/projects.mjs';
 import { ownerProjectViews } from './owner-projects.mjs';
+import {sourceRows} from './source-search.mjs';
 import { labs } from '../data/personal-pages.mjs';
 import { journalEntries } from './journal-index.mjs';
 import { readFileSync } from 'node:fs';
@@ -198,19 +199,19 @@ function entries(locale, ownerRecords) {
     aliases:[item.title,item.owner,item.repo,item.desc,item.tech,otherLanguage.get(item.id).title,
       otherLanguage.get(item.id).desc,otherLanguage.get(item.id).tech].join(' '),
   }));
-  return [...additions,...items];
+  return [...additions,...items,...sourceRows(locale)];
 }
 
 export function renderFind(locale, ownerRecords) {
   const en = locale === 'en';
   const lang = en ? 'en' : 'zh-CN';
-  const t = { ...labels[locale], labs: en ? 'Experiments' : '实验', notes: en ? 'Notes' : '手记' };
+  const t = { ...labels[locale], labs: en ? 'Experiments' : '实验', notes: en ? 'Notes' : '手记',code:en?'Source code':'源码' };
   const path = '/find/' + (en ? 'en/' : '');
   const localized = entries(locale, ownerRecords);
   const searchable = Object.fromEntries(
     localized
-      .filter((item) => Object.hasOwn(passages, item.url))
-      .map((item) => [item.url, passages[item.url]])
+      .filter((item) => item.parts||Object.hasOwn(passages, item.url))
+      .map((item) => [item.url, item.parts||passages[item.url]])
   );
   const rows = localized
     .map(
@@ -227,7 +228,7 @@ export function renderFind(locale, ownerRecords) {
   <body id="top"><a href="#results" class="skip">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="${en ? '/en/' : '/'}" aria-label="TTKK-TK · ${t.home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${en ? '/en/' : '/'}">${t.home}</a><a class="language" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/find/' : '/find/en/'}">${t.other}</a></nav></div></header>
   <main class="search-page shell"><h1>${t.title}<span>.</span></h1><p class="search-intro">${t.hint}</p>
   <form id="lookup" role="search" hidden><label class="sr" for="term">${t.search}</label><div class="searchbox"><i class="magnifier" aria-hidden="true"></i><input type="search" id="term" name="q" placeholder="${t.placeholder}" autocomplete="off" maxlength="180"><button id="clear" type="button" hidden>${t.clear}</button></div>
-  <div class="scopes" aria-label="${t.title}">${['all', 'projects', 'labs', 'notes', 'pages'].map((key) => `<button type="button" data-scope="${key}" aria-pressed="${key === 'all'}">${t[key]}</button>`).join('')}</div></form>
+  <div class="scopes" aria-label="${t.title}">${['all', 'projects', 'labs', 'notes', 'code', 'pages'].map((key) => `<button type="button" data-scope="${key}" aria-pressed="${key === 'all'}">${t[key]}</button>`).join('')}</div></form>
   <p class="result-count" role="status" data-unit="${t.count}"></p><ul id="results" tabindex="-1">${rows}</ul><p id="nothing" hidden>${t.zero}</p>
   </main><script type="application/json" id="passages">${JSON.stringify(searchable).replaceAll('<', '\\u003c')}</script><script type="module" src="/find/search.mjs"></script></body></html>
 `;

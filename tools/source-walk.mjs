@@ -22,7 +22,7 @@ function excerpt(item, role, labels) {
   const markup = lines
     .map(
       (line, i) =>
-        `<span class="source-line${start + i === focus ? ' chosen' : ''}"><span class="ln" aria-hidden="true">${start + i}</span><span>${escape(line)}</span></span>`
+        `<span id="${item.id}-${role}-L${start+i}" class="source-line${start + i === focus ? ' chosen' : ''}"><span class="ln" aria-hidden="true">${start + i}</span><span>${escape(line)}</span></span>`
     )
     .join('');
   return `<div class="excerpt-head"><span>${labels[role]}</span><div class="excerpt-links"><a href="${link}">${escape(path)} · ${start}–${end}</a><a href="${raw}" aria-label="${labels.raw} · ${escape(path)}">${labels.raw}</a></div></div><pre class="source-pre" tabindex="0" aria-label="${labels[role]} · ${escape(path)}"><code>${markup}</code></pre>`;
@@ -73,5 +73,5 @@ export function renderSourceWalk(lang) {
     <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/code/code.css"></head><body><a class="skip" href="#cases">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${en ? 'en/' : ''}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/${en ? 'en/' : ''}">${t.home}</a><a class="language" id="other" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/code/' : '/code/en/'}">${t.other}</a></nav></div></header>
     <main class="shell codebook"><h1>${t.title}<span>.</span></h1><p class="lede">${t.intro}</p>
     <nav class="jump" aria-label="${en ? 'Programming languages' : '编程语言'}">${sourceWalk.map((s) => `<a href="#${s.id}">${s.language}</a>`).join('')}</nav>
-    <p class="hint">${t.instruction}</p><div id="cases">${sections}</div></main><script type="module" src="/code/navigation.mjs"></script></body></html>`;
+    <p class="hint">${t.instruction} <a href="/find/${en?'en/':''}?type=code&amp;focus=1">${en?'Search these files and code lines':'搜索文件名和代码行'}</a></p><div id="cases">${sections}</div></main><script type="module" src="/code/navigation.mjs"></script></body></html>`;
 }

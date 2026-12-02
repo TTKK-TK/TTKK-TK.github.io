@@ -32,4 +32,22 @@ export async function checkFind(page, base) {
   await paragraph.click();
   const fragment = new URL(page.url()).hash;
   assert.ok(await page.locator(fragment).isVisible());
+  await page.goto(new URL('/find/?q=BASIN_NODATA&type=code',base).href);
+  const codeHit=page.locator('li[data-result="code"]:visible a');
+  assert.equal(await codeHit.count(),1);
+  assert.match(await codeHit.locator('mark').first().innerText(),/BASIN_NODATA/i);
+  assert.equal(await codeHit.getAttribute('href'),'/code/#water-code-L121');
+  await codeHit.click();
+  assert.ok(await page.locator('#water').evaluate(section=>section.open));
+  assert.match(await page.locator(':target').innerText(),/BASIN_NODATA/);
+  await page.locator('#other').click();
+  assert.equal(new URL(page.url()).hash,'#water-code-L121');
+  assert.ok(await page.locator('#water-code-L121').isVisible());
+  await page.goto(new URL('/find/en/?q=tests%2Fcore_test.cpp+sm_solve&type=code',base).href);
+  const testHit=page.locator('li[data-result="code"]:visible a');
+  assert.equal(await testHit.count(),1);
+  assert.match(await testHit.getAttribute('href'),/\/code\/en\/#schedule-test-L\d+/);
+  await testHit.click();
+  assert.ok(await page.locator('#schedule').evaluate(section=>section.open));
+  assert.match(await page.locator(':target').innerText(),/sm_solve/);
 }

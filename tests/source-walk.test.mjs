@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sourceWalk } from '../data/source-walk.mjs';
 import { renderSourceWalk } from '../tools/source-walk.mjs';
+import { sourceRows } from '../tools/source-search.mjs';
 
 test('each implementation and test excerpt retains its exact source range and parent revision', async () => {
   const snapshots = JSON.parse(
@@ -11,6 +12,14 @@ test('each implementation and test excerpt retains its exact source range and pa
   assert.equal(new Set(sourceWalk.map((entry) => entry.language)).size, 5);
   for (const locale of ['zh', 'en']) {
     const html = renderSourceWalk(locale);
+    for (const row of sourceRows(locale)){
+      assert.equal(row.group,'code');
+      assert.ok(html.includes('id="'+row.url.split('#')[1]+'"'));
+      for(const part of row.parts){
+        assert.match(part.title,/ · L\d+$/);
+        assert.ok(html.includes('id="'+part.id+'"'),'Missing line link '+part.id);
+      }
+    }
     for (const entry of sourceWalk)
       for (const kind of ['code', 'test']) {
         const [file, begin, end, focus] = entry[kind];
