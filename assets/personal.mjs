@@ -7,6 +7,12 @@ function restoreProjectLink() {
 }
 restoreProjectLink();
 window.addEventListener('hashchange', restoreProjectLink);
+window.addEventListener('keydown', event => {
+  if (!event.defaultPrevented && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    location.assign(document.querySelector('[data-find]').href + '?focus=1');
+  }
+});
 
 const canvas = document.querySelector('[data-terrain]');
 if (canvas && canvas.getContext('2d')) {

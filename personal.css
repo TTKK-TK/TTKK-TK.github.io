@@ -40,6 +40,9 @@ a:focus-visible, button:focus-visible, canvas:focus-visible {
 .bar nav a, footer nav a { padding-block: .7rem; }
 .bar nav a:hover, footer a:hover, .card-links a:hover { text-decoration: underline; text-underline-offset: .28rem; }
 .bar .language { padding: .4rem .9rem; border: 1px solid #aab6a9; border-radius: 2rem; }
+.bar .find { display: grid; place-items: center; min-width: 28px; min-height: 34px; }
+.magnifier { position: relative; width: .89rem; height: .89rem; border: 1.8px solid currentColor; border-radius: 50%; display: inline-block; flex: none; }
+.magnifier::after { content: ''; position: absolute; width: .43rem; height: 1.8px; background: currentColor; right: -.33rem; bottom: -.15rem; rotate: 47deg; }
 .hero {
   position: relative;
   background: radial-gradient(ellipse at 77% 65%, #e8efdc88, transparent 49%), #f4f6ed;

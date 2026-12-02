@@ -20,6 +20,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/find\/(?:(?:en\/)?index\.html|search\.(?:css|mjs))$/,
   /^\/(?:en\/)?(?:work\/)?index\.html$/,
   /^\/tour\/(?:index\.html|style\.css|poster\.jpg|three-tools\.webm|captions\.vtt)$/,
   /^\/field\/(?:(?:en\/)?index\.html|style\.css|(?:app|hydrology|map)\.mjs)$/,

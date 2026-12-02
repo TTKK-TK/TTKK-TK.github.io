@@ -1,0 +1,48 @@
+import {projects, categories} from '../data/projects.mjs';
+
+const origin = 'https://ttkk-tk.github.io';
+const labels = {
+  zh: {title:'站内搜索', home:'个人主页', other:'English', projects:'工具', pages:'站内页面', search:'搜索', all:'全部', clear:'清除条件', zero:'没有找到，试试作品名或技术名。', placeholder:'例如：声音、WAV、课表', count:'个结果', hint:'按名称、问题或技术查找。', skip:'跳到搜索结果'},
+  en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
+};
+const sitePages = [
+  {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
+  {zh:['27 秒实操','看三段真实操作，配中文字幕。','/tour/'],en:['27-second tour','Watch three real workflows with Chinese captions.','/tour/']},
+  {zh:['复核记录','查看项目的源码版本、测试和部署。','/checks/'],en:['Verification records','Inspect source revisions, tests and deployments.','/checks/en/']},
+  {zh:['下载离线合集','Windows、Linux 和 Apple 芯片 Mac 的可下载工具。','/download/'],en:['Offline downloads','Download the tools for Windows, Linux or Apple silicon Macs.','/download/en/']},
+];
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const languages = ['zh','en'];
+
+function entries(locale) {
+  const items = projects.map(p => ({
+    group:'projects', title:p.repo, sub:p[locale].title, info:p[locale].desc, url:origin+'/' + p.repo + '/' + p.path,
+    aliases:[p.tech, ...languages.flatMap(l => [p[l].title, p[l].desc, p[l].measure, categories[p.category][l]])].join(' '),
+  }));
+  for (const page of sitePages) {
+    const [title, info, url] = page[locale];
+    items.push({group:'pages',title,info,url,sub:'',aliases:languages.flatMap(l => page[l].slice(0,2)).join(' ')});
+  }
+  return items;
+}
+
+export function renderFind(locale) {
+  const en = locale === 'en';
+  const lang = en ? 'en' : 'zh-CN';
+  const t = labels[locale];
+  const path = '/find/' + (en ? 'en/' : '');
+  const localized = entries(locale);
+  const rows = localized.map(item => `<li data-result="${item.group}" data-keywords="${escape(item.title+' '+item.aliases)}">
+    <a href="${item.url}"><span class="entry"><strong>${escape(item.title)}</strong>${item.sub ? ' <span>'+escape(item.sub)+'</span>' : ''}</span><span class="desc">${escape(item.info)}</span><small>${escape(t[item.group])}</small></a></li>`).join('\n');
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.hint}">
+  <link rel="canonical" href="${origin}${path}"><link rel="alternate" hreflang="zh-CN" href="${origin}/find/"><link rel="alternate" hreflang="en" href="${origin}/find/en/">
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/find/search.css"></head>
+  <body id="top"><a href="#results" class="skip">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="${en ? '/en/' : '/'}" aria-label="TTKK-TK · ${t.home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${en ? '/en/' : '/'}">${t.home}</a><a class="language" hreflang="${en?'zh-CN':'en'}" href="${en?'/find/':'/find/en/'}">${t.other}</a></nav></div></header>
+  <main class="search-page shell"><h1>${t.title}<span>.</span></h1><p class="search-intro">${t.hint}</p>
+  <form id="lookup" role="search" hidden><label class="sr" for="term">${t.search}</label><div class="searchbox"><i class="magnifier" aria-hidden="true"></i><input type="search" id="term" name="q" placeholder="${t.placeholder}" autocomplete="off" maxlength="180"><button id="clear" type="button" hidden>${t.clear}</button></div>
+  <div class="scopes" aria-label="${t.title}">${['all','projects','pages'].map(key => `<button type="button" data-scope="${key}" aria-pressed="${key==='all'}">${t[key]}</button>`).join('')}</div></form>
+  <p class="result-count" role="status" data-unit="${t.count}"></p><ul id="results" tabindex="-1">${rows}</ul><p id="nothing" hidden>${t.zero}</p>
+  </main><script type="module" src="/find/search.mjs"></script></body></html>
+`;
+}

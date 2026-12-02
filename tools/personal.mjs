@@ -68,7 +68,7 @@ export function renderPersonal(locale) {
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header class="mast"><div class="shell bar"><a class="brand" href="${en ? '../en/' : './'}" aria-label="TTKK-TK · ${t.home}"><img src="${root}mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
-  <nav aria-label="${en ? 'Main menu' : '主导航'}"><a href="#projects">${t.work}</a><a href="#about">${t.about}</a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
+  <nav aria-label="${en ? 'Main menu' : '主导航'}"><a href="#projects">${t.work}</a><a href="#about">${t.about}</a><a class="find" href="${root}find/${en ? 'en/' : ''}" title="${en ? 'Search the site' : '站内搜索'} (Ctrl / ⌘ K)" aria-label="${en ? 'Search the site' : '站内搜索'}" data-find><i class="magnifier" aria-hidden="true"></i></a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
 </div></header>
 <main id="main">
   <section class="hero" aria-labelledby="identity"><div class="shell hero-layout">

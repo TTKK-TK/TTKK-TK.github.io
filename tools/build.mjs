@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
+import { renderFind } from './find.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -300,6 +301,7 @@ export async function build(check = false) {
     for (const [dir, html] of [
       [languageDir, renderPersonal(locale)],
       [join(languageDir, 'work'), render(locale)],
+      [join(root, 'find', locale === 'en' ? 'en' : ''), renderFind(locale)],
     ]) {
       const file = join(dir, 'index.html');
       if (check) {
