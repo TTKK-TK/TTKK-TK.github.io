@@ -6,6 +6,7 @@ import { renderFind } from './find.mjs';
 import { sitemap } from './sitemap.mjs';
 import { renderBrief } from './brief.mjs';
 import { renderLogbook } from './logbook.mjs';
+import { renderShowcase } from './showcase.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -215,7 +216,7 @@ export function render(locale) {
     escape(l.intro) +
     '</p><div class="hero-actions"><a class="cta" href="#projects">' +
     l.browse +
-    ' ↓</a><a class="offline-link" href="'+p+(locale==='en'?'download/en/':'download/')+'">' +
+    ' ↓</a><a class="offline-link" href="'+p+'show/'+(locale==='en'?'en/':'')+'">'+(locale==='en'?'Build a showcase':'挑几件作品一起分享')+'</a><a class="offline-link" href="'+p+(locale==='en'?'download/en/':'download/')+'">' +
     (locale==='en'?'Download the offline kit':'下载离线版') + ' ↗</a><a class="offline-link" href="'+p+'tour/'+(locale==='en'?'en/':'')+'">'+
     (locale==='en'?'Watch the 27-second tour':'看 27 秒实操')+' ▷</a></div></div>' +
     '<figure class="showcase"><div class="stage"><img class="under" src="' +
@@ -313,6 +314,7 @@ export async function build(check = false) {
       [join(root, 'find', locale === 'en' ? 'en' : ''), renderFind(locale)],
       [join(root, 'brief', locale === 'en' ? 'en' : ''), renderBrief(locale)],
       [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogbook(locale)],
+      [join(root, 'show', locale === 'en' ? 'en' : ''), renderShowcase(locale)],
     ]) {
       const file = join(dir, 'index.html');
       if (check) {

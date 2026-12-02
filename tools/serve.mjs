@@ -24,7 +24,8 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
-  /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/default(?:-[ab]\.wav|\.csv))$/,
+  /^\/show\/(?:(?:en\/)?index\.html|show\.(?:css|mjs))$/,
+  /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/(?:default(?:-[ab]\.wav|\.csv)|pulse-(?:65|135)\.wav|steady-(?:35|65|95|135)\.wav))$/,
   /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,
   /^\/pocket\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|(?:app|note)\.mjs|sw\.js|(?:note|style)\.css|edition\.json)$/,
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp))$/,

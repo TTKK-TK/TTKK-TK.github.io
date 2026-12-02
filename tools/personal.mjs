@@ -93,7 +93,7 @@ export function renderPersonal(locale) {
     </div><figcaption><a class="field-link" href="${field[locale][2]}"><i aria-hidden="true">∿</i> ${en ? 'Drop rain on this terrain' : '在这座山上落一滴雨'}</a><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
     <span class="sr" id="terrain-help">${t.drag}</span></figure>
   </div></section>
-  <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><a class="all" href="work/">${t.all}</a></div>
+  <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="${root}show/${en ? 'en/' : ''}">${en ? 'Build a showcase' : '自选展示清单'}</a><a class="all" href="work/">${t.all}</a></div></div>
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
   <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">

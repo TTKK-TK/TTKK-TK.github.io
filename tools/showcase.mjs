@@ -1,0 +1,40 @@
+import {projects} from '../data/projects.mjs';
+import {labs} from '../data/personal-pages.mjs';
+
+const site='https://ttkk-tk.github.io';
+const owner='https://github.com/TTKK-TK';
+const languages={
+  zh:{title:'展示清单',intro:'挑出想给别人看的作品，排好顺序。对方打开分享链接，就能一件件看下去。',home:'个人主页',other:'English',topics:'从一条路线开始',kinds:['算法与地形','声音和影像','开发工具'],choose:'可选作品',order:'展示顺序',start:'开始展示',copy:'复制展示链接',up:'向前移',down:'向后移',remove:'移除',open:'打开作品',proof:'查看依据',edit:'编辑清单',prev:'上一个',next:'下一个',full:'全屏',empty:'先选一件想展示的作品。',plain:'下面三个作品可以直接打开。启用浏览器脚本后还可以自选顺序、生成展示链接。',default:'推荐起点',status:'件已选',copied:'展示链接已复制。',fallback:'选中下方网址即可复制。',step:'展示进度',share:'展示网址',back:'返回',max:'最多可选六件。',skip:'跳到清单'},
+  en:{title:'Build a showcase',intro:'Choose the work you want someone to see, set the order and send one link. They can follow it one project at a time.',home:'Homepage',other:'中文',topics:'Start with a route',kinds:['Algorithms & terrain','Sound & film','Developer tools'],choose:'Available work',order:'Your running order',start:'Start presenting',copy:'Copy showcase link',up:'Move earlier',down:'Move later',remove:'Remove',open:'Open the project',proof:'See the evidence',edit:'Edit selection',prev:'Previous',next:'Next',full:'Full screen',empty:'Choose a project to get started.',plain:'Open the three projects below directly. With JavaScript enabled you can choose the order and share your own showcase.',default:'Suggested starting points',status:'selected',copied:'Showcase link copied.',fallback:'Select and copy the address below.',step:'Presentation progress',share:'Showcase address',back:'Back',max:'Choose up to six.',skip:'Skip to the showcase'},
+};
+
+export function renderShowcase(lang){
+  const en=lang==='en', t=languages[lang], locale=en?'en':'zh-CN', home=en?'/en/':'/';
+  const html=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const labSources={field:'field/hydrology.test.mjs',routes:'routes/model.test.mjs',prints:'prints/plate.test.mjs'};
+  const records=[
+    ...projects.map(p=>({id:p.repo.toLowerCase(),name:p.repo,title:p[lang].title,text:p[lang].desc,evidence:p[lang].measure,link:site+'/'+p.repo+'/'+p.path,source:owner+'/'+p.repo+'/blob/main/'+p.evidence,image:'/assets/'+p.image+'.jpg',alt:p[lang].alt})),
+    ...labs.map(l=>{
+      const id=l.page.zh[2].split('/')[1];
+      return {id,name:l.page[lang][0],title:l.tag[lang],text:l.page[lang][1],evidence:'',link:l.page[lang][2],source:owner+'/TTKK-TK.github.io/blob/main/'+labSources[id],image:'/assets/personal/'+l.image,alt:l.alt[lang]};
+    }),
+  ];
+  const options=records.map(({id,name,title})=>`<label class="pick"><input type="checkbox" value="${id}"><span><strong>${html(name)}</strong><small>${html(title)}</small></span></label>`).join('\n');
+  const defaults=['field','routes','slotmosaic'];
+  const plain=defaults.map(id=>{const record=records.find(r=>r.id===id);return `<li><a href="${record.link}">${html(record.name)}</a> · ${html(record.text)}</li>`}).join('');
+  const payload=JSON.stringify({labels:t,records,defaults}).replaceAll('<','\\u003c');
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${site}/show/${en?'en/':''}"><link rel="alternate" hreflang="zh-CN" href="${site}/show/"><link rel="alternate" hreflang="en" href="${site}/show/en/">
+  <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/show/show.css"></head><body>
+  <a href="#main" class="skip">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="${home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${home}">${t.home}</a><a class="language" id="other" hreflang="${en?'zh-CN':'en'}" href="${en?'/show/':'/show/en/'}">${t.other}</a></nav></div></header>
+  <main id="main" class="shell show"><div id="heading"><h1>${t.title}<span>.</span></h1><p>${t.intro}</p></div>
+  <section id="plain"><h2>${t.default}</h2><p>${t.plain}</p><ol>${plain}</ol></section>
+  <div id="editor" hidden><div class="preset-bar"><span>${t.topics}</span>${[['field,routes,slotmosaic'],['toneweft,framequarry'],['branchglass,tracetrellis,foliodelta']].map(([ids],i)=>`<button type="button" data-preset="${ids}">${t.kinds[i]}</button>`).join('')}</div>
+    <div class="pick-layout"><fieldset><legend>${t.choose}</legend><p>${t.max}</p><div class="choices">${options}</div></fieldset>
+    <section class="order"><h2>${t.order}</h2><p id="count"></p><ol id="order"></ol><div class="commands"><button class="primary" data-start>${t.start}</button><button class="quiet" data-copy>${t.copy}</button></div></section></div></div>
+  <section id="viewer" hidden><div class="viewer-top"><span id="progress"></span><div><button class="quiet" data-edit>${t.edit}</button> <button class="quiet" data-full hidden>${t.full}</button></div></div>
+  <article class="slide"><div class="slide-picture"><img alt="" id="picture"></div><div class="slide-copy"><span id="category"></span><h1 id="current-title" tabindex="-1"></h1><p id="description"></p><p id="evidence"></p><div class="commands"><a class="primary" id="demo" target="_blank" rel="noopener">${t.open}</a><a class="quiet" id="proof" target="_blank" rel="noopener">${t.proof}</a></div></div></article>
+  <div class="pager"><button class="quiet" id="previous">${t.prev}</button><ol id="steps" aria-label="${t.step}"></ol><button class="quiet" id="next">${t.next}</button></div><button class="copy-plain" data-copy>${t.copy}</button></section>
+  <p class="message" role="status" id="message"></p><label class="share-fallback" hidden>${t.share}<input readonly id="share-url"></label>
+  </main><script type="application/json" id="show-data">${payload}</script><script type="module" src="/show/show.mjs"></script></body></html>`;
+}

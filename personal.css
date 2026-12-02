@@ -94,6 +94,8 @@ figcaption i { font-size: 1.2rem; font-family: monospace; color: #4d703b; font-s
 h2 { font: 730 clamp(2rem,3.2vw,3.25rem)/1.16 var(--display); letter-spacing: -.065em; }
 h2 b { color: #66832c; }
 .all { font-size: .91rem; text-decoration: underline; text-underline-offset: .35em; }
+.work-jumps{display:flex;gap:.15rem 1rem;flex-wrap:wrap;justify-content:flex-end;}
+@media(max-width:540px){.work .section-head{align-items:flex-start;}.work-jumps{flex-direction:column;align-items:flex-end;}.work-jumps .all{padding:.15rem 0;}}
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2.6vw,2.6rem); }
 .work-card { min-width: 0; }
 .project-image { display: block; aspect-ratio: 1.74; overflow: hidden; background: #d6dfc7; border-radius: .38rem; border: 1px solid #14291a22; }

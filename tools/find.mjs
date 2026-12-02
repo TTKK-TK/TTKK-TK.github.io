@@ -1,5 +1,6 @@
 import {projects, categories} from '../data/projects.mjs';
-import {labs, notes} from '../data/personal-pages.mjs';
+import {labs} from '../data/personal-pages.mjs';
+import {journalEntries} from './journal-index.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const labels = {
@@ -7,11 +8,12 @@ const labels = {
   en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
 };
 const sitePages = [
+  {zh:['展示清单','选择并排序作品，生成可逐件演示的分享地址。','/show/'],en:['Build a showcase','Choose projects, change the order and share a guided presentation.','/show/en/']},
   {zh:['随身阅读册','保存三篇双语项目手记、插图和音频，断网也能打开。','/pocket/'],en:['Pocket reader','Save three bilingual field notes, diagrams and audio for offline reading.','/pocket/en/']},
   {zh:['制作日志','从公开提交查找作品的实现细节和历史版本。','/log/'],en:['Build log','Trace the implementation through public commits and original tests.','/log/en/']},
   {zh:['作品一页纸','浏览、打印或下载单页项目介绍 PDF。','/brief/'],en:['One-page portfolio','Read, print or download the illustrated project brief as a PDF.','/brief/en/']},
-  ...labs.map(lab=>lab.page), ...notes,
-  {zh:['项目手记','从一次真实改动读懂一个项目。','/notes/'],en:['Project notes','A closer look at three changes in real projects.','/notes/en/']},
+  ...labs.map(lab=>lab.page), ...journalEntries,
+  {zh:['项目手记','从八个可以亲手验证的例子读懂这些项目。','/notes/'],en:['Project notes','Explore eight reproducible examples behind the tools.','/notes/en/']},
   {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
   {zh:['27 秒实操','看三段真实操作，可切换中英字幕、按镜头重放。','/tour/'],en:['27-second tour','Replay three real workflows by chapter with captions in English and Chinese.','/tour/en/']},
   {zh:['20 秒逛个人网站','旋转山体，在西坡落雨，再切换维修前后的课表。','/tour/site/'],en:['20-second site walk','Turn the terrain, place a raindrop on the western slope and compare timetables.','/tour/en/site/']},
@@ -28,7 +30,7 @@ function entries(locale) {
   }));
   for (const page of sitePages) {
     const [title, info, url] = page[locale];
-    items.push({group:'pages',title,info,url,sub:'',aliases:languages.flatMap(l => page[l].slice(0,2)).join(' ')});
+    items.push({group:'pages',title,info,url,sub:page.repo||'',aliases:[page.repo||'',...languages.flatMap(l => page[l].slice(0,2))].join(' ')});
   }
   return items;
 }

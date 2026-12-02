@@ -61,6 +61,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/show/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/show/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/show/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/show/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/show/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/show/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/checks/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/checks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/checks/en/"/>
@@ -169,5 +179,55 @@
     <loc>https://ttkk-tk.github.io/notes/en/room/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/room/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/room/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/beats/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/beats/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/beats/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/en/beats/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/beats/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/beats/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/reflog/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/reflog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/reflog/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/en/reflog/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/reflog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/reflog/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/self-time/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/self-time/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/self-time/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/en/self-time/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/self-time/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/self-time/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/figures/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/figures/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/figures/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/en/figures/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/figures/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/figures/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/shift/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/shift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/shift/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/notes/en/shift/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/shift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/shift/"/>
   </url>
 </urlset>

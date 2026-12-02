@@ -1,11 +1,13 @@
-import {labs, notes} from '../data/personal-pages.mjs';
+import {labs} from '../data/personal-pages.mjs';
+import {journalEntries} from './journal-index.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const paired = [
   ['/', '/en/'], ['/work/', '/en/work/'], ['/find/', '/find/en/'], ['/brief/', '/brief/en/'], ['/log/', '/log/en/'], ['/pocket/', '/pocket/en/'],
+  ['/show/', '/show/en/'],
   ['/checks/', '/checks/en/'], ['/download/', '/download/en/'],
   ...labs.map(({page})=>[page.zh[2],page.en[2]]), ['/notes/', '/notes/en/'], ['/tour/', '/tour/en/'], ['/tour/site/', '/tour/en/site/'],
-  ...notes.map(note => [note.zh[2], note.en[2]]),
+  ...journalEntries.map(note => [note.zh[2], note.en[2]]),
 ];
 
 export function sitemap() {
