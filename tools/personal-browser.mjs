@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { projects } from '../data/projects.mjs';
+
+const live = 'https://ttkk-tk.github.io';
+const owner = 'https://github.com/TTKK-TK';
+
+async function checkHome(page, base, path, language) {
+  const home = new URL(path, base).href;
+  await page.goto(home);
+  assert.equal(await page.locator('html').getAttribute('lang'), language);
+  assert.match(await page.locator('h1').innerText(), /TTKK-TK/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), live + path);
+  const icon = await page.locator('link[rel="icon"]').evaluate(link => link.href);
+  assert.equal(new URL(icon).origin, new URL(home).origin);
+  const response = await page.request.get(icon);
+  assert.equal(response.status(), 200);
+  assert.match(response.headers()['content-type'], /image\/svg\+xml/i);
+  const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => link.href));
+  const localeSuffix = language === 'en' ? 'en/' : '';
+  for (const localPath of [path + 'work/', '/tour/', '/checks/' + localeSuffix, '/download/' + localeSuffix])
+    assert.ok(hrefs.includes(new URL(localPath, base).href), home + ' missing ' + localPath);
+  assert.ok(hrefs.includes(owner));
+  for (const repo of ['BasinSketch', 'ToneWeft', 'SlotMosaic']) {
+    const card = page.locator('#project-' + repo);
+    const image = card.locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(image => image.decode());
+    assert.ok((await image.getAttribute('alt')).trim(), repo + ' lacks image description');
+    const model = projects.find(project => project.repo === repo);
+    const links = await card.locator('a').evaluateAll(items => items.map(link => link.href));
+    assert.ok(links.includes(live + '/' + repo + '/' + model.path), repo + ' demo link');
+    assert.ok(links.includes(owner + '/' + repo + '/blob/main/' + model.evidence), repo + ' source link');
+  }
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 840 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), home + ' overflows at ' + width);
+  }
+}
+
+async function checkTerrain(page) {
+  const canvas = page.locator('canvas[data-terrain][data-ready="true"]');
+  await canvas.waitFor({ state: 'visible' });
+  const original = await canvas.getAttribute('data-angle');
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle !== angle, original);
+  await page.keyboard.press('Home');
+  await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle === angle, original);
+  await page.locator('[data-terrain-rotate]').click();
+  await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle !== angle, original);
+  await page.locator('[data-terrain-reset]').click();
+  await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle === angle, original);
+}
+
+export async function checkPersonal(page, base) {
+  await checkHome(page, base, '/', 'zh-CN');
+  await checkTerrain(page);
+  await page.locator('header a[hreflang="en"]').click();
+  await page.waitForURL(new URL('/en/', base).href);
+  await checkHome(page, base, '/en/', 'en');
+
+  // Old project bookmarks either land on a featured card or on the full directory.
+  for (const languagePath of ['/', '/en/']) {
+    for (const [name, expectedPath] of [['ToneWeft', languagePath], ['FolioDelta', languagePath + 'work/']]) {
+      const hash = '#project-' + name;
+      await page.goto(new URL(languagePath + hash, base).href, { waitUntil: 'commit' });
+      await page.waitForURL(new URL(expectedPath + hash, base).href);
+      assert.ok(await page.locator(hash).isVisible());
+    }
+    for (const hash of ['#projects', '#verification']) {
+      await page.goto(new URL(languagePath + hash, base).href);
+      assert.ok(await page.locator(hash).isVisible());
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 940 });
+}
+
+export async function checkPersonalWithoutScript(page, base) {
+  await page.goto(new URL('/en/', base).href);
+  assert.ok(await page.locator('.terrain-fallback').isVisible());
+  assert.equal(await page.locator('.terrain-fallback').evaluate(image => image.naturalWidth > 0), true);
+  assert.equal(await page.locator('canvas[data-terrain]').isVisible(), false);
+  assert.equal(await page.locator('[data-terrain-rotate]').isVisible(), false);
+  await page.keyboard.press('Tab');
+  const target = await page.locator(':focus').getAttribute('href');
+  assert.match(target, /^#[\w-]+$/);
+  await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash, target);
+  assert.ok(await page.locator(target).isVisible());
+}
