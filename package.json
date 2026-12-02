@@ -1,0 +1,18 @@
+{
+  "name": "ttkk-personal-site",
+  "private": true,
+  "description": "Bilingual personal website, browser experiments and verifiable project notes by TTKK-TK",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "studio": "node tools/profile-studio.mjs --open",
+    "build": "node tools/build.mjs && node tools/checks-build.mjs && node pocket/build.mjs",
+    "check": "node tools/build.mjs --check && node tools/checks-build.mjs --check && node pocket/build.mjs --check",
+    "test": "node --test",
+    "test:browser": "node tools/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  }
+}

@@ -11,6 +11,8 @@ const labels = {
   en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
 };
 const sitePages = [
+  {zh:['互动实验室','三种读同一座山的方式，以及两个网络与声音实验。','/lab/'],en:['Interactive lab','Three ways to read a mountain and two network experiments.','/lab/en/']},
+  {zh:['亲手复算','用独立算法核对水路、最短路、PCM 采样与矢量轮廓，下载本次结果。','/bench/'],en:['Reproduction Bench','Compare independent calculations of drainage, routing, audio samples and vector geometry.','/bench/en/']},
   {zh:['展示清单','选择并排序作品，生成可逐件演示的分享地址。','/show/'],en:['Build a showcase','Choose projects, change the order and share a guided presentation.','/show/en/']},
   {zh:['随身阅读册','保存三篇双语项目手记、插图和音频，断网也能打开。','/pocket/'],en:['Pocket reader','Save three bilingual field notes, diagrams and audio for offline reading.','/pocket/en/']},
   {zh:['制作日志','从公开提交查找作品的实现细节和历史版本。','/log/'],en:['Build log','Trace the implementation through public commits and original tests.','/log/en/']},

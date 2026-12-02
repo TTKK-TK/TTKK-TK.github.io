@@ -71,6 +71,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/show/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/lab/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/lab/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/lab/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/bench/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/bench/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/bench/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/bench/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/bench/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/bench/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/checks/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/checks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/checks/en/"/>
@@ -129,6 +149,16 @@
     <loc>https://ttkk-tk.github.io/jitter/en/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/jitter/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/jitter/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/score/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/score/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/score/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/score/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/score/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/score/en/"/>
   </url>
   <url>
     <loc>https://ttkk-tk.github.io/notes/</loc>

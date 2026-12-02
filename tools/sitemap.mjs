@@ -5,6 +5,7 @@ const origin = 'https://ttkk-tk.github.io';
 const paired = [
   ['/', '/en/'], ['/work/', '/en/work/'], ['/find/', '/find/en/'], ['/brief/', '/brief/en/'], ['/log/', '/log/en/'], ['/pocket/', '/pocket/en/'],
   ['/show/', '/show/en/'],
+  ['/lab/', '/lab/en/'], ['/bench/', '/bench/en/'],
   ['/checks/', '/checks/en/'], ['/download/', '/download/en/'],
   ...labs.map(({page})=>[page.zh[2],page.en[2]]), ['/notes/', '/notes/en/'], ['/tour/', '/tour/en/'], ['/tour/site/', '/tour/en/site/'],
   ...journalEntries.map(note => [note.zh[2], note.en[2]]),

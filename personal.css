@@ -191,3 +191,10 @@ footer p { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
   .hello { margin-top: .85rem; }
   .actions { margin-top: .8rem; }
 }
+@media screen and (max-width:760px) {
+  html:not(:has(:target)) :is(.work,.experiments,.journal,.about-section) {content-visibility:auto;}
+  .work {contain-intrinsic-block-size:auto 1250px;}
+  .experiments {contain-intrinsic-block-size:auto 780px;}
+  .journal {contain-intrinsic-block-size:auto 460px;}
+  .about-section {contain-intrinsic-block-size:auto 340px;}
+}

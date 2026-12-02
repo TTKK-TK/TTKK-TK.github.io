@@ -7,6 +7,7 @@ import { projects } from '../data/projects.mjs';
 import { checkPersonal, checkPersonalWithoutScript } from './personal-browser.mjs';
 import { checkFind } from './find-browser.mjs';
 import { checkShowcase } from './showcase-browser.mjs';
+import { checkLabHub } from './lab-browser.mjs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 let base = process.env.PORTFOLIO_TEST_URL,
   server,
@@ -45,6 +46,7 @@ try {
   const page = await context.newPage();
   await checkFind(page, base);
   await checkShowcase(page, base);
+  await checkLabHub(page, base);
   const homeURL = new URL('/', base).href;
   const galleryURL = new URL('/work/', base).href;
   await checkPersonal(page, base);

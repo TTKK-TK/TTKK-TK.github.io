@@ -25,6 +25,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/lab\/(?:(?:en\/)?index\.html|lab\.css)$/,
   /^\/score\/(?:(?:en\/)?index\.html|score\.css|(?:score|model|sound|view)\.mjs|assets\/(?:default\.(?:wav|mid)|cover\.webp|terrain\.png))$/,
   /^\/bench\/(?:(?:en\/)?index\.html|style\.css|(?:app|worker|checks|reference|cases)\.mjs)$/,
   /^\/show\/(?:(?:en\/)?index\.html|show\.(?:css|mjs)|takeaway\.mjs|vendor\/qrcode(?:\.mjs|-LICENSE\.txt))$/,
