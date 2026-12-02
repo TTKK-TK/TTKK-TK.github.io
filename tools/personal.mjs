@@ -94,7 +94,7 @@ export function renderPersonal(locale) {
     <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a></div>
     <ul>${noteRows}</ul></div></section>
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
-    <a class="profile" href="${profile}">${t.github}</a></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
+    <div class="about-links"><a class="profile" href="${profile}">${t.github}</a><a class="profile" href="/brief/${en ? 'en/' : ''}">${en ? 'One-page portfolio' : '作品一页纸'}</a></div></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
 </main>
 <footer class="shell"><div class="footrow"><span class="signature">TTKK-TK<span>.</span></span><nav aria-label="${en ? 'Resources' : '更多入口'}"><a id="verification" href="${root}checks/${en ? 'en/' : ''}">${t.checks}</a><a href="${root}download/${en ? 'en/' : ''}">${t.offline}</a><a href="#top">${t.top}</a></nav></div><p>${t.note}</p></footer>
 <script type="module" src="${root}assets/personal.mjs"></script></body></html>

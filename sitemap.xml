@@ -31,6 +31,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/find/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/brief/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/brief/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/brief/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/brief/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/checks/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/checks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/checks/en/"/>
