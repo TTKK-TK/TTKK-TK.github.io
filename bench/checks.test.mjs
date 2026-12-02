@@ -16,6 +16,8 @@ test('original modules and independent methods reproduce all four default record
   assert.equal(by(records[0],'spill').actual,4);assert.equal(by(records[0],'increase').actual,16);
   assert.equal(by(records[1],'routeCost').actual,12);assert.equal(by(records[1],'numberRoutes').actual,2);
   assert.equal(by(records[2],'deadline').actual,115);assert.equal(by(records[2],'silentPackets').actual,56);
+  assert.equal(records[2].evidence.arrivalMsByPacket.length,120);
+  assert.equal(records[2].evidence.renderedWavSha256,'52b607e9625299995a461b395d016a553fcaa0f0bb51fe15a72eeac029bba50c');
   assert.equal(by(records[3],'capPaths').actual,21);assert.equal(records[3].evidence.vertices,4570);
   assert.equal(records[3].evidence.sha256,'a4d14cda1391b190138688927eb15e3ba45d6abf2cec413520c922720260ed9e');
   assert.deepEqual(await runCase('print',defaults.print),records[3]);

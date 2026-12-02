@@ -12,6 +12,10 @@ function compare(key,actual,expected){return {key,actual,expected,match:JSON.str
 function report(caseId,input,comparisons,evidence){
   return {caseId,input,status:comparisons.every(c=>c.match)?'pass':'difference',comparisons,evidence,sources:sources[caseId]};
 }
+async function sha256(bytes){
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');
+}
 export function compareWater(input,grid,model,drop){
   const oracle=thresholdDrainage(grid,5,5,12),actual=Array.from(model.filled);
   const sum=values=>values.reduce((s,v,i)=>s+v-grid[i],0);
@@ -47,13 +51,12 @@ export function compareAudio(input,packets,result,pcmSource,waveBytes){
 }
 export async function comparePrint(input,svg,raw){
   const result=inspectVector(svg,raw,input.angle,input.gap);
-  const bytes=new TextEncoder().encode(svg),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-  const sha256=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');
+  const bytes=new TextEncoder().encode(svg),digest=await sha256(bytes);
   return report('print',input,[
     compare('paperSize',result.physicalSize,['210mm','297mm']),compare('viewBox',result.viewBox,'0 0 840 1188'),
     compare('capPaths',result.actualCaps,result.expectedCaps),compare('ringDifferences',result.details.filter(p=>!p.structureMatches).length,0),
     compare('paintedCaps',result.paintedDifferences,0),compare('wrongVertices',result.wrong,0),compare('badLinks',result.brokenReferences,0),compare('vectorOnly',result.hardwareFree,true),
-  ],{sha256,bytes:bytes.length,vertices:result.vertices,tolerancePerAxis:.00501,maximumAxisError:result.maxError,perPath:result.details});
+  ],{sha256:digest,bytes:bytes.length,vertices:result.vertices,tolerancePerAxis:.00501,maximumAxisError:result.maxError,perPath:result.details});
 }
 export async function runCase(id,rawInput,checkpoint=async()=>{}){
   const input=cleanInput(id,rawInput);await checkpoint('product');
@@ -64,7 +67,12 @@ export async function runCase(id,rawInput,checkpoint=async()=>{}){
   if(id==='routes'){const actual=solve(input);await checkpoint('reference');return compareRoutes(input,actual);}
   if(id==='audio'){
     const packets=network(input.profile),actual=evaluate(packets,input.buffer),source=soundtrack();
-    const bytes=wav(reconstruct(source,actual));await checkpoint('reference');return compareAudio(input,packets,actual,source,bytes);
+    const bytes=wav(reconstruct(source,actual));await checkpoint('reference');
+    const result=compareAudio(input,packets,actual,source,bytes);
+    result.evidence.arrivalMsByPacket=packets.map(p=>p.arrivalMs);
+    result.evidence.sourceWavSha256=await sha256(wav(source));
+    result.evidence.renderedWavSha256=await sha256(bytes);
+    return result;
   }
   const svg=renderPlate(input),raw=terrainRelief().layers;
   await checkpoint('reference');return comparePrint(input,svg,raw);
