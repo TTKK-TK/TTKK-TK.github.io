@@ -1,0 +1,9 @@
+.reader { margin-block:1.8rem 1rem; padding:1rem clamp(1rem,3vw,1.75rem); border:1px solid var(--line); border-left:4px solid #61813d; border-radius:4px; background:#eef2e6; }
+.reader p { max-width:72ch; margin:0 0 .7rem; }
+.reader-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; }
+.reader button { border:1px solid #415535; padding:.5rem .9rem; border-radius:5px; background:var(--paper); color:var(--ink); font-weight:650; }
+.reader #save { background:#253c28; color:#fff; }
+.reader #edition-size,.reader #status { font-size:.88rem; color:#3c503e; }
+.reader #status:not(:empty) { margin:.65rem 0 0; }
+.reader button:disabled { cursor:wait; }
+@media(max-width:480px) { .mast .shell {height:auto; min-height:60px; flex-wrap:wrap; gap:.4rem; padding-block:.5rem;} .reader {margin-block:1rem;} }

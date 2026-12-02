@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把一声长哨压低 30 分贝 · TTKK-TK</title><meta name="theme-color" content="#f8f9f4">
+<link rel="canonical" href="https://ttkk-tk.github.io/pocket/whistle/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/whistle/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/whistle/">
+<link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css"></head>
+<body><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="shell">
+<a class="brand" href="/pocket/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">随身阅读册</a>
+<nav><a href="/notes/whistle/">在线原文 ↗</a><a class="lang" hreflang="en" href="/pocket/en/whistle/">English</a></nav>
+</div></header><main id="main" class="shell article" data-article="whistle">
+      <a class="back" href="/pocket/">← 全部手记</a>
+      <div class="article-intro">
+        <div class="eyebrow">ToneWeft <span>/</span> 声音 / 频谱</div>
+        <h1>把一声长哨压低 30 分贝</h1>
+        <p class="dek">
+          《铜阶》是一段 8 秒的原创合成音乐。第 2 到第 5 秒有一声固定在 1500 Hz
+          的长音，先听听它怎样盖在旋律上。
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> 项目手记 <span>·</span>
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        </p>
+      </div>
+      <section class="experiment" aria-labelledby="experiment">
+        <h2 id="experiment">听同一段的前后差别</h2>
+        <div class="lab whistle">
+          <div class="spectro">
+            <div class="hz">
+              <span>2 kHz</span><span>1.5</span><span>1</span><span>0.5</span
+              ><span>0</span>
+            </div>
+            <div class="spec-inner">
+              <img
+                id="spectrum"
+                width="840"
+                height="256"
+                src="/pocket/assets/whistle-original.webp"
+                alt="原曲 0 至 2000 Hz 时频图，第 2 至 5 秒有一条持续亮线。"
+              />
+              <div class="band" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="time-axis">
+            <span>0 s</span><span>2</span><span>4</span><span>6</span
+            ><span>8 s</span>
+          </div>
+          <div class="audio-controls">
+            <div class="switcher" role="group" aria-label="选择试听版本">
+              <button data-version="original" aria-pressed="true">原音</button
+              ><button data-version="filtered" aria-pressed="false">
+                处理后
+              </button>
+            </div>
+            <audio
+              controls
+              preload="none"
+              id="clip"
+              aria-label="同一段的两秒试听"
+              src="/pocket/assets/whistle-original.wav"
+            ></audio>
+          </div>
+        </div>
+        <noscript
+          ><style>
+            .switcher,
+            #gate,
+            .range-ends {
+              display: none;
+            }
+          </style>
+          <div class="fallback">
+            <p>上方播放器是原音，下面是同一段处理后的音频。</p>
+            <audio
+              controls
+              preload="none"
+              src="/pocket/assets/whistle-filtered.wav"
+              aria-label="处理后的两秒节选"
+            ></audio></div
+        ></noscript>
+        <p class="caption">
+          频谱覆盖全曲 8
+          秒。横向是时间，纵向是频率，越亮表示该处的频率分量越强。试听节选自第
+          2.5 到 4.5 秒。
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>为什么只框一条窄带？</h2>
+          <p>
+            贝斯和键音在频谱上随旋律换位置，1500 Hz 的亮线却连续横跨 3 秒。框选
+            2–5 秒、1400–1600 Hz 后，把选区内的增益设成 −30 dB。
+          </p>
+        </section>
+        <section>
+          <h2>实际压下了多少？</h2>
+          <p>
+            在左声道取 3.25 秒开始的 200 毫秒，在原始和处理后的 PCM
+            音频中分别量出 1500 Hz 的振幅。结果从 −14.43 降至 −44.27 dBFS，相差
+            29.84 dB（按未舍入值计算）。
+          </p>
+        </section>
+        <section>
+          <h2>听完再决定</h2>
+          <p>
+            一条平直的线也可能是特意写进音乐的持续音。本例的作者在样例中标记了这声干扰；应用到别的录音时，可以先比对原音与处理版。
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>自己试一次</h2>
+        <a class="open" href="https://ttkk-tk.github.io/ToneWeft/"
+          >打开频谱编辑台 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/ToneWeft/blob/9d0df365f895b3e50107141caea7e8a90beb2e61/assets/demo.json"
+          >音轨与选区参数 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/ToneWeft/blob/9d0df365f895b3e50107141caea7e8a90beb2e61/docs/CLI.md"
+          >测量方法与双声道结果 ↗</a
+        >
+      </section>
+    </main><section class="shell reader" aria-label="阅读册保存选项">
+      <p>把三篇手记的中英文、插图和两段音频存到这台设备。断网后，用同一浏览器打开这个网址。</p><div class="reader-controls"><button id="save" type="button" hidden>保存到本机</button>
+      <button id="clear" type="button" hidden>清除本机副本</button><span id="edition-size"></span></div>
+      <p id="status" role="status" aria-live="polite"></p><noscript><p>本页可以在线阅读。请启用 JavaScript 后保存离线副本。</p></noscript></section>
+<footer class="base"><div class="shell"><a href="/pocket/">阅读目录</a><p>演示与源码链接需要联网。浏览器清除网站数据后，可重新保存。</p><a href="/notes/whistle/">在线原文 ↗</a></div></footer>
+<script type="module" src="/pocket/app.mjs"></script><script type="module" src="/pocket/note.mjs"></script></body></html>

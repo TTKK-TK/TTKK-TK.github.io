@@ -1,0 +1,106 @@
+{
+  "version": "4de850c0a765a0d0c44d383a2aaf455034f945dac75f64a417637bd272c42b49",
+  "bytes": 644071,
+  "files": [
+    {
+      "path": "app.mjs",
+      "bytes": 4990,
+      "sha256": "fa11f937e7225e4b855802cd7ac0b3352a6bdfe67232ef1fd292a394e92d504c"
+    },
+    {
+      "path": "assets/bricolage-LICENSE.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "assets/bricolage-latin.woff2",
+      "bytes": 41344,
+      "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+    },
+    {
+      "path": "assets/mark.svg",
+      "bytes": 211,
+      "sha256": "c893647ef81eb8a6035c252f449707438fab064b4b358e1e057584a0cf782577"
+    },
+    {
+      "path": "assets/saddle.json",
+      "bytes": 2588,
+      "sha256": "a60beb7276b92ffc8f3f4b4105c1582fffbadf0a707476fa944b735381e14c75"
+    },
+    {
+      "path": "assets/whistle-filtered.wav",
+      "bytes": 192044,
+      "sha256": "c04ab3e072da2748da97dbda8564c285a2d1cab41536dea432ebaf69a78e6072"
+    },
+    {
+      "path": "assets/whistle-filtered.webp",
+      "bytes": 24242,
+      "sha256": "adac180fc9d88f125f137310da213c4fb424650abfd46cf3c6dfc644f12cc99b"
+    },
+    {
+      "path": "assets/whistle-original.wav",
+      "bytes": 192044,
+      "sha256": "1e60e52c3a9c6b80ec4c9619b0e5a540a9e49caadd4a77b4d5c2d6d58b2882dc"
+    },
+    {
+      "path": "assets/whistle-original.webp",
+      "bytes": 24182,
+      "sha256": "b763d16c5d387673aea7fe4e51ba3b5b16b4e12ef56ec7ac4f3aa63420affff3"
+    },
+    {
+      "path": "en/index.html",
+      "bytes": 26022,
+      "sha256": "425f8491f6d18a9c6b52fb95da88d358c3324bbd8d0d4fc376256c744086ef6f"
+    },
+    {
+      "path": "en/room/index.html",
+      "bytes": 13087,
+      "sha256": "4db1a1e591257f9a16898e05b8da0548fd2676f12873e8286f48f0aef08973b4"
+    },
+    {
+      "path": "en/saddle/index.html",
+      "bytes": 24867,
+      "sha256": "dea82e87146862d72126a7d4cd563caaab18f4daef0d39fa87af1a8ff968be48"
+    },
+    {
+      "path": "en/whistle/index.html",
+      "bytes": 6693,
+      "sha256": "24a69eef55b40f13883c6730b9f837cadcbe1c39537f04eeb43c0d4b7f42b72a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 25921,
+      "sha256": "9828f527422df794defbb2644d9d8ee06ae6c9282ae64bb605971375f4006828"
+    },
+    {
+      "path": "note.css",
+      "bytes": 12871,
+      "sha256": "2450d22c9907d518812dfb7b5feddb7fe64207825674a46b3c1bc1d7800caec6"
+    },
+    {
+      "path": "note.mjs",
+      "bytes": 3928,
+      "sha256": "737ed0f6dd8694b7fdf4716b9a2ae7d2dc150f2a645eef74ba0b33c0dbeb0315"
+    },
+    {
+      "path": "room/index.html",
+      "bytes": 12893,
+      "sha256": "2aae3b00845ab8b47ac7deb14f1bfbdae3c395d78a4c8ab8105ee17102264e82"
+    },
+    {
+      "path": "saddle/index.html",
+      "bytes": 24654,
+      "sha256": "d3ea936f61b16863fb343d2a3ee206ff12eddf4f521c30d041bc69d5a0a98bb9"
+    },
+    {
+      "path": "style.css",
+      "bytes": 823,
+      "sha256": "fb4c6d23b9637bcdd8c8a97120743ce727f7af0af5d6b164255481314640413a"
+    },
+    {
+      "path": "whistle/index.html",
+      "bytes": 6353,
+      "sha256": "cd2fca6d56a2bfe39879fdcfc090b090ff56f0aeebc839d6c241cf5f76351727"
+    }
+  ]
+}
