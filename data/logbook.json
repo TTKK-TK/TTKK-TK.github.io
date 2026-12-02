@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-03T03:02:48+08:00", "updated": "2026-12-02T20:21:25Z", "repo": "TTKK-TK.github.io", "sha": "d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec", "author": "TTKK-TK", "file": "assets/personal-terrain.mjs",
+    "zh": ["只检查会穿过等高面的三角形", "首页山体有 6,272 个三角形。先按它们穿过的高度分组，39 层合计从检查 244,608 次降到 13,931 次，其中含分组时的一遍遍历。三个浏览器里，改动前后的画面逐像素相同。"],
+    "en": ["Check only the triangles that cross each contour", "The homepage relief has 6,272 triangles. Grouping them by the heights they cross takes 13,931 triangle visits across the 39 levels, including the initial indexing pass, down from 244,608. Before/after renders matched pixel for pixel in three browsers."]
+  },
+  {
     "date": "2026-12-03T00:54:35+08:00", "repo": "TTKK-TK.github.io", "sha": "a4774c012ee4ed3f9a583b7b51da0ed431222321", "file": "assets/personal-terrain.mjs",
     "zh": ["让主页上的山可以转动", "同一块高程网格被切成 39 层。鼠标拖动和左右键改变投影角度，静态图保留默认视角。"],
     "en": ["A mountain you can turn", "The homepage relief is cut from one height field in 39 layers. Dragging or pressing the arrow keys changes the projection. The still image preserves the opening view."]

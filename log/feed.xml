@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <id>https://ttkk-tk.github.io/log/feed.xml</id><title>TTKK-TK · 制作日志</title><updated>2026-12-02T20:21:25Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/log/feed.xml"/><link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/"/>
+  <author><name>TTKK-TK</name><uri>https://ttkk-tk.github.io/</uri></author>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec</id><title>只检查会穿过等高面的三角形</title><updated>2026-12-02T20:21:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TTKK-TK.github.io/blob/d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec/assets/personal-terrain.mjs"/>
+    <category term="TTKK-TK.github.io"/><summary>首页山体有 6,272 个三角形。先按它们穿过的高度分组，39 层合计从检查 244,608 次降到 13,931 次，其中含分组时的一遍遍历。三个浏览器里，改动前后的画面逐像素相同。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-a4774c012ee4ed3f9a583b7b51da0ed431222321</id><title>让主页上的山可以转动</title><updated>2026-12-03T00:54:35+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-a4774c012ee4ed3f9a583b7b51da0ed431222321"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TTKK-TK.github.io/blob/a4774c012ee4ed3f9a583b7b51da0ed431222321/assets/personal-terrain.mjs"/>
+    <category term="TTKK-TK.github.io"/><summary>同一块高程网格被切成 39 层。鼠标拖动和左右键改变投影角度，静态图保留默认视角。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-98c726362c6baa8f2f445c31173a00e04a6f5c99</id><title>两稿都写“下载观测表”，链接却换了</title><updated>2026-12-02T04:01:02+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-98c726362c6baa8f2f445c31173a00e04a6f5c99"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/FolioDelta/blob/98c726362c6baa8f2f445c31173a00e04a6f5c99/docs/LINKS.md"/>
+    <category term="FolioDelta"/><summary>Word 样稿里相同的五个字，原来指向 /tides/v1，修改后指向 /tides/v2。对照工具把可见文字和目标地址分别列出。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-7050b04a3d88829a88a1f790cc5261a606ed2545</id><title>让镜头赶上鼓点，也保住前后顺序</title><updated>2026-12-02T03:16:05+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-7050b04a3d88829a88a1f790cc5261a606ed2545"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/FrameQuarry/blob/7050b04a3d88829a88a1f790cc5261a606ed2545/tests/cues.test.mjs"/>
+    <category term="FrameQuarry"/><summary>把几个切点贴到鼓点上时，它们可能争同一拍。程序按时间顺序匹配，在短序列上枚举所有合法排法，核对最终的移动量。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-6901f4c0f62c87eee985aee9aedbddc129b2968a</id><title>柜台下班了，手里的工单怎么办</title><updated>2026-12-02T03:03:07+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-6901f4c0f62c87eee985aee9aedbddc129b2968a"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/QueueWeave/blob/6901f4c0f62c87eee985aee9aedbddc129b2968a/queue/shifts_test.go"/>
+    <category term="QueueWeave"/><summary>班次结束后，柜台做完手里的工单再停。测试用手算的交班例子和按毫秒重算的参照结果，核对两个排班交界处的队列。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-95b877b2fbdb188b94cc839d18db502fc1fae298</id><title>6.5 毫秒究竟花在哪儿</title><updated>2026-12-02T02:49:37+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-95b877b2fbdb188b94cc839d18db502fc1fae298"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TraceTrellis/blob/95b877b2fbdb188b94cc839d18db502fc1fae298/docs/SYSTRACE.md"/>
+    <category term="TraceTrellis"/><summary>在双线程教学样例里，Build tiles 的 6.5 毫秒中有 3 毫秒用于 Sort bands。按嵌套层级算出自身用时 3.5 毫秒，另一条线程单独画在时间线上。</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/#entry-1a75d49a0a003a264390399f653fd2f11f0dfa7c</id><title>找回分支上消失的两个提交</title><updated>2026-12-02T02:35:05+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/#entry-1a75d49a0a003a264390399f653fd2f11f0dfa7c"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/BranchGlass/blob/1a75d49a0a003a264390399f653fd2f11f0dfa7c/tests/recovery.test.mjs"/>
+    <category term="BranchGlass"/><summary>重置分支后，练习里的两个提交从当前历史里消失了。测试新建临时 Git 仓库，逐步对照操作记录、文件内容和四个提交的标识。</summary></entry>
+</feed>

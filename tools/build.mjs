@@ -7,7 +7,7 @@ import { journalEntries } from './journal-index.mjs';
 import { renderFind } from './find.mjs';
 import { sitemap } from './sitemap.mjs';
 import { renderBrief } from './brief.mjs';
-import { renderLogbook } from './logbook.mjs';
+import { renderLogbook,renderLogFeed } from './logbook.mjs';
 import { renderShowcase } from './showcase.mjs';
 import { renderLab } from './lab.mjs';
 import { renderAtlas, buildAtlasAssets } from './atlas.mjs';
@@ -331,12 +331,13 @@ export async function build(check = false) {
   }
   for (const locale of ['zh', 'en']) {
     const languageDir = locale === 'en' ? join(root, 'en') : root;
-    for (const [dir, html] of [
+    for (const [dir, html,filename='index.html'] of [
       [languageDir, renderPersonal(locale)],
       [join(languageDir, 'work'), render(locale)],
       [join(root, 'find', locale === 'en' ? 'en' : ''), renderFind(locale)],
       [join(root, 'brief', locale === 'en' ? 'en' : ''), renderBrief(locale)],
       [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogbook(locale)],
+      [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogFeed(locale),'feed.xml'],
       [join(root, 'log','terrain',locale==='en'?'en':''),renderTerrainStory(locale)],
       [join(root, 'show', locale === 'en' ? 'en' : ''), renderShowcase(locale)],
       [join(root, 'lab', locale === 'en' ? 'en' : ''), renderLab(locale)],
@@ -344,7 +345,7 @@ export async function build(check = false) {
       [join(root,'download','studio',locale === 'en' ? 'en' : ''),renderStudioDownload(locale,studioRelease)],
       [join(root,'code',locale === 'en' ? 'en' : ''),renderSourceWalk(locale)],
     ]) {
-      const file = join(dir, 'index.html');
+      const file = join(dir, filename);
       if (check) {
         if ((await readFile(file, 'utf8')) !== html)
           throw Error('Out-of-date ' + file + '. Run node tools/build.mjs.');

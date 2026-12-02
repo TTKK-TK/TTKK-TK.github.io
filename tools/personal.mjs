@@ -183,6 +183,7 @@ export function renderPersonal(locale, profileData = loadProfile(), ownerRecords
   <link rel="canonical" href="${page}"><link rel="alternate" hreflang="zh-CN" href="${origin}/"><link rel="alternate" hreflang="en" href="${origin}/en/">
   <meta property="og:type" content="website"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.intro}"><meta property="og:url" content="${page}"><meta property="og:image" content="${origin}/assets/personal/share-${locale}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TTKK-TK · ${t.terrainAlt}"><meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/atom+xml" title="TTKK-TK · ${journal}" href="${journalPath}feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="TTKK-TK · ${en?'Build log':'制作日志'}" href="/log/${en?'en/':''}feed.xml">
   <link rel="icon" href="${root}mark.svg"><link rel="stylesheet" href="${root}personal.css"><script type="application/ld+json">${JSON.stringify(person)}</script>
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>

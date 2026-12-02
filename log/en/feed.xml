@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://ttkk-tk.github.io/log/en/feed.xml</id><title>TTKK-TK · Build log</title><updated>2026-12-02T20:21:25Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/log/en/feed.xml"/><link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/"/>
+  <author><name>TTKK-TK</name><uri>https://ttkk-tk.github.io/</uri></author>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec</id><title>Check only the triangles that cross each contour</title><updated>2026-12-02T20:21:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TTKK-TK.github.io/blob/d3df3593ae3c9cedfda207bd55fb4fa97d5cbcec/assets/personal-terrain.mjs"/>
+    <category term="TTKK-TK.github.io"/><summary>The homepage relief has 6,272 triangles. Grouping them by the heights they cross takes 13,931 triangle visits across the 39 levels, including the initial indexing pass, down from 244,608. Before/after renders matched pixel for pixel in three browsers.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-a4774c012ee4ed3f9a583b7b51da0ed431222321</id><title>A mountain you can turn</title><updated>2026-12-03T00:54:35+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-a4774c012ee4ed3f9a583b7b51da0ed431222321"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TTKK-TK.github.io/blob/a4774c012ee4ed3f9a583b7b51da0ed431222321/assets/personal-terrain.mjs"/>
+    <category term="TTKK-TK.github.io"/><summary>The homepage relief is cut from one height field in 39 layers. Dragging or pressing the arrow keys changes the projection. The still image preserves the opening view.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-98c726362c6baa8f2f445c31173a00e04a6f5c99</id><title>Same link text, different destination</title><updated>2026-12-02T04:01:02+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-98c726362c6baa8f2f445c31173a00e04a6f5c99"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/FolioDelta/blob/98c726362c6baa8f2f445c31173a00e04a6f5c99/docs/LINKS.md"/>
+    <category term="FolioDelta"/><summary>Both Word drafts show the same five Chinese characters. The target changes from /tides/v1 to /tides/v2. The comparison now lists what readers see and where the link points.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-7050b04a3d88829a88a1f790cc5261a606ed2545</id><title>Match cuts to beats without reordering shots</title><updated>2026-12-02T03:16:05+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-7050b04a3d88829a88a1f790cc5261a606ed2545"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/FrameQuarry/blob/7050b04a3d88829a88a1f790cc5261a606ed2545/tests/cues.test.mjs"/>
+    <category term="FrameQuarry"/><summary>Two cuts can compete for one beat. The alignment keeps the cuts in order. For short sequences, a test enumerates every legal plan to check the total motion.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-6901f4c0f62c87eee985aee9aedbddc129b2968a</id><title>What happens to a customer when a shift ends?</title><updated>2026-12-02T03:03:07+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-6901f4c0f62c87eee985aee9aedbddc129b2968a"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/QueueWeave/blob/6901f4c0f62c87eee985aee9aedbddc129b2968a/queue/shifts_test.go"/>
+    <category term="QueueWeave"/><summary>A closing desk finishes its current job. A hand-worked changeover and a millisecond-by-millisecond reference check the queue at the shift boundary.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-95b877b2fbdb188b94cc839d18db502fc1fae298</id><title>Where did those 6.5 milliseconds go?</title><updated>2026-12-02T02:49:37+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-95b877b2fbdb188b94cc839d18db502fc1fae298"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/TraceTrellis/blob/95b877b2fbdb188b94cc839d18db502fc1fae298/docs/SYSTRACE.md"/>
+    <category term="TraceTrellis"/><summary>In a two-thread teaching trace, Build tiles spends 3 of its 6.5 ms inside Sort bands. Nesting leaves 3.5 ms of self time. The other thread has its own lane.</summary></entry>
+  <entry><id>https://ttkk-tk.github.io/log/en/#entry-1a75d49a0a003a264390399f653fd2f11f0dfa7c</id><title>Find two commits after a branch reset</title><updated>2026-12-02T02:35:05+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/log/en/#entry-1a75d49a0a003a264390399f653fd2f11f0dfa7c"/><link rel="related" type="text/html" href="https://github.com/TTKK-TK/BranchGlass/blob/1a75d49a0a003a264390399f653fd2f11f0dfa7c/tests/recovery.test.mjs"/>
+    <category term="BranchGlass"/><summary>Two displaced commits disappear from the current history. A test builds a temporary Git repository and checks the reflog, working files and four commit identifiers step by step.</summary></entry>
+</feed>

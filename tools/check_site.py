@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from collections import deque
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -103,6 +104,25 @@ def check_site() -> tuple[int, int]:
             script = file.read_text(encoding="utf-8")
             refs = re.findall(r"""(?:\bfrom\s*|\bimport\s*\(\s*)['"](\.{1,2}/[^'"]+)['"]""", script)
             refs += re.findall(r"""\bnew URL\(\s*['"](\.{1,2}/[^'"]+)['"]\s*,\s*import\.meta\.url""", script)
+        elif file.name == "feed.xml":
+            feed = ET.parse(file).getroot()
+            atom = {"a": "http://www.w3.org/2005/Atom"}
+            self_link = feed.find("a:link[@rel='self']", atom)
+            if self_link is None or self_link.get("href") != url:
+                errors.append(path + " has an incorrect Atom self link")
+            entries = feed.findall("a:entry", atom)
+            identifiers = [entry.findtext("a:id", namespaces=atom) for entry in entries]
+            if any(not value for value in identifiers) or len(identifiers) != len(set(identifiers)):
+                errors.append(path + " has duplicate or missing Atom entry IDs")
+            for item in [feed, *entries]:
+                stamp = item.findtext("a:updated", default="", namespaces=atom)
+                try:
+                    if datetime.fromisoformat(stamp.replace("Z", "+00:00")).tzinfo is None:
+                        raise ValueError("Missing timezone")
+                except ValueError:
+                    errors.append(path + " has an invalid Atom update date: " + stamp)
+                refs.extend(link.get("href", "") for link in item.findall("a:link", atom)
+                            if link.get("rel", "alternate") in {"alternate", "related"})
         for ref in refs:
             full = urlsplit(urljoin(url, ref))
             if full.scheme not in ("http", "https") or full.netloc != "ttkk-tk.github.io":
