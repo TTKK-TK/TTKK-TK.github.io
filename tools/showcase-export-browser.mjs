@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {serveSite} from './serve.mjs';
+import {checkLongShowcase} from './showcase-long-export.mjs';
 
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const jsQR=process.env.JSQR_MODULE||require.resolve('jsqr');
@@ -98,6 +99,8 @@ try{
   assert.equal(await scan(await readFile(prefix+'-1.png'),true),null);
   const noQRBook=(await save('save-book',join(root,'without-qr.html'))).toString('utf8');assert.doesNotMatch(noQRBook,/<svg\b/);
   await page.setViewportSize({width:320,height:700});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await checkLongShowcase({browser,page,scanner,root,base,save,scan,executable});
   await writeFile(join(root,'scans.json'),JSON.stringify(manifest,null,2));assert.deepEqual(errs,[]);
   console.log('Independent jsQR decoded 6 QR PNGs, 6 sharing posters and all 8 rasterized A4 pages. Exact public URLs, bilingual descriptions, 1/3/6 items, script-free books and narrow layouts passed.');
+  console.log('Six maximum-length personal projects in each language fit at 320px and on 12 printed A4 pages. Their on-screen, printed and half-resolution poster codes all decoded.');
 }finally{await browser?.close();server.close();}

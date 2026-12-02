@@ -23,7 +23,7 @@
 .commands .primary{font-size:.93rem;}.viewer-top{justify-content:space-between;margin-bottom:1.1rem;}.viewer-top>span{color:var(--muted);}
 .slide{display:grid;grid-template-columns:1fr 1fr;background:#eaf0df;border:1px solid var(--line);border-radius:.5rem;overflow:hidden;}
 .slide-picture{display:grid;align-items:center;background:#dbe5cf;min-height:220px;}.slide-picture img{width:100%;max-height:430px;object-fit:contain;}
-.slide-copy{padding:clamp(1.35rem,3.5vw,3rem);align-self:center;}
+.slide-copy{padding:clamp(1.35rem,3.5vw,3rem);align-self:center;min-width:0;overflow-wrap:anywhere;}
 .slide-copy>span{font-size:.9rem;color:#405640;}.slide h1{font-size:clamp(1.8rem,4.4vw,3.6rem);line-height:1.17;overflow-wrap:anywhere;margin:.5rem 0 .8rem;}
 .slide p{line-height:1.65;}.slide #evidence{border-left:3px solid #8daa69;padding-left:.65rem;margin-top:.8rem;color:#3b593f;}
 .slide .commands{margin-top:1.4rem;}.pager{justify-content:space-between;margin:1rem 0;}
@@ -36,6 +36,7 @@
 
 .takeaway{margin-top:1.2rem;border-block:1px solid var(--line);padding:.85rem 0}.takeaway>summary{width:fit-content;cursor:pointer;font-weight:680;font-size:1.05rem}.takeaway>summary:focus-visible{outline:3px solid #47724a;outline-offset:3px}.takeaway-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.15rem;align-items:start;margin:.8rem 0 .2rem}.qr-box{border:1px solid #c9d3c4;background:white;padding:3px}.qr-box svg{display:block;width:128px;height:128px}.takeaway .commands{margin:.55rem 0}.take-address{overflow-wrap:anywhere;font-size:.79rem;color:#405c44}.take-address a{text-decoration:underline;text-underline-offset:.2em}.print-choice{display:flex;align-items:center;gap:.4rem;font-size:.84rem;margin:.65rem 0}.print-choice input{accent-color:#365d40}.takeaway .message{font-size:.84rem;margin-top:.45rem}#show-paper{display:none}
 @media(max-width:540px){.takeaway-grid{grid-template-columns:1fr}.qr-box{width:fit-content}.qr-box svg{width:114px;height:114px}}
+.qr-box svg[data-dense]{width:var(--qr-preview);height:auto;max-width:100%}
 @media print{body>:not(#show-paper){display:none!important}#show-paper{display:block!important;margin:0;padding:0}}
 
 #poster-result{padding:1rem 0;}#poster-image{display:block;max-height:420px;width:auto;max-width:100%;border:1px solid var(--line);}#poster-description{width:100%;min-height:6rem;font:inherit;}

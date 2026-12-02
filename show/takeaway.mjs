@@ -31,7 +31,8 @@ export function qrSvg(matrix,label){
       runs.push('M'+(start+4)+' '+(y+4)+'h'+(x-start)+'v1h-'+(x-start)+'z');
     }
   });
-  return '<svg xmlns="http://www.w3.org/2000/svg" class="folio-qr" width="'+side+'" height="'+side+'" viewBox="0 0 '+side+' '+side+'" shape-rendering="crispEdges" role="img" aria-label="'+esc(label)+'"><rect width="'+side+'" height="'+side+'" fill="#fff"/><path d="'+runs.join('')+'" fill="#14271b"/></svg>';
+  const density=side>64?' data-dense style="--qr-preview:'+side*2+'px;--qr-print:'+Math.max(34,side*.48)+'mm"':'';
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="folio-qr"'+density+' width="'+side+'" height="'+side+'" viewBox="0 0 '+side+' '+side+'" shape-rendering="crispEdges" role="img" aria-label="'+esc(label)+'"><rect width="'+side+'" height="'+side+'" fill="#fff"/><path d="'+runs.join('')+'" fill="#14271b"/></svg>';
 }
 export async function qrPng(matrix){
   const side=matrix.length+8,scale=Math.ceil(900/side),canvas=document.createElement('canvas');
@@ -46,15 +47,42 @@ const folioCSS=`
 @media screen and (max-width:550px){.folio-sheet{margin:.4rem auto}.folio-head .folio-qr{width:78px;height:78px}.folio-card{grid-template-columns:1fr;gap:.55rem}.folio-card img{max-height:185px}}
 @page{size:A4 portrait;margin:0}
 @media print{html,body{margin:0!important;padding:0!important;background:white!important}.folio-sheet{width:210mm;height:296.6mm;max-width:none;margin:0!important;padding:13mm 15mm 12mm;background:white;color:#172c1f;font:10.5pt/1.37 "Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;display:flex;flex-direction:column;break-after:page;page-break-after:always;box-shadow:none;border:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.folio-sheet:last-child{break-after:auto;page-break-after:auto}.folio-head{padding:0 0 5mm;gap:6mm;min-height:24mm}.folio-head h1{font-size:24pt;margin:1.5mm 0}.folio-head .folio-qr{width:34mm;height:34mm}.folio-items{flex:1}.folio-card{grid-template-columns:49mm minmax(0,1fr);padding:5mm 0;gap:6mm;min-height:49mm}.folio-card img{width:49mm;max-height:40mm;object-fit:contain}.folio-card h2{font-size:15pt}.folio-sheet[data-cards="1"] .folio-card{display:block}.folio-sheet[data-cards="1"] .folio-card img{width:100%;height:77mm;max-height:77mm;object-fit:contain;margin:3mm 0 7mm}.folio-footer{border-top:1px solid #aebba8;padding-top:3mm;margin-top:4mm}.folio-sheet a{color:#172e22}.folio-links{font-size:9pt}}
+.folio-card>div{min-width:0;overflow-wrap:anywhere}
+.folio-footer .short-address{display:none}
+.folio-footer a span{white-space:normal}
+@media screen{.folio-head:has([data-dense]){flex-wrap:wrap}.folio-head .folio-qr[data-dense]{width:var(--qr-preview);height:auto}}
+@media print{
+  .folio-head:has([data-dense]),.folio-sheet[data-long] .folio-footer{flex-shrink:0}
+  .folio-head .folio-qr[data-dense]{width:var(--qr-print);height:var(--qr-print)}
+  .folio-footer .short-address{display:inline}
+  .folio-footer .short-address+.full-address{display:none}
+  .folio-sheet[data-long] .folio-card{padding:3mm 0}
+  .folio-sheet[data-long] .folio-card img{width:52mm;height:27mm;max-height:27mm;margin:2mm 0 4mm}
+}
 `;
+
+// Long owner copy gets the full text width of one sheet. Short entries stay in groups of three.
+function printGroups(items){
+  const groups=[];
+  for(const item of items){
+    const long=item.id.startsWith('owner-')&&(item.text.length>180||item.name.length>48||item.title.length>76);
+    let group=groups.at(-1);
+    if(!group||long||group.long||group.items.length===3){group={items:[],long};groups.push(group);}
+    group.items.push(item);
+  }
+  return groups;
+}
 
 export function renderSheets({items,lang,step,images,withQR=true,matrix}){
   if(items.length<1||items.length>6)throw Error('Select one to six projects');
   const t=(zh,en)=>words(lang,zh,en),share=publicShowURL(lang,items,step),current=Math.min(items.length-1,Math.max(0,step??0))+1;
   const qr=withQR?qrSvg(matrix||qrMatrix(share),t('扫码打开当前展示','Scan to open this showcase')):'';
-  const pages=Math.ceil(items.length/3),html=[];
-  for(let i=0;i<pages;i++){
-    const group=items.slice(i*3,i*3+3);
+  const footerLink=share.length>250
+    ? '<span class="short-address">ttkk-tk.github.io/show/ · '+t('打开这份清单','Open this selection')+'</span><span class="full-address">'+esc(share)+'</span>'
+    : esc(share);
+  const groups=printGroups(items),pages=groups.length,html=[];
+  let start=0;
+  for(const [i,{items:group,long}] of groups.entries()){
     const cards=group.map((r,j)=>{
       const pic=images.get(r.id);if(!pic)throw Error('Missing thumbnail');
       const evidence=r.evidence?'<p class="folio-evidence">'+esc(r.evidence)+'</p>':'';
@@ -62,9 +90,10 @@ export function renderSheets({items,lang,step,images,withQR=true,matrix}){
       const proof=r.source!==r.link?'<a href="'+esc(publicLink(r.source,r))+'">'+proofLabel+'</a>':'';
       const repository=r.repository&&![r.link,r.source].includes(r.repository)
         ? '<a href="'+esc(publicLink(r.repository,r))+'">'+t('项目源码','Project source')+'</a>' : '';
-      return '<li class="folio-card" data-item="'+esc(r.id)+'"><img src="'+esc(pic)+'" alt="'+esc(r.alt)+'"><div><p class="folio-sub">'+(i*3+j+1)+' / '+items.length+' · '+esc(r.title)+'</p><h2>'+esc(r.name)+'</h2><p>'+esc(r.text)+'</p>'+evidence+'<div class="folio-links"><a href="'+esc(publicLink(r.link,r))+'">'+t('打开作品','Open project')+'</a>'+proof+repository+'</div></div></li>';
+      return '<li class="folio-card" data-item="'+esc(r.id)+'"><img src="'+esc(pic)+'" alt="'+esc(r.alt)+'"><div><p class="folio-sub">'+(start+j+1)+' / '+items.length+' · '+esc(r.title)+'</p><h2>'+esc(r.name)+'</h2><p>'+esc(r.text)+'</p>'+evidence+'<div class="folio-links"><a href="'+esc(publicLink(r.link,r))+'">'+t('打开作品','Open project')+'</a>'+proof+repository+'</div></div></li>';
     }).join('');
-    html.push('<section class="folio-sheet" data-cards="'+group.length+'"><header class="folio-head"><div><p class="folio-brand">TTKK-TK</p><h1>'+t('自选作品展示册','Selected work')+'</h1><p>'+t('共 '+items.length+' 件作品，线上演示从第 '+current+' 件开始。',items.length+(items.length===1?' project':' projects')+' · The presentation opens at item '+current+'.')+'</p></div>'+qr+'</header><ol class="folio-items" start="'+(i*3+1)+'">'+cards+'</ol><footer class="folio-footer"><a href="'+esc(share)+'">'+esc(share)+'</a><span>'+t('第 '+(i+1)+' / '+pages+' 页','Page '+(i+1)+' / '+pages)+'</span></footer></section>');
+    html.push('<section class="folio-sheet" data-cards="'+group.length+'"'+(long?' data-long':'')+'><header class="folio-head"><div><p class="folio-brand">TTKK-TK</p><h1>'+t('自选作品展示册','Selected work')+'</h1><p>'+t('共 '+items.length+' 件作品，线上演示从第 '+current+' 件开始。',items.length+(items.length===1?' project':' projects')+' · The presentation opens at item '+current+'.')+'</p></div>'+qr+'</header><ol class="folio-items" start="'+(start+1)+'">'+cards+'</ol><footer class="folio-footer"><a href="'+esc(share)+'">'+footerLink+'</a><span>'+t('第 '+(i+1)+' / '+pages+' 页','Page '+(i+1)+' / '+pages)+'</span></footer></section>');
+    start+=group.length;
   }
   return html.join('');
 }
