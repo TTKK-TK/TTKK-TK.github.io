@@ -243,6 +243,14 @@
   }
 }
 @media (max-width: 380px) {
+  #result details {
+    overflow-x: auto;
+  }
+  #result th,
+  #result td {
+    padding-inline: 0.2rem;
+    overflow-wrap: normal;
+  }
   .comparison {
     grid-template-columns: 1fr;
   }
