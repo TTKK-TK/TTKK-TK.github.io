@@ -4,6 +4,8 @@ Unzip the entire platform archive into a new folder. On Windows x64 double-click
 
 The browser runs the bilingual portfolio, all eight field notes, both captioned films, the terrain, rain, routing and print experiments, and the eight pinned tools from that folder. The Word comparison runs its bundled Python runtime locally and exports a real review DOCX. Optional features present in the pinned website commit are listed in `SOURCES.json`. The pocket reader continues to verify the bytes in its own edition manifest.
 
+[Personal edition 1.1](1.1.md) additionally includes the six-experiment gallery, sample atlas, independent replay bench, source-code walkthroughs, selective eight-note pocket reader and portable presentation exports. Its [additive input list](site-1.1-files.json) operates only on a complete matching Git tree. The 1.0 layout and its archive checksums remain reproducible from the earlier pinned tree.
+
 ## Inputs and contents
 
 The build uses the three **published** base ZIPs from the [offline-v1.1.0 release](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/offline-v1.1.0). Each provides its native launcher, eight complete tool directories, runtime and third-party notices. A different Git commit supplies the personal pages. [site-files.json](site-files.json) names every admitted website file and feature group. Local changes and scratch directories are outside the Git object read used by the builder.
@@ -48,3 +50,5 @@ node portable/smoke.mjs ./new-demo-folder/Portfolio.exe ./new-demo-folder/site
 ```
 
 Unix targets use `Portfolio`. The runner accepts `PLAYWRIGHT_MODULE` and `BROWSER_BIN` for an existing browser installation. Platform-specific execution evidence is recorded by the release workflow. Cross-platform assembly alone verifies archive contents and cannot establish execution on another operating system.
+
+The 1.1 browser checks also need the independent test decoder `jsqr@1.4.0` (or set `JSQR_MODULE` to its browser script). No decoder is added to the shipped bundle. Setting `PORTABLE_EVIDENCE_DIR` retains the actual bench report, QR PNG, standalone HTML and print PDF. If `PORTABLE_PDFTOPPM_BIN` is provided as well, the runner rasterizes the resulting PDF and separately decodes its QR.

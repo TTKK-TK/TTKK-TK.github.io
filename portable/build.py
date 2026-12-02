@@ -76,6 +76,10 @@ def read_site(revision):
         if name + "/index.html" in listed:
             features.append(name)
             names.update(group)
+    modern = json.loads((HERE / "site-1.1-files.json").read_text(encoding="utf-8"))
+    if modern["trigger"] in listed:
+        names.update(modern["required"])
+        features.extend(["lab", "score", "clocks", "atlas", "bench", "code"])
     absent = names - listed
     if absent:
         raise ValueError(
@@ -177,6 +181,7 @@ def local_html(text):
 
 def prepare_site(raw, inherited, pins):
     files = {}
+    modern = "lab/index.html" in raw
     for path, data in raw.items():
         if path.endswith(".html"):
             html = local_html(data.decode("utf-8"))
@@ -191,11 +196,48 @@ def prepare_site(raw, inherited, pins):
                     else match[0]
                 )
 
-            html = re.sub(
-                r"https://github\.com/TTKK-TK/([A-Za-z]+)/blob/([a-z0-9]+)/([^\s\"#?<>]+)",
-                asset,
-                html,
-            )
+            source_url = r"https://github\.com/TTKK-TK/([A-Za-z]+)/blob/([a-z0-9]+)/([^\s\"#?<>]+)"
+            if modern:
+                # A real HTML link may open a bundled source file. Inline deck
+                # JSON also contains source links used in exported public handouts.
+                html = re.sub(
+                    r'\bhref=(["\'])([^"\']+)\1',
+                    lambda m: "href=" + m[1] + re.sub(source_url, asset, m[2]) + m[1],
+                    html,
+                )
+                if path in {
+                    "download/index.html",
+                    "download/en/index.html",
+                    "download/studio/index.html",
+                    "download/studio/en/index.html",
+                }:
+                    en = "/en/" in path
+                    notice = (
+                        "You are running the personal site locally, offline edition 1.1. The download records below were captured when this copy was built. "
+                        if en
+                        else "你正在本机运行整站离线演示版 1.1。下方下载记录来自打包时的网站。"
+                    )
+                    link = (
+                        "Check the latest public release online"
+                        if en
+                        else "联网查看最新公开发行"
+                    )
+                    banner = (
+                        '<aside role="note" data-local-edition="1.1"><p>'
+                        + notice
+                        + '<a href="https://github.com/TTKK-TK/TTKK-TK.github.io/releases">'
+                        + link
+                        + " ↗</a></p></aside>"
+                    )
+                    html, n = re.subn(
+                        r"<main\b[^>]*>", lambda m: m[0] + banner, html, count=1
+                    )
+                    if n != 1:
+                        raise ValueError(
+                            "Offline download notice has no insertion point: " + path
+                        )
+            else:
+                html = re.sub(source_url, asset, html)
             if path in {"checks/index.html", "checks/en/index.html"}:
                 # This offline evidence page includes its complete static record.
                 html = re.sub(
@@ -209,7 +251,8 @@ def prepare_site(raw, inherited, pins):
             path.endswith((".mjs", ".js", ".css", ".json"))
             and path != "pocket/edition.json"
         ):
-            data = data.replace(b"https://ttkk-tk.github.io/", b"/")
+            if not modern or path == "checks/model.mjs":
+                data = data.replace(b"https://ttkk-tk.github.io/", b"/")
         files["site/" + path] = data
     # Atom entry IDs, self links, canonical metadata and PDFs retain their online
     # publication identifiers. The pocket copy validates its actual local bytes.
@@ -365,6 +408,33 @@ def assemble(base_zip, target, raw, features, revision, out):
         "commit": revision,
         "optional_features": features,
     }
+    if "lab/index.html" in raw:
+        inventory["personal_site"].update(
+            {
+                "edition": "1.1",
+                "experiments": [
+                    "field",
+                    "routes",
+                    "prints",
+                    "jitter",
+                    "score",
+                    "clocks",
+                ],
+                "additional_local_pages": [
+                    "atlas",
+                    "bench",
+                    "code",
+                    "show",
+                    "pocket",
+                    "download/studio",
+                ],
+                "online_only": [
+                    "public social preview images",
+                    "hosted source links and downloads",
+                    "public URLs carried by shared QR and exported documents",
+                ],
+            }
+        )
     inventory["base_release"] = {
         "tag": BASE_TAG,
         "platform": target,

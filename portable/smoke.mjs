@@ -238,6 +238,17 @@ try {
     await readFile(await (await dl).path()),
     await readFile(join(site, "FolioDelta/examples/review.docx")),
   );
+  if (source.personal_site.edition === "1.1") {
+    const { checkExpanded } = await import("./smoke-1.1.mjs");
+    await checkExpanded({
+      browser,
+      context: c,
+      page: p,
+      base: url,
+      site,
+      open,
+    });
+  }
   assert.deepEqual(blocked, []);
   assert.deepEqual(errors, []);
   console.log(

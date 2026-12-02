@@ -13,6 +13,33 @@ SPEC.loader.exec_module(builder)
 
 
 class BundleTests(unittest.TestCase):
+    def test_modern_exports_share_public_addresses_and_local_downloads_show_their_snapshot(
+        self,
+    ):
+        pin = "a" * 40
+        deck = (
+            '<a href="https://ttkk-tk.github.io/score/">demo</a><script type="application/json">{"link":"https://ttkk-tk.github.io/score/","source":"https://github.com/TTKK-TK/BranchGlass/blob/'
+            + pin
+            + '/recovery/model.mjs"}</script>'
+        )
+        raw = {
+            "lab/index.html": b"<main></main>",
+            "show/index.html": deck.encode(),
+            "clocks/app.mjs": b"new URL('https://ttkk-tk.github.io/clocks/')",
+            "download/studio/en/index.html": b"<main>personal-v1.0.0</main>",
+        }
+        result = builder.prepare_site(
+            raw, {"site/BranchGlass/recovery/model.mjs": b""}, {"BranchGlass": pin}
+        )
+        self.assertIn(b'href="/score/"', result["site/show/index.html"])
+        self.assertIn(b'"link":"/score/"', result["site/show/index.html"])
+        self.assertIn(b"https://github.com/", result["site/show/index.html"])
+        self.assertEqual(raw["clocks/app.mjs"], result["site/clocks/app.mjs"])
+        page = result["site/download/studio/en/index.html"]
+        self.assertIn(b'data-local-edition="1.1"', page)
+        self.assertIn(b"personal-v1.0.0", page)
+        self.assertIn(b"latest public release online", page)
+
     def test_dynamic_presentation_destinations_are_local(self):
         text = '<script id="deck" type="application/json">{"link":"https://ttkk-tk.github.io/SlotMosaic/"}</script>'
         self.assertIn('{"link":"/SlotMosaic/"}', builder.local_html(text))
