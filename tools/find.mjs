@@ -1,6 +1,9 @@
 import {projects, categories} from '../data/projects.mjs';
 import {labs} from '../data/personal-pages.mjs';
 import {journalEntries} from './journal-index.mjs';
+import {readFileSync} from 'node:fs';
+
+const passages=JSON.parse(readFileSync(new URL('../data/note-passages.json',import.meta.url),'utf8'));
 
 const origin = 'https://ttkk-tk.github.io';
 const labels = {
@@ -14,7 +17,7 @@ const sitePages = [
   {zh:['作品一页纸','浏览、打印或下载单页项目介绍 PDF。','/brief/'],en:['One-page portfolio','Read, print or download the illustrated project brief as a PDF.','/brief/en/']},
   ...labs.map(lab=>lab.page), ...journalEntries,
   {zh:['项目手记','从八个可以亲手验证的例子读懂这些项目。','/notes/'],en:['Project notes','Explore eight reproducible examples behind the tools.','/notes/en/']},
-  {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
+  {zh:['作品目录','按用途浏览八个工具，查看演示和源码。','/work/'],en:['Project directory','Browse eight tools by subject, with demos and source.','/en/work/']},
   {zh:['27 秒实操','看三段真实操作，可切换中英字幕、按镜头重放。','/tour/'],en:['27-second tour','Replay three real workflows by chapter with captions in English and Chinese.','/tour/en/']},
   {zh:['20 秒逛个人网站','旋转山体，在西坡落雨，再切换维修前后的课表。','/tour/site/'],en:['20-second site walk','Turn the terrain, place a raindrop on the western slope and compare timetables.','/tour/en/site/']},
   {zh:['复核记录','查看项目的源码版本、测试和部署。','/checks/'],en:['Verification records','Inspect source revisions, tests and deployments.','/checks/en/']},
@@ -41,6 +44,7 @@ export function renderFind(locale) {
   const t = labels[locale];
   const path = '/find/' + (en ? 'en/' : '');
   const localized = entries(locale);
+  const searchable = Object.fromEntries(localized.filter(item=>Object.hasOwn(passages,item.url)).map(item=>[item.url,passages[item.url]]));
   const rows = localized.map(item => `<li data-result="${item.group}" data-keywords="${escape(item.title+' '+item.aliases)}">
     <a href="${item.url}"><span class="entry"><strong>${escape(item.title)}</strong>${item.sub ? ' <span>'+escape(item.sub)+'</span>' : ''}</span><span class="desc">${escape(item.info)}</span><small>${escape(t[item.group])}</small></a></li>`).join('\n');
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,6 +56,6 @@ export function renderFind(locale) {
   <form id="lookup" role="search" hidden><label class="sr" for="term">${t.search}</label><div class="searchbox"><i class="magnifier" aria-hidden="true"></i><input type="search" id="term" name="q" placeholder="${t.placeholder}" autocomplete="off" maxlength="180"><button id="clear" type="button" hidden>${t.clear}</button></div>
   <div class="scopes" aria-label="${t.title}">${['all','projects','pages'].map(key => `<button type="button" data-scope="${key}" aria-pressed="${key==='all'}">${t[key]}</button>`).join('')}</div></form>
   <p class="result-count" role="status" data-unit="${t.count}"></p><ul id="results" tabindex="-1">${rows}</ul><p id="nothing" hidden>${t.zero}</p>
-  </main><script type="module" src="/find/search.mjs"></script></body></html>
+  </main><script type="application/json" id="passages">${JSON.stringify(searchable).replaceAll('<','\\u003c')}</script><script type="module" src="/find/search.mjs"></script></body></html>
 `;
 }

@@ -18,6 +18,8 @@
 .entry strong { font-size:1.24rem; letter-spacing:-.035em; }
 .entry span { font-size:.93rem; margin-inline-start:.3rem; }
 .desc { grid-column:1; line-height:1.6; }
+.excerpt{grid-column:1/-1;display:block;border-left:2px solid #9aaf83;padding-left:.7rem;margin-top:.4rem;color:#3b523e;line-height:1.6;font-size:.92rem;}
+.excerpt b{display:block;font-size:.84rem;}.excerpt mark{color:#203723;background:#dceba0;padding:0 .04em;}
 #results small { grid-column:2; grid-row:1; font-size:.8rem; color:var(--muted); }
 #nothing { padding-block:1.6rem; }
 .missing { min-height:70vh; display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center; padding-block:3rem; }

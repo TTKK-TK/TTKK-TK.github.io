@@ -1,6 +1,6 @@
 {
-  "version": "ec4b9402592761567f201103368f523e1ad89fdb53df334f76c94496bce720e3",
-  "bytes": 658479,
+  "version": "59a23bc7b9ee855c296dd7acb936e43866de3829e1db01459e10327d4ca864f3",
+  "bytes": 658749,
   "files": [
     {
       "path": "app.mjs",
@@ -54,18 +54,18 @@
     },
     {
       "path": "en/room/index.html",
-      "bytes": 13144,
-      "sha256": "2ffe97b33f4b21ae4a9ddde1da015321eb68a8fc4b4a28432e29d049f3f6148a"
+      "bytes": 13189,
+      "sha256": "efe189aa37ea35b7123655349fd7ae40d54e135d64175fb8ce1ccba4d246056a"
     },
     {
       "path": "en/saddle/index.html",
-      "bytes": 24924,
-      "sha256": "47269230f60a2c1914f73a380aa64244ab7a8d23aeffb8151b255da9e6d6c500"
+      "bytes": 24969,
+      "sha256": "491c0e3542c11ce554392681054d32a25dc396a8a642252edc2c65d253da5bb2"
     },
     {
       "path": "en/whistle/index.html",
-      "bytes": 6750,
-      "sha256": "341acb26a5cf411b742bfce020c5f8407ff167374a81fbfcfa3efec92a2913b7"
+      "bytes": 6795,
+      "sha256": "3907c514da84191ce40f679f981d959717cdcde9d9d7f0cdb6bcf08bff50b609"
     },
     {
       "path": "index.html",
@@ -89,13 +89,13 @@
     },
     {
       "path": "room/index.html",
-      "bytes": 12950,
-      "sha256": "f652fd29b4a3c255688c109df08c5a0afe6c97c1540c0790d8061c35d5eef615"
+      "bytes": 12995,
+      "sha256": "8ef3e478cb81fc0f97446c894664f6d4e1b1f73b44b2e6ae9d486a2a5d7c07ea"
     },
     {
       "path": "saddle/index.html",
-      "bytes": 24711,
-      "sha256": "016b28418ae4719c0af4450d6f7536a36f58739ec31c19f73e28dbdd2baf92be"
+      "bytes": 24756,
+      "sha256": "dadc367e38c228ae7afa189503661e885666e0ea011e6a10701042c6e256ecf1"
     },
     {
       "path": "style.css",
@@ -104,8 +104,8 @@
     },
     {
       "path": "whistle/index.html",
-      "bytes": 6410,
-      "sha256": "52c9318aaaec78bbef935739e85b2fd85a13850712c2bd86b3644856b70b616d"
+      "bytes": 6455,
+      "sha256": "93870188d77b0567e443fdc2a3cf39cea9a35c8a6b842ed25c507c3990ffd82c"
     }
   ]
 }

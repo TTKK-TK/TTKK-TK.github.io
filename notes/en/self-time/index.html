@@ -206,7 +206,7 @@
       </section>
       <div class="story">
         <section>
-          <h2>Count each interval once</h2>
+          <h2 id="reading-1">Count each interval once</h2>
           <p>
             Nine immediate child calls cover 52.890 ms of the 53.428 ms baseline
             span. This leaves 0.538 ms of self time. Adding the parent and its
@@ -214,7 +214,7 @@
           </p>
         </section>
         <section>
-          <h2>Start with the longest child</h2>
+          <h2 id="reading-2">Start with the longest child</h2>
           <p>
             Aggregate partition occupies 26.929 ms in the baseline and 12.541 ms
             in the candidate. Both runs produce the same station report from the
@@ -222,7 +222,7 @@
           </p>
         </section>
         <section>
-          <h2>Read the two runs in context</h2>
+          <h2 id="reading-3">Read the two runs in context</h2>
           <p>
             The baseline ran first and the candidate second. The main and worker
             threads can also overlap. Uncovered time may include uninstrumented
