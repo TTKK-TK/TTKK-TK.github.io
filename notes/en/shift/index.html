@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A desk closes. Who finishes its ticket? · TTKK-TK</title>
+    <meta
+      name="description"
+      content="The lunch schedule calls for one open desk from minute 10. Yet at minute 12 two desks are busy. Step through the closure to see where the extra time comes from."
+    />
+    <meta name="theme-color" content="#f8f9f4" />
+    <link rel="canonical" href="https://ttkk-tk.github.io/notes/en/shift/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/notes/shift/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/notes/en/shift/"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/notes/en/feed.xml"
+      title="Field notes · Atom"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/notes/note.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/en/"
+          ><img src="/mark.svg" alt="" width="30" height="30" />TTKK-TK</a
+        >
+        <nav aria-label="Site navigation">
+          <a href="/en/">Home</a><a href="/notes/en/">Field notes</a
+          ><a class="lang" hreflang="zh-CN" href="/notes/shift/">中文</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell article">
+      <a class="back" href="/notes/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">
+          QueueWeave <span>/</span> Simulation / Staffing
+        </div>
+        <h1>A desk closes. Who finishes its ticket?</h1>
+        <p class="dek">
+          The lunch schedule calls for one open desk from minute 10. Yet at
+          minute 12 two desks are busy. Step through the closure to see where
+          the extra time comes from.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>When does desk 2 actually become free?</h2>
+        <fieldset class="case-lab shift">
+          <legend>Inspect the state after events at this minute</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">Minute 9</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">Minute 12</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">Minute 18</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>Desk 01</span><strong>A01</strong><small>Open</small>
+                </div>
+                <div class="deskbox on">
+                  <span>Desk 02</span><strong>A02</strong><small>Open</small>
+                </div>
+                <div class="deskbox">
+                  <span>Desk 03</span><strong>—</strong><small>Closed</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>Scheduled open</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>Actually busy</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>Waiting in queue</dt>
+                  <dd>3</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>Desk 01</span><strong>A01</strong><small>Open</small>
+                </div>
+                <div class="deskbox wrap">
+                  <span>Desk 02</span><strong>A02</strong
+                  ><small>Wrapping up</small>
+                </div>
+                <div class="deskbox">
+                  <span>Desk 03</span><strong>—</strong><small>Closed</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>Scheduled open</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>Actually busy</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>Waiting in queue</dt>
+                  <dd>3</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>Desk 01</span><strong>A01</strong><small>Open</small>
+                </div>
+                <div class="deskbox">
+                  <span>Desk 02</span><strong>—</strong><small>Closed</small>
+                </div>
+                <div class="deskbox">
+                  <span>Desk 03</span><strong>—</strong><small>Closed</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>Scheduled open</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>Actually busy</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>Waiting in queue</dt>
+                  <dd>5</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          This fixture uses first come, first served. A closing desk accepts no
+          new ticket and finishes its current one. Counts apply to this fixed
+          input.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>The schedule changes at minute 10</h2>
+          <p>
+            Desk 2 starts A02 at minute 0. It requires 18 minutes of service.
+            The desk stops accepting new tickets at minute 10, but A02 stays
+            there until minute 18.
+          </p>
+        </section>
+        <section>
+          <h2>Account for the extra eight minutes</h2>
+          <p>
+            From minute 10 to 18, one desk contributes eight desk-minutes of
+            wrap-up. A second shift change at minute 47 leaves desk 3 finishing
+            A11 for nine more minutes. That makes 17 desk-minutes outside the
+            roster.
+          </p>
+        </section>
+        <section>
+          <h2>Count the staffing time in full</h2>
+          <p>
+            The 60-minute roster schedules 114 desk-minutes. With wrap-up it
+            consumes 131. At the horizon 11 tickets have finished, one has
+            abandoned the queue and one is still being served. Reporting roster
+            time alone misses work already in progress.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/QueueWeave/shifts/"
+          >Open the shift lab ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/QueueWeave/blob/bc401e8e96f303095fa7b13b6608f4ac6b8d346c/examples/shifts.json"
+          >Original roster and tickets ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/QueueWeave/blob/bc401e8e96f303095fa7b13b6608f4ac6b8d346c/docs/SHIFTS.md"
+          >Reproduce the shift experiment ↗</a
+        >
+        <div class="repro">
+          <span>Reproduce in the project checkout</span
+          ><code
+            >go run ./cmd/queueweave shifts --input examples/shifts.json</code
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="base">
+      <div class="shell">
+        <span>TTKK-TK / Field notes</span>
+        <p>
+          AI assisted with development and editing. The figures come from the
+          linked fixtures.
+        </p>
+        <a href="/en/">Back to home ↗</a
+        ><a href="/notes/en/feed.xml">Subscribe via Atom</a>
+      </div>
+    </footer>
+  </body>
+</html>

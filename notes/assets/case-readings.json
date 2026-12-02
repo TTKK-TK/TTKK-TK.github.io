@@ -139,5 +139,268 @@
         "recovered": 2
       }
     ]
+  },
+  "self-time": {
+    "baseline": {
+      "duration": 53428,
+      "delegated": 52890,
+      "own": 538,
+      "children": [
+        {
+          "name": "Generate sensor feed",
+          "start": 85,
+          "duration": 8449
+        },
+        {
+          "name": "Fingerprint input",
+          "start": 8558,
+          "duration": 4390
+        },
+        {
+          "name": "Partition stations",
+          "start": 12954,
+          "duration": 1977
+        },
+        {
+          "name": "Dispatch worker",
+          "start": 15053,
+          "duration": 3461
+        },
+        {
+          "name": "Aggregate partition",
+          "start": 18797,
+          "duration": 26929
+        },
+        {
+          "name": "Join worker",
+          "start": 45727,
+          "duration": 7350
+        },
+        {
+          "name": "Merge station reports",
+          "start": 53080,
+          "duration": 102
+        },
+        {
+          "name": "Verify station coverage",
+          "start": 53183,
+          "duration": 111
+        },
+        {
+          "name": "Fingerprint station report",
+          "start": 53295,
+          "duration": 121
+        }
+      ],
+      "result": "04b78551a25ccdd8413d31416b18f011297f1f01562cea6934d8e2ea246feaa1"
+    },
+    "candidate": {
+      "duration": 36497,
+      "delegated": 36403,
+      "own": 94,
+      "children": [
+        {
+          "name": "Generate sensor feed",
+          "start": 8,
+          "duration": 3619
+        },
+        {
+          "name": "Fingerprint input",
+          "start": 3639,
+          "duration": 4462
+        },
+        {
+          "name": "Partition stations",
+          "start": 8110,
+          "duration": 4818
+        },
+        {
+          "name": "Dispatch worker",
+          "start": 12974,
+          "duration": 2557
+        },
+        {
+          "name": "Aggregate partition",
+          "start": 15538,
+          "duration": 12541
+        },
+        {
+          "name": "Join worker",
+          "start": 28080,
+          "duration": 8057
+        },
+        {
+          "name": "Merge station reports",
+          "start": 36140,
+          "duration": 60
+        },
+        {
+          "name": "Verify station coverage",
+          "start": 36202,
+          "duration": 13
+        },
+        {
+          "name": "Fingerprint station report",
+          "start": 36215,
+          "duration": 276
+        }
+      ],
+      "result": "04b78551a25ccdd8413d31416b18f011297f1f01562cea6934d8e2ea246feaa1"
+    }
+  },
+  "figures": {
+    "before": {
+      "figures": [
+        {
+          "sha": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+          "alt": "甲组 16，乙组 25。",
+          "size": [
+            96,
+            48
+          ]
+        },
+        {
+          "sha": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+          "alt": "两组观测柱形图。",
+          "size": [
+            96,
+            48
+          ]
+        }
+      ],
+      "text": [
+        "图 1　采样计数",
+        "图 2　复核计数"
+      ]
+    },
+    "after": {
+      "figures": [
+        {
+          "sha": "91c69dec76b01053b72bdf9b22e45910c197ad850e572dea9008b562ada4511f",
+          "alt": "甲组 16，乙组 33。",
+          "size": [
+            96,
+            48
+          ]
+        },
+        {
+          "sha": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+          "alt": "复核组中绿色柱为 16，橙色柱为 25。",
+          "size": [
+            96,
+            48
+          ]
+        }
+      ],
+      "text": [
+        "图 1　采样计数",
+        "图 2　复核计数"
+      ]
+    },
+    "alt-only": {
+      "figures": [
+        {
+          "sha": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+          "alt": "甲组 16，乙组 25。",
+          "size": [
+            96,
+            48
+          ]
+        },
+        {
+          "sha": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+          "alt": "复核组中绿色柱为 16，橙色柱为 25。",
+          "size": [
+            96,
+            48
+          ]
+        }
+      ],
+      "text": [
+        "图 1　采样计数",
+        "图 2　复核计数"
+      ]
+    }
+  },
+  "shift": {
+    "states": {
+      "9": {
+        "open": 2,
+        "waiting": 3,
+        "jobs": {
+          "1": "A01",
+          "2": "A02",
+          "3": "—"
+        }
+      },
+      "12": {
+        "open": 1,
+        "waiting": 3,
+        "jobs": {
+          "1": "A01",
+          "2": "A02",
+          "3": "—"
+        }
+      },
+      "18": {
+        "open": 1,
+        "waiting": 5,
+        "jobs": {
+          "1": "A01",
+          "2": "—",
+          "3": "—"
+        }
+      }
+    },
+    "periods": [
+      {
+        "start": 0,
+        "end": 10,
+        "open": 2,
+        "scheduled": 20,
+        "draining": 0
+      },
+      {
+        "start": 10,
+        "end": 25,
+        "open": 1,
+        "scheduled": 15,
+        "draining": 8
+      },
+      {
+        "start": 25,
+        "end": 47,
+        "open": 3,
+        "scheduled": 66,
+        "draining": 0
+      },
+      {
+        "start": 47,
+        "end": 60,
+        "open": 1,
+        "scheduled": 13,
+        "draining": 9
+      }
+    ],
+    "tickets": [
+      {
+        "id": "A01",
+        "start": 0,
+        "end": 22,
+        "desk": 1
+      },
+      {
+        "id": "A02",
+        "start": 0,
+        "end": 18,
+        "desk": 2
+      },
+      {
+        "id": "A11",
+        "start": 45,
+        "end": 56,
+        "desk": 3
+      }
+    ]
   }
 }

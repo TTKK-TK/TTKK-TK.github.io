@@ -2,13 +2,40 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://ttkk-tk.github.io/notes/en/feed.xml</id>
   <title>TTKK-TK · Field notes</title>
-  <updated>2026-12-03T01:24:00+08:00</updated>
+  <updated>2026-12-03T01:30:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/en/feed.xml" />
   <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/" />
   <author>
     <name>TTKK-TK</name>
     <uri>https://ttkk-tk.github.io/en/</uri>
   </author>
+  <entry>
+    <title>A desk closes. Who finishes its ticket?</title>
+    <id>https://ttkk-tk.github.io/notes/en/shift/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/shift/" />
+    <summary>The lunch schedule calls for one open desk from minute 10. Yet at minute 12 two desks are busy. Step through the closure to see where the extra time comes from.</summary>
+    <content type="html">&lt;h2&gt;The schedule changes at minute 10&lt;/h2&gt;&lt;p&gt;Desk 2 starts A02 at minute 0. It requires 18 minutes of service. The desk stops accepting new tickets at minute 10, but A02 stays there until minute 18.&lt;/p&gt;&lt;h2&gt;Account for the extra eight minutes&lt;/h2&gt;&lt;p&gt;From minute 10 to 18, one desk contributes eight desk-minutes of wrap-up. A second shift change at minute 47 leaves desk 3 finishing A11 for nine more minutes. That makes 17 desk-minutes outside the roster.&lt;/p&gt;&lt;h2&gt;Count the staffing time in full&lt;/h2&gt;&lt;p&gt;The 60-minute roster schedules 114 desk-minutes. With wrap-up it consumes 131. At the horizon 11 tickets have finished, one has abandoned the queue and one is still being served. Reporting roster time alone misses work already in progress.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/shift/"&gt;Open the note and fixture&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>The words match. Did the Word pictures change?</title>
+    <id>https://ttkk-tk.github.io/notes/en/figures/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/figures/" />
+    <summary>Two Word drafts contain identical visible words, yet their report flags two figure changes. Compare the bars, then inspect each file digest to find the picture that was replaced.</summary>
+    <content type="html">&lt;h2&gt;Look at the orange bar in figure 1&lt;/h2&gt;&lt;p&gt;Group A stays at 16. Group B changes from 25 to 33. The two embedded PNGs have different SHA-256 digests. Looking at the bars and their descriptions identifies the change in Group B.&lt;/p&gt;&lt;h2&gt;Now read the description in figure 2&lt;/h2&gt;&lt;p&gt;Both versions use exactly the same PNG bytes. The revised alternative text replaces a vague description with the values for both groups, making them available to a screen reader.&lt;/p&gt;&lt;h2&gt;Why check two fields?&lt;/h2&gt;&lt;p&gt;Matching body text can conceal a replaced picture. A different file digest alone might reflect only re-encoding. Here the original pixels, embedded bytes and Word descriptions separate the two kinds of change.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/figures/"&gt;Open the note and fixture&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Where did those 53 milliseconds go?</title>
+    <id>https://ttkk-tk.github.io/notes/en/self-time/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/self-time/" />
+    <summary>The baseline trace wraps a station audit in one 53.428 ms call. Before choosing what to optimise, work out how much of that interval sits inside its child calls.</summary>
+    <content type="html">&lt;h2&gt;Count each interval once&lt;/h2&gt;&lt;p&gt;Nine immediate child calls cover 52.890 ms of the 53.428 ms baseline span. This leaves 0.538 ms of self time. Adding the parent and its children would count their overlapping time twice.&lt;/p&gt;&lt;h2&gt;Start with the longest child&lt;/h2&gt;&lt;p&gt;Aggregate partition occupies 26.929 ms in the baseline and 12.541 ms in the candidate. Both runs produce the same station report from the same input. Expand this part to look for the difference.&lt;/p&gt;&lt;h2&gt;Read the two runs in context&lt;/h2&gt;&lt;p&gt;The baseline ran first and the candidate second. The main and worker threads can also overlap. Uncovered time may include uninstrumented work, and these two captures cannot establish a general speed-up.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/self-time/"&gt;Open the note and fixture&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Where did yesterday’s commit go?</title>
     <id>https://ttkk-tk.github.io/notes/en/reflog/</id>

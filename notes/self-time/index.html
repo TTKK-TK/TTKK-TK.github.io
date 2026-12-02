@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>53 毫秒，到底花在哪儿？ · TTKK-TK</title>
+    <meta
+      name="description"
+      content="基线记录把整个气象站统计包在一个 53.428 毫秒的调用里。要找慢点，先把它亲自花的时间，和它等子任务完成的时间分开。"
+    />
+    <meta name="theme-color" content="#f8f9f4" />
+    <link rel="canonical" href="https://ttkk-tk.github.io/notes/self-time/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/notes/self-time/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/notes/en/self-time/"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/notes/feed.xml"
+      title="项目手记 · Atom"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/notes/note.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/"
+          ><img src="/mark.svg" alt="" width="30" height="30" />TTKK-TK</a
+        >
+        <nav aria-label="站点导航">
+          <a href="/">个人主页</a><a href="/notes/">项目手记</a
+          ><a class="lang" hreflang="en" href="/notes/en/self-time/">English</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell article">
+      <a class="back" href="/notes/">← 全部手记</a>
+      <div class="article-intro">
+        <div class="eyebrow">TraceTrellis <span>/</span> 性能 / 调用耗时</div>
+        <h1>53 毫秒，到底花在哪儿？</h1>
+        <p class="dek">
+          基线记录把整个气象站统计包在一个 53.428
+          毫秒的调用里。要找慢点，先把它亲自花的时间，和它等子任务完成的时间分开。
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> 项目手记 <span>·</span>
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>展开主线程的最外层调用</h2>
+        <fieldset class="case-lab self-time">
+          <legend>选择一次已录制的运行</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">基线记录</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">候选记录</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <div class="trace-ruler" aria-hidden="true">
+                <div class="trace-top"><i style="width: 97.141818%"></i></div>
+                <div class="trace-below">
+                  <span
+                    title="Generate sensor feed"
+                    style="left: 0.154545%; width: 15.361818%"
+                  ></span
+                  ><span
+                    title="Fingerprint input"
+                    style="left: 15.56%; width: 7.981818%"
+                  ></span
+                  ><span
+                    title="Partition stations"
+                    style="left: 23.552727%; width: 3.594545%"
+                  ></span
+                  ><span
+                    title="Dispatch worker"
+                    style="left: 27.369091%; width: 6.292727%"
+                  ></span
+                  ><span
+                    title="Aggregate partition"
+                    style="left: 34.176364%; width: 48.961818%"
+                  ></span
+                  ><span
+                    title="Join worker"
+                    style="left: 83.14%; width: 13.363636%"
+                  ></span
+                  ><span
+                    title="Merge station reports"
+                    style="left: 96.509091%; width: 0.185455%"
+                  ></span
+                  ><span
+                    title="Verify station coverage"
+                    style="left: 96.696364%; width: 0.201818%"
+                  ></span
+                  ><span
+                    title="Fingerprint station report"
+                    style="left: 96.9%; width: 0.22%"
+                  ></span>
+                </div>
+                <div class="trace-axis"><span>0</span><span>55 ms</span></div>
+              </div>
+              <dl class="ref-info trace-info">
+                <div>
+                  <dt>主线程外层调用</dt>
+                  <dd>53.428 ms</dd>
+                </div>
+                <div>
+                  <dt>直接子调用合计</dt>
+                  <dd>52.890 ms</dd>
+                </div>
+                <div>
+                  <dt>外层自身耗时</dt>
+                  <dd>0.538 ms</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <div class="trace-ruler" aria-hidden="true">
+                <div class="trace-top"><i style="width: 66.358182%"></i></div>
+                <div class="trace-below">
+                  <span
+                    title="Generate sensor feed"
+                    style="left: 0.014545%; width: 6.58%"
+                  ></span
+                  ><span
+                    title="Fingerprint input"
+                    style="left: 6.616364%; width: 8.112727%"
+                  ></span
+                  ><span
+                    title="Partition stations"
+                    style="left: 14.745455%; width: 8.76%"
+                  ></span
+                  ><span
+                    title="Dispatch worker"
+                    style="left: 23.589091%; width: 4.649091%"
+                  ></span
+                  ><span
+                    title="Aggregate partition"
+                    style="left: 28.250909%; width: 22.801818%"
+                  ></span
+                  ><span
+                    title="Join worker"
+                    style="left: 51.054545%; width: 14.649091%"
+                  ></span
+                  ><span
+                    title="Merge station reports"
+                    style="left: 65.709091%; width: 0.109091%"
+                  ></span
+                  ><span
+                    title="Verify station coverage"
+                    style="left: 65.821818%; width: 0.023636%"
+                  ></span
+                  ><span
+                    title="Fingerprint station report"
+                    style="left: 65.845455%; width: 0.501818%"
+                  ></span>
+                </div>
+                <div class="trace-axis"><span>0</span><span>55 ms</span></div>
+              </div>
+              <dl class="ref-info trace-info">
+                <div>
+                  <dt>主线程外层调用</dt>
+                  <dd>36.497 ms</dd>
+                </div>
+                <div>
+                  <dt>直接子调用合计</dt>
+                  <dd>36.403 ms</dd>
+                </div>
+                <div>
+                  <dt>外层自身耗时</dt>
+                  <dd>0.094 ms</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          两张图使用相同的 0–55
+          毫秒时间尺。上方长条是整个调用，下方色块是同一线程的直接子调用，缝隙是未被子调用覆盖的时间。
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>同一段只能算一次</h2>
+          <p>
+            基线主线程在 53.428 毫秒内记录了 9 个直接子调用，合计 52.890
+            毫秒。扣掉它们，外层自身只有 0.538 毫秒。再把 53.428 与 52.890
+            相加，会把嵌套的时间算两遍。
+          </p>
+        </section>
+        <section>
+          <h2>从最长的子调用往下找</h2>
+          <p>
+            基线的 Aggregate partition 占了 26.929 毫秒。候选记录中，同一项缩到
+            12.541
+            毫秒。两个版本对相同的输入给出了同一份站点汇总，可以继续展开这段来定位差异。
+          </p>
+        </section>
+        <section>
+          <h2>这只是两次记录</h2>
+          <p>
+            基线先运行，候选后运行。主线程和工作线程又会并行。未被子调用覆盖的区间也可能含未记录的工作；要判断通用提速比例，还需要多次重复测量。
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>自己试一次</h2>
+        <a class="open" href="https://ttkk-tk.github.io/TraceTrellis/"
+          >打开性能对照台 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/TraceTrellis/blob/7decf8ad9466566cb815300611354c90c9cf46a7/assets/baseline.json"
+          >原始基线记录 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/TraceTrellis/blob/7decf8ad9466566cb815300611354c90c9cf46a7/docs/DEMO.md"
+          >工作负载与复算 ↗</a
+        >
+        <div class="repro">
+          <span>在项目仓库里复算</span
+          ><code
+            >node tools/compare-traces.mjs assets/baseline.json
+            assets/candidate.json</code
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="base">
+      <div class="shell">
+        <span>TTKK-TK / 项目手记</span>
+        <p>项目开发与文字整理有 AI 辅助。页面数值来自所列样例。</p>
+        <a href="/">返回个人主页 ↗</a
+        ><a href="/notes/feed.xml">订阅手记（Atom）</a>
+      </div>
+    </footer>
+  </body>
+</html>

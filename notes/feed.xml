@@ -2,13 +2,40 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
   <id>https://ttkk-tk.github.io/notes/feed.xml</id>
   <title>TTKK-TK · 项目手记</title>
-  <updated>2026-12-03T01:24:00+08:00</updated>
+  <updated>2026-12-03T01:30:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/feed.xml" />
   <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/" />
   <author>
     <name>TTKK-TK</name>
     <uri>https://ttkk-tk.github.io/</uri>
   </author>
+  <entry>
+    <title>柜台下班了，手里的单怎么办？</title>
+    <id>https://ttkk-tk.github.io/notes/shift/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/shift/" />
+    <summary>午间排班表规定第 10 分钟只留一个柜台。可在第 12 分钟的记录里，两个柜台都有人。把时钟拨到关闭之前和之后，看看多出来的时间从哪儿来。</summary>
+    <content type="html">&lt;h2&gt;第 10 分钟，排班先变&lt;/h2&gt;&lt;p&gt;2 号台在第 0 分钟接下 A02，服务要 18 分钟。第 10 分钟它退出接单队列，直到第 18 分钟交单前，A02 一直占着这个柜台。&lt;/p&gt;&lt;h2&gt;8 分钟该算在哪里&lt;/h2&gt;&lt;p&gt;从第 10 到第 18 分钟，多出 1 台 × 8 分钟的收尾时间。第 47 分钟又遇到一次交班，3 号台要为 A11 多工作 9 分钟。两段加起来是 17 台·分。&lt;/p&gt;&lt;h2&gt;把人手算全&lt;/h2&gt;&lt;p&gt;这张 60 分钟排班表安排了 114 台·分，加上收尾共 131 台·分。到期完成 11 单、放弃 1 单，还有 1 单正在办理。只报排定时间会漏掉真实占用。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/shift/"&gt;打开手记与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>正文没变，Word 里的图变了吗？</title>
+    <id>https://ttkk-tk.github.io/notes/figures/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/figures/" />
+    <summary>两份 Word 样稿的正文逐字相同，报告却列出了两处图片改动。看一眼柱高，再查各自的文件摘要，你能分辨哪一处真的换了图。</summary>
+    <content type="html">&lt;h2&gt;先看图 1 的橙柱&lt;/h2&gt;&lt;p&gt;甲组仍是 16，乙组从 25 变成 33。把修订稿和原稿的 PNG 分别计算 SHA-256，摘要不同；再看柱形与替代文字，可以定位到乙组。&lt;/p&gt;&lt;h2&gt;再看图 2 的说明&lt;/h2&gt;&lt;p&gt;两版使用同一个 PNG，图上两个柱子都没动。修订稿把原本笼统的替代文字补成两组数字，使用读屏软件的人也能读到它们。&lt;/p&gt;&lt;h2&gt;为什么要核对两个字段&lt;/h2&gt;&lt;p&gt;可见正文相同，不能排除图片替换。不同的文件摘要也可能只来自重新编码。这里同时核对嵌入文件、实际像素和 Word 的替代文字，所以能区分两种修改。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/figures/"&gt;打开手记与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>53 毫秒，到底花在哪儿？</title>
+    <id>https://ttkk-tk.github.io/notes/self-time/</id>
+    <published>2026-12-03T01:30:00+08:00</published>
+    <updated>2026-12-03T01:30:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/self-time/" />
+    <summary>基线记录把整个气象站统计包在一个 53.428 毫秒的调用里。要找慢点，先把它亲自花的时间，和它等子任务完成的时间分开。</summary>
+    <content type="html">&lt;h2&gt;同一段只能算一次&lt;/h2&gt;&lt;p&gt;基线主线程在 53.428 毫秒内记录了 9 个直接子调用，合计 52.890 毫秒。扣掉它们，外层自身只有 0.538 毫秒。再把 53.428 与 52.890 相加，会把嵌套的时间算两遍。&lt;/p&gt;&lt;h2&gt;从最长的子调用往下找&lt;/h2&gt;&lt;p&gt;基线的 Aggregate partition 占了 26.929 毫秒。候选记录中，同一项缩到 12.541 毫秒。两个版本对相同的输入给出了同一份站点汇总，可以继续展开这段来定位差异。&lt;/p&gt;&lt;h2&gt;这只是两次记录&lt;/h2&gt;&lt;p&gt;基线先运行，候选后运行。主线程和工作线程又会并行。未被子调用覆盖的区间也可能含未记录的工作；要判断通用提速比例，还需要多次重复测量。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/self-time/"&gt;打开手记与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>昨天的提交，今天排第几？</title>
     <id>https://ttkk-tk.github.io/notes/reflog/</id>

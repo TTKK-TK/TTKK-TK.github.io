@@ -62,7 +62,7 @@ async function checkPage(page, url, feed, lang) {
     .locator("img")
     .evaluateAll((items) => Promise.all(items.map((im) => im.decode())));
 }
-const extraCases = ["beats", "reflog"];
+const extraCases = ["beats", "reflog", "self-time", "figures", "shift"];
 async function checkChoices(page, base, feed, lang) {
   for (const key of extraCases) {
     await checkPage(page, base + key + "/", feed, lang);

@@ -5,6 +5,9 @@ from datetime import datetime
 from html.parser import HTMLParser
 from math import log10, pi
 from pathlib import Path
+import hashlib
+import struct
+import zlib
 import json
 import sys
 import unittest
@@ -29,7 +32,7 @@ class Document(HTMLParser):
         return [d for tag, d in self.tags if tag == name and all(d.get(k) == v for k, v in attrs.items())]
 
 
-EXTRA = ("beats", "reflog")
+EXTRA = ("beats", "reflog", "self-time", "figures", "shift")
 ROUTES = ("saddle", "whistle", "room", *EXTRA)
 
 
@@ -77,6 +80,51 @@ class NoteTests(unittest.TestCase):
         self.assertEqual([s["seen"][1] for s in rescue], ["fd5f8be","fd5f8be","b0a3db2"])
         self.assertEqual([s["recovered"] for s in rescue], [0,2,2])
         self.assertEqual(rescue[2]["files"], ["route.txt","radio.txt"])
+
+    def test_parent_children_and_staffing_boundaries(self):
+        readings = json.loads((NOTES / "assets/case-readings.json").read_text(encoding="utf8"))
+        for stage, expected in [("baseline", 538), ("candidate", 94)]:
+            trace = readings["self-time"][stage]
+            children = sorted(trace["children"], key=lambda x: x["start"])
+            for a, b in zip(children, children[1:]):
+                self.assertLessEqual(a["start"]+a["duration"],b["start"])
+            self.assertEqual(trace["duration"]-sum(c["duration"] for c in children),expected)
+            self.assertEqual(trace["own"], expected)
+        shift = readings["shift"]
+        scheduled = sum((row["end"]-row["start"])*row["open"] for row in shift["periods"])
+        self.assertEqual(scheduled, 114)
+        self.assertEqual(sum(row["draining"] for row in shift["periods"]), 17)
+        job = next(t for t in shift["tickets"] if t["id"]=="A02")
+        for minute, snapshot in shift["states"].items():
+            underway = job["start"] <= int(minute) < job["end"]
+            self.assertEqual(snapshot["jobs"]["2"]=="A02",underway)
+        self.assertEqual([shift["states"][m]["waiting"] for m in ("9","12","18")],[3,3,5])
+
+    def test_original_document_pixels(self):
+        data = json.loads((NOTES / "assets/case-readings.json").read_text(encoding="utf8"))["figures"]
+        self.assertEqual(data["before"]["text"], data["after"]["text"])
+        for phase, orange in [("before",25),("after",33)]:
+            image = (NOTES/"assets"/("figure-"+phase+".png")).read_bytes()
+            self.assertEqual(hashlib.sha256(image).hexdigest(), data[phase]["figures"][0]["sha"])
+            self.assertEqual(struct.unpack(">II",image[16:24]),(96,48))
+            pos=8
+            compressed=bytearray()
+            while pos<len(image):
+                size=struct.unpack(">I",image[pos:pos+4])[0]
+                if image[pos+4:pos+8]==b"IDAT":
+                    compressed.extend(image[pos+8:pos+8+size])
+                pos+=size+12
+            raw=zlib.decompress(compressed)
+            # The authored fixture uses unfiltered 96-pixel RGB scanlines.
+            green_count, orange_count=0,0
+            for i in range(0,len(raw),289):
+                self.assertEqual(raw[i],0)
+                green_count+=raw[i+1+3*24:i+4+3*24]==bytes([49,111,96])
+                orange_count+=raw[i+1+3*60:i+4+3*60]==bytes([176,99,55])
+            self.assertEqual((green_count,orange_count),(16,orange))
+        first,second=data["before"]["figures"][1],data["after"]["figures"][1]
+        self.assertEqual(first["sha"], second["sha"])
+        self.assertNotEqual(first["alt"], second["alt"])
 
     def test_real_excerpt_levels(self):
         # The excerpt starts at 2.5 s in the source. Project its next 0.75–0.95 s onto 1,500 Hz.
