@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>两点之间 · TTKK-TK</title><meta name="description" content="在七个虚构节点之间关闭链路、比较最短路径，逐步查看 Dijkstra 如何确定到达代价。">
+<link rel="icon" href="../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"><link rel="stylesheet" href="./style.css">
+</head><body><a class="skip" href="#main">跳到拓扑</a>
+<header><nav class="shell"><a class="brand" href="../"><img src="../mark.svg" width="33" height="33" alt="">TTKK-TK</a><div><a href="../">← 个人主页</a><a id="lang" hreflang="en" lang="en" href="en/">English</a></div></nav></header>
+<main id="main" class="shell">
+<div class="intro"><h1>两点之间<span>.</span></h1><p>七个节点，十条链路。关闭其中一条，看消息换哪条路走，多用几毫秒。</p></div>
+<noscript><p class="notice">交互拓扑需要启用 JavaScript。默认从 A 到 G，经 B、D、E，四段延迟 3、2、2、3 毫秒，共 10 毫秒。</p></noscript>
+<div id="lab" hidden>
+<section class="settings" aria-label="起终点和场景"><div class="endpoints"><label for="from">起点</label><select id="from"></select><span aria-hidden="true">→</span><label for="to">终点</label><select id="to"></select></div>
+<div class="presets" role="group" aria-label="示例场景"><button type="button" data-preset="open">全部连通</button><button type="button" data-preset="detour">绕远路</button><button type="button" data-preset="tie">同长择路</button><button type="button" data-preset="cut">终点断连</button></div></section>
+<div class="spread"><div class="graph-panel">
+<div class="board"><div class="boardhead"><h2>链路拓扑</h2><span id="link-count"></span></div>
+<svg id="graph" viewBox="0 0 608 300" role="img" aria-labelledby="graph-name graph-desc"><title id="graph-name">七节点无向拓扑</title><desc id="graph-desc"></desc><g id="lines"></g><g id="weights"></g><g id="vertices"></g></svg>
+<div class="legend"><span><i class="open"></i>可用</span><span><i class="best"></i>选中路线</span><span><i class="off"></i>已关闭</span><span class="unit">链路数值 · 毫秒</span></div></div>
+<section class="switches"><h2>开关链路</h2><p>点链路上的数字或下面的按钮，关闭或恢复这一段。</p><div id="link-buttons"></div></section>
+</div><section class="result" aria-labelledby="result-title"><h2 id="result-title">最终最短延迟</h2>
+<div class="metric"><strong id="latency">—</strong><span id="measure">ms</span></div>
+<p id="route-text" class="path">—</p><p id="sum" class="sum"></p>
+<div class="alternates" id="alternates"></div><dl><div><dt>同长最短路</dt><dd id="ties">—</dd></div><div><dt>所选路线跳数</dt><dd id="hops">—</dd></div></dl>
+<div class="sharing"><a id="share" href="./">当前条件链接</a><button id="copy" type="button">复制链接</button></div><span id="copy-status" role="status"></span><input id="manual-share" readonly aria-label="当前条件网址" hidden></section></div>
+<section class="algorithm" aria-labelledby="method-title"><div class="stepbar"><div><h2 id="method-title">跟着 Dijkstra 走一遍</h2><p id="step-summary"></p></div><div class="step-buttons"><button type="button" id="first">从头看</button><button type="button" id="prev" aria-label="上一步">←</button><span id="step-count"></span><button type="button" id="next" aria-label="下一步">→</button></div></div>
+<div class="trace-grid"><div><h3>各节点当前代价</h3><ol id="distances"></ol><p class="small">“确定”表示最短代价已定；其余有限值仍可能降低。∞ 表示这一步尚未找到路径。</p></div><div><h3>这一步比较了什么</h3><ul id="updates"></ul></div></div></section>
+<p class="sr" aria-live="polite" id="announce"></p></div>
+<section class="notes"><h2>关于这张图</h2><p>每条线可双向通行，数字是人为设定的单程延迟（毫秒）。一次走完的延迟是沿途各段之和；页面在本地计算，图中没有真实网络地址。</p>
+<p>算法每次确定代价最小的未定节点，平手时按 A 到 G 排序。同长前驱全部保留，最终路线按节点序列排序。</p></section>
+</main><script type="module" src="./app.mjs"></script></body></html>

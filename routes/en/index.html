@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>Between two nodes · TTKK-TK</title><meta name="description" content="Close links in a seven-node teaching network, compare shortest routes and step through Dijkstra’s decisions.">
+<link rel="icon" href="../../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/routes/en/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"><link rel="stylesheet" href="../style.css">
+</head><body><a class="skip" href="#main">Skip to the topology</a>
+<header><nav class="shell"><a class="brand" href="../../en/"><img src="../../mark.svg" width="33" height="33" alt="">TTKK-TK</a><div><a href="../../en/">← Home</a><a id="lang" hreflang="zh-CN" lang="zh-CN" href="../">中文</a></div></nav></header>
+<main id="main" class="shell">
+<div class="intro"><h1>Between two nodes<span>.</span></h1><p>Seven nodes, ten links. Take a link offline and see where the message goes and how many milliseconds it costs.</p></div>
+<noscript><p class="notice">Enable JavaScript for the interactive topology. The default A–B–D–E–G route costs 3 + 2 + 2 + 3 = 10 milliseconds.</p></noscript>
+<div id="lab" hidden>
+<section class="settings" aria-label="Endpoints and scenarios"><div class="endpoints"><label for="from">From</label><select id="from"></select><span aria-hidden="true">→</span><label for="to">To</label><select id="to"></select></div>
+<div class="presets" role="group" aria-label="Examples"><button type="button" data-preset="open">All links</button><button type="button" data-preset="detour">Detour</button><button type="button" data-preset="tie">Equal routes</button><button type="button" data-preset="cut">Cut off G</button></div></section>
+<div class="spread"><div class="graph-panel">
+<div class="board"><div class="boardhead"><h2>Link topology</h2><span id="link-count"></span></div>
+<svg id="graph" viewBox="0 0 608 300" role="img" aria-labelledby="graph-name graph-desc"><title id="graph-name">Seven-node undirected topology</title><desc id="graph-desc"></desc><g id="lines"></g><g id="weights"></g><g id="vertices"></g></svg>
+<div class="legend"><span><i class="open"></i>Open</span><span><i class="best"></i>Selected route</span><span><i class="off"></i>Closed</span><span class="unit">Link values · ms</span></div></div>
+<section class="switches"><h2>Switch links</h2><p>Click a weight on the diagram or a button below to close or restore a link.</p><div id="link-buttons"></div></section>
+</div><section class="result" aria-labelledby="result-title"><h2 id="result-title">Final shortest delay</h2>
+<div class="metric"><strong id="latency">—</strong><span id="measure">ms</span></div>
+<p id="route-text" class="path">—</p><p id="sum" class="sum"></p>
+<div class="alternates" id="alternates"></div><dl><div><dt>Shortest routes</dt><dd id="ties">—</dd></div><div><dt>Selected hops</dt><dd id="hops">—</dd></div></dl>
+<div class="sharing"><a id="share" href="./">Link to these conditions</a><button id="copy" type="button">Copy link</button></div><span id="copy-status" role="status"></span><input id="manual-share" readonly aria-label="Shareable URL" hidden></section></div>
+<section class="algorithm" aria-labelledby="method-title"><div class="stepbar"><div><h2 id="method-title">Step through Dijkstra</h2><p id="step-summary"></p></div><div class="step-buttons"><button type="button" id="first">Restart</button><button type="button" id="prev" aria-label="Previous step">←</button><span id="step-count"></span><button type="button" id="next" aria-label="Next step">→</button></div></div>
+<div class="trace-grid"><div><h3>Current node costs</h3><ol id="distances"></ol><p class="small">Settled values are final. Tentative ones can still decrease. ∞ means no route has been found at this step.</p></div><div><h3>Comparisons this step</h3><ul id="updates"></ul></div></div></section>
+<p class="sr" aria-live="polite" id="announce"></p></div>
+<section class="notes"><h2>About this network</h2><p>Links work in both directions. Each weight is an assigned one-way delay in milliseconds. Route delay is their sum. This model runs locally with fictional nodes.</p>
+<p>At each step, Dijkstra settles the lowest-cost unsettled node, using A–G order for ties. All equal-cost predecessors are retained. Final routes are listed in node-sequence order.</p></section>
+</main><script type="module" src="../app.mjs"></script></body></html>
