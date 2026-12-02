@@ -10,6 +10,7 @@
 
 - **发给别人**　从[展示清单](https://ttkk-tk.github.io/show/)挑几件作品，排好顺序后分享。也可以下载[中英文一页纸](https://ttkk-tk.github.io/brief/)，PDF 里保留了项目链接。
 - **看一个真实改动**　[八篇项目手记](https://ttkk-tk.github.io/notes/)分别对应八个工具。可以打开[完整目录](https://ttkk-tk.github.io/work/)试用，也可以从[制作日志](https://ttkk-tk.github.io/log/)直接回到当时的文件与提交。
+- **看工程细节**　[首页地形实测](https://ttkk-tk.github.io/log/terrain/)保留了改动前后的 94 个计时读数，可以在自己的浏览器重建同一座山。要找底层实现，可以打开[只看 WebAssembly 的作品目录](https://ttkk-tk.github.io/work/?q=WebAssembly#projects)。
 - **断网演示**　[Windows x64 整站 ZIP（26.84 MB）](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/download/personal-v1.2.0/TTKK-Site-Demo-windows-x64.zip) 完整解压后双击 `Portfolio.exe`。1.2 收录六个互动实验、两部带字幕的录像、八篇手记和八个工具，可导出现场复算记录、作品海报和离线展示册。[Linux、Apple 芯片 Mac 与校验值](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.2.0) · [三平台原生运行记录](https://github.com/TTKK-TK/TTKK-TK.github.io/actions/runs/46962073507)
 
 ## 更新自己的网站

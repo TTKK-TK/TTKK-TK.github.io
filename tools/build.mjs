@@ -98,13 +98,16 @@ export function render(locale, ownerRecords) {
     p = locale === 'en' ? '../../' : '../',
     path = locale === 'en' ? 'en/work/' : 'work/';
   const additions = ownerProjectViews(locale, ownerRecords);
+  const otherLanguage=locale==='en'?'zh':'en';
+  const translated=new Map(ownerProjectViews(otherLanguage,ownerRecords).map(item=>[item.id,item]));
   const ownerLabel = locale === 'en' ? 'Personal projects' : '个人项目';
   const ownerCards = additions.map(item => {
     const name=escape(item.title), repo=escape(item.owner+'/'+item.repo);
     const demo=item.demo ? `<a href="${escape(item.demo)}">${l.live}</a>` : '';
     const evidence=item.verification ? `<a href="${escape(item.verification)}">${l.proof}</a>` : '';
     const tags=item.tech ? `<div class="tech">${escape(item.tech)}</div>` : '';
-    const searchable=escape([item.owner,item.repo,item.title,item.desc,item.tech,ownerLabel].join(' '));
+    const alternate=translated.get(item.id);
+    const searchable=escape([item.owner,item.repo,item.title,item.desc,item.tech,ownerLabel,alternate.title,alternate.desc,alternate.tech].join(' '));
     return `<article class="project" data-category="owner" data-search="${searchable}" id="project-${escape(item.id)}"><a class="shot" href="${escape(item.url)}"><img src="${item.image}" alt="${escape(item.imageAlt)}" loading="lazy" decoding="async"></a><div class="cardbody"><div class="cardhead"><span class="repo">${repo}</span><span class="category">${ownerLabel}</span></div><h3>${name}</h3><p>${escape(item.desc)}</p>${tags}<div class="cardlinks">${demo}<a href="${escape(item.source)}">${l.source}</a>${evidence}</div></div></article>`;
   }).join('\n');
   const img = (name, alt) =>
@@ -120,7 +123,8 @@ export function render(locale, ownerRecords) {
       const t = o[locale],
         source = github + o.repo,
         url = live + o.repo + '/' + o.path;
-      const words = [o.repo, t.title, t.desc, t.measure, categories[o.category][locale], o.tech].join(
+      const words = [o.repo, t.title, t.desc, t.measure, categories[o.category][locale], o.tech,
+        o[otherLanguage].title,o[otherLanguage].desc,o[otherLanguage].measure,categories[o.category][otherLanguage]].join(
         ' '
       );
       return (
@@ -268,7 +272,7 @@ export function render(locale, ownerRecords) {
     l.workHead +
     '</h2><label class="search" hidden><span>' +
     l.search +
-    '</span><input id="query" type="search" placeholder="' +
+    '</span><input id="query" type="search" maxlength="160" placeholder="' +
     l.placeholder +
     '"></label></div>' +
     '<div class="filters" aria-label="' +
@@ -291,7 +295,7 @@ export function render(locale, ownerRecords) {
       )
       .join('') +
     (additions.length ? `<button data-filter="owner" aria-pressed="false">${ownerLabel} <small>${additions.length}</small></button>` : '') +
-    '</div><div class="grid">' + ownerCards +
+    '</div><noscript><p>'+(locale==='en'?'The full directory is shown here. Enable JavaScript to filter it.':'当前显示完整目录。启用 JavaScript 后可以筛选作品。')+'</p></noscript><div id="filter-share" hidden><button id="copy-filter" type="button">'+(locale==='en'?'Copy this filtered directory':'复制当前筛选链接')+'</button><span id="filter-feedback" role="status"></span><input id="filter-url" readonly hidden aria-label="'+(locale==='en'?'Public directory link':'公开作品目录链接')+'"></div><div class="grid">' + ownerCards +
     links +
     '</div><p id="empty" hidden>' +
     l.zero +

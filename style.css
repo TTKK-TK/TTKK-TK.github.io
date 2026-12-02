@@ -281,6 +281,10 @@ header {
   color: inherit;
   margin-left: 2px;
 }
+#filter-share{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem;margin:.65rem 0;font-size:.85rem;color:var(--muted)}
+#filter-share[hidden],#filter-url[hidden]{display:none}
+#copy-filter{background:transparent;color:#264936;border:1px solid #aab9a4;border-radius:.3rem;padding:.35rem .65rem;cursor:pointer;font:inherit}
+#filter-url{min-width:0;max-width:100%;width:32rem;font:inherit}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
