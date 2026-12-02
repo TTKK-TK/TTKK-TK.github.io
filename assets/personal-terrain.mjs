@@ -299,7 +299,7 @@ function initialize() {
   for (const canvas of document.querySelectorAll('canvas[data-terrain]')) mountTerrain(canvas);
 }
 
-export { RESOLUTION as terrainResolution, heightAt as terrainHeight };
+export { RESOLUTION as terrainResolution, heightAt as terrainHeight, makeRelief as terrainRelief };
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});
   else initialize();
