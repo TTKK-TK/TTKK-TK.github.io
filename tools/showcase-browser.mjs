@@ -4,6 +4,7 @@ export async function checkShowcase(page, base) {
   await page.setViewportSize({width:320,height:780});
   await page.goto(new URL('/show/',base).href);
   const order=page.locator('#order li strong');
+  await order.first().waitFor();
   assert.equal(await order.count(),3);
   await page.locator('#editor [data-takeaway]').click();
   assert.equal(new URL(await page.locator('#public-link').getAttribute('href')).origin,'https://ttkk-tk.github.io');
@@ -21,9 +22,12 @@ export async function checkShowcase(page, base) {
   const share=page.url();
   const fresh=await page.context().newPage();
   await fresh.goto(share);
+  await fresh.locator('#current-title:not(:empty)').waitFor();
   assert.equal(await fresh.locator('#current-title').innerText(),'ToneWeft');
   assert.ok((await fresh.locator('#demo').getAttribute('href')).endsWith('/ToneWeft/'));
   await fresh.locator('#other').click();
+  await fresh.waitForURL('**/show/en/**');
+  await fresh.locator('#current-title:not(:empty)').waitFor();
   assert.equal(await fresh.locator('html').getAttribute('lang'),'en');
   assert.equal(await fresh.locator('#current-title').innerText(),'ToneWeft');
   await fresh.locator('[data-edit]').click();
