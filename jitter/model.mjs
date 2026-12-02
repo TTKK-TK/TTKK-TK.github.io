@@ -88,10 +88,32 @@ export function wav(pcm){
 export function csv(a,b){
   const out=['packet,send_ms,arrival_ms,one_way_ms,a_deadline_ms,a_status,b_deadline_ms,b_status'];
   a.rows.forEach((p,i)=>out.push([p.seq,p.sendMs,p.arrivalMs??'',p.arrivalMs===null?'':p.arrivalMs-p.sendMs,p.deadlineMs,p.status,b.rows[i].deadlineMs,b.rows[i].status].join(',')));
-  return out.join('\r\n')+'\r\n';
+  return out.join('\n')+'\n';
 }
 export function experiment(input={}){
   const conf=settings(input),packets=network(conf.profile),a=evaluate(packets,conf.a),b=evaluate(packets,conf.b);
   const source=soundtrack();
   return {conf,packets,a,b,pcmA:reconstruct(source,a),pcmB:reconstruct(source,b)};
+}
+export const allowedBuffers=Object.freeze(Array.from({length:28},(_,i)=>15+5*i));
+const nativeAssets=new Map();
+// Media engines without Web Audio can read a same-origin PCM master. When two
+// buffers keep exactly the same packet spans, only their initial silence differs.
+export function sampleAsset(profile,buffer){
+  if(!['pulse','steady'].includes(profile)||!allowedBuffers.includes(buffer))return null;
+  if(!nativeAssets.has(profile)){
+    const packets=network(profile),maximum=new Map(),outcomes=new Map();
+    for(const ms of allowedBuffers){
+      const mask=evaluate(packets,ms).rows.map(p=>p.status==='onTime'?'1':'0').join('');
+      outcomes.set(ms,mask);maximum.set(mask,ms);
+    }
+    const byDelay=new Map();
+    for(const [ms,mask] of outcomes){
+      const lead=maximum.get(mask);
+      const file=profile==='pulse'&&lead===35?'default-a.wav':profile==='pulse'&&lead===95?'default-b.wav':profile+'-'+lead+'.wav';
+      byDelay.set(ms,{file,referenceMs:lead,skipMs:lead-ms});
+    }
+    nativeAssets.set(profile,byDelay);
+  }
+  return nativeAssets.get(profile).get(buffer);
 }
