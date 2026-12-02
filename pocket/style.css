@@ -175,3 +175,7 @@ html[data-reading-theme="dark"] .reader #status {
     font-size: clamp(40px, 10vw, 58px);
   }
 }
+.ebook-download{border-block:1px solid #bdcbb7;padding:1.1rem 0;margin:1.35rem 0}
+.ebook-download h2{margin:0 0 .4rem}.ebook-download p{max-width:63ch;line-height:1.55}
+.ebook-download>div{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.5rem}
+.ebook-download a{padding:.35rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:.18em}

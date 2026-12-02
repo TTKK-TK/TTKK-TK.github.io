@@ -12,9 +12,13 @@ The [resource graph](plan.js) associates each article with both language pages a
 
 | Selection in this edition | Distinct verified files | Response-body bytes |
 | --- | ---: | ---: |
-| Git recovery only | 12 | 118,319 |
-| Original three notes | 22 | 626,708 |
-| All eight notes | 35 | 748,096 |
+| Git recovery only | 12 | 120,307 |
+| Original three notes | 22 | 629,988 |
+| All eight notes | 35 | 754,719 |
+
+## E-book editions
+
+The [Chinese EPUB](https://ttkk-tk.github.io/pocket/books/TTKK-TK-notes-zh.epub) and [English EPUB](https://ttkk-tk.github.io/pocket/books/TTKK-TK-notes-en.epub) each contain all eight field notes. They include the original prose, reflowable tables, labelled comparison states, illustrations and two embedded listening excerpts. The EPUBs are separate downloads and are not counted in the browser-storage totals above. See the [book build and validation notes](../tools/note-book/README.md).
 
 The totals exclude browser storage indexes, the update manifest and service-worker overhead. The interface computes counts from the current manifest. Online originals, full tool demos and source links still require a connection. Without JavaScript, all eight static articles can be read online in both languages.
 

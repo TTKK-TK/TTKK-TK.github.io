@@ -136,6 +136,11 @@ for (const lang of ["zh", "en"]) {
       : '<main id="main" class="shell index pocket-index">' +
         listIntro +
         saveControls +
+        '<section class="ebook-download" id="books"><h2>'+t('把八篇装进电子书','Read all eight as an e-book')+'</h2><p>'+
+        t('每本收齐八篇，含前后对照、原图和两段试听。联网下载一次，之后可以用支持 EPUB 的阅读器断网打开。',
+          'Each book includes all eight notes, their comparison states, illustrations and two audio excerpts. Download once while online and open it offline in an EPUB reader.')+
+        '</p><div><a download href="/pocket/books/TTKK-TK-notes-'+lang+'.epub">'+t('下载中文 EPUB','Download English EPUB')+
+        '</a><a download href="/pocket/books/TTKK-TK-notes-'+(en?'zh':'en')+'.epub">'+t('English EPUB','中文 EPUB')+'</a></div></section>'+
         '<section class="library"><h2>' +
         t("阅读目录", "Contents") +
         '</h2><ul class="book-list">' +

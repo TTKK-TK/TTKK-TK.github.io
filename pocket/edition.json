@@ -1,7 +1,7 @@
 {
   "format": 2,
-  "version": "0c1235a51d889f789389be92211284a047e441905e9339eaf180b3e660ccda24",
-  "bytes": 748096,
+  "version": "852a94aeac97e2d6bb4b446948443ee7ea00936fee17da0197236e1d02ec0722",
+  "bytes": 754719,
   "files": [
     {
       "path": "assets/bricolage-LICENSE.txt",
@@ -60,68 +60,68 @@
     },
     {
       "path": "beats/index.html",
-      "bytes": 8862,
-      "sha256": "b3167ad29334cd37d97fb7203cbb52d9aa558f35321e86b6a5d16ed600634fe3"
+      "bytes": 9198,
+      "sha256": "c67291dfaff3447fba4315bcde0feedfd1f0cf830df94a29d8bbd41f7f777c8d"
     },
     {
       "path": "en/beats/index.html",
-      "bytes": 9208,
-      "sha256": "5e88670536a89722dea93137b2ee8c8d8c619355d831563dafd03561cb76f00a"
+      "bytes": 9541,
+      "sha256": "38f626d4b084474ac66aa40e68307219783b301d497f92a2570d12931a3b8b5e"
     },
     {
       "path": "en/figures/index.html",
-      "bytes": 7735,
-      "sha256": "9917255a5c5c571efebfd44cbc4257b60815d4f3183af41109fc3d5d50999977"
+      "bytes": 8080,
+      "sha256": "02f8be325fe3ccb0906686b5ec5a46e86bb11ee1f93ccd951f9dd6bd30e578d8"
     },
     {
       "path": "en/index.html",
-      "bytes": 5666,
-      "sha256": "b94f4c356a7ae536481de6189dbcd9c11bfa8d110490f620f7124ca7f3ce12c3"
+      "bytes": 6087,
+      "sha256": "b1c61b156eb35bb3f0b47b43be35af94efcdefcfc7ccea10821f31347cdf6e3e"
     },
     {
       "path": "en/reflog/index.html",
-      "bytes": 8769,
-      "sha256": "8c49a7f5aef97d809ca60c89444c4afcb527ca8d0ebea2b8ef68e9f90f246a03"
+      "bytes": 9107,
+      "sha256": "09e729216c399b378eb6c41bbb8730adf694019eb8ad4bf55f0de47695cce180"
     },
     {
       "path": "en/room/index.html",
-      "bytes": 12761,
-      "sha256": "b6164ea4bfbe87dad914850a2bef2f6fca6e3c7b2faab5846c52223e51e3cbb9"
+      "bytes": 13098,
+      "sha256": "d456e43782ad1c17e9d9bad616862480f02dc1f5be8d22271dc223259401dbeb"
     },
     {
       "path": "en/saddle/index.html",
-      "bytes": 24541,
-      "sha256": "e5d044be0637ea4e12c8b4ba473b987cf8166992844e6f91d0604eec6fead6d7"
+      "bytes": 24878,
+      "sha256": "b82ebdaf967479f41b9f29c5af48b582bd66154f7e7bf795912f93ee1440fd36"
     },
     {
       "path": "en/self-time/index.html",
-      "bytes": 9683,
-      "sha256": "e2384613ae0fa291ce9a2162874fc5411b5a824a6dd3b138f0d645560f8294b2"
+      "bytes": 10008,
+      "sha256": "b91dc6b22452ba7bdca80920aa0e79258adcffeccf9321c5586feab522312be4"
     },
     {
       "path": "en/shift/index.html",
-      "bytes": 8263,
-      "sha256": "9411e2cb9a0678066bfdf67c24fcc14fb06cb05a58f5865901576710b1e529e1"
+      "bytes": 8586,
+      "sha256": "895dbbc812cba9ec847d5a23ff39ee1901c252e5ab184813768faf71bbd10a22"
     },
     {
       "path": "en/whistle/index.html",
-      "bytes": 6367,
-      "sha256": "1e70ac6b68bdcaf87815e1ebcdd7136e6ca4c923a1504de4f1aee2d3a4c11c40"
+      "bytes": 6674,
+      "sha256": "20ef31e6c896b59c2335a6e3ece27e5b24d6447a8670fe626345dccc5451c869"
     },
     {
       "path": "figures/index.html",
-      "bytes": 7316,
-      "sha256": "a01d7e7e1c006bad0cb1ef811d2420e7bdd70076a1089bdf6714d97f8a642c2c"
+      "bytes": 7664,
+      "sha256": "72908bfa0bd334bbc17eebee38ec17d3e9b1376be7f49852419faae11c91dfda"
     },
     {
       "path": "index.html",
-      "bytes": 5500,
-      "sha256": "39fc7c08d85db1dadbf22454ec9ab1c5cffc1215642394bcdda474b8abb826f7"
+      "bytes": 5889,
+      "sha256": "65d0d0df22a00d00011c4c06399b5a7c3818b30243a517bf4c6f2362549ee8d6"
     },
     {
       "path": "note.css",
-      "bytes": 22807,
-      "sha256": "22f66abdb4c3982a476ce6a376e9d75117378b56c3efe311eb61b987881e8c47"
+      "bytes": 22947,
+      "sha256": "9ff4419a4e0c4fc83bae8d1f4138296f4af5d3bdfb4de6290464cc3e76c0face"
     },
     {
       "path": "note.mjs",
@@ -140,18 +140,18 @@
     },
     {
       "path": "reflog/index.html",
-      "bytes": 8479,
-      "sha256": "0587c1d81c4438c463831ec5c8b332a63a9ce9fa94c2c48c388cb99ca3cff2b3"
+      "bytes": 8820,
+      "sha256": "e245b3ffa6be3c82a8fe479d9665a58f380bbf5b63199d3d6c20784051a53076"
     },
     {
       "path": "room/index.html",
-      "bytes": 12573,
-      "sha256": "b50fe2d0b01c6f8ecc963f56c2a1596e72399ed5d175e6f12383a012fae8bc8f"
+      "bytes": 12913,
+      "sha256": "a0cd0283ad06d5d21b12e9303cbd5984628be9eb5295458c44a7c67014562e9e"
     },
     {
       "path": "saddle/index.html",
-      "bytes": 24334,
-      "sha256": "1bb0313806f0c4acbfcac518b11005d48ec78cf79fed20ccbd2f1f46ee4c11f5"
+      "bytes": 24674,
+      "sha256": "0523fa6f2c3e6937fa7c12fa34d9b6e15cb65b405e5888ea3fb1d3f02aa491b9"
     },
     {
       "path": "select.mjs",
@@ -160,23 +160,23 @@
     },
     {
       "path": "self-time/index.html",
-      "bytes": 9566,
-      "sha256": "445a4dc897a48d28a3ed132e0af0dabaa62ffe24a05b8c915aac8ffd660aeac9"
+      "bytes": 9894,
+      "sha256": "e317f107dce1f5cb37570f9d02d0b408efa2ec6433cd3ce744f6c91e2306c831"
     },
     {
       "path": "shift/index.html",
-      "bytes": 8011,
-      "sha256": "aa9dac7c464d1f515553097bc785eaefe6c73b64219dba0c083e2c44e6b4125b"
+      "bytes": 8337,
+      "sha256": "14859eb65483ab8f4ecd11c84e6e63d837f24a2bcea00643f84dffb64ca664a2"
     },
     {
       "path": "style.css",
-      "bytes": 3309,
-      "sha256": "b303f2bd0a4ed3f11895a681f4c4e552511ee10bf1833a49d849567f237f124d"
+      "bytes": 3668,
+      "sha256": "7f09e8732918e80ca543c906a181e294da7bfb7a7f19767e291268a776e84203"
     },
     {
       "path": "whistle/index.html",
-      "bytes": 6033,
-      "sha256": "16a492709869c99c50d31e75ac36673eb0e252e211939cbeeddc99c8eef843d6"
+      "bytes": 6343,
+      "sha256": "2853fe17222099127b139e9b1dbe6fdba0cbb0271a76f6bb0627838f0f5b4206"
     }
   ]
 }

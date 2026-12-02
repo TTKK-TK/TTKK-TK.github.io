@@ -14,6 +14,7 @@ jobs:
       - run: node pocket/build.mjs --check
       - run: python3 tools/check_site.py
       - run: python3 tools/note-passages.py --check
+      - run: python3 tools/note-book/check.py
       - run: node --test
       - run: python3 notes/tests/test_publication.py
       - run: npm ci --ignore-scripts --no-audit --no-fund
