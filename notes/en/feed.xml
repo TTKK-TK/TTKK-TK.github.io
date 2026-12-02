@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://ttkk-tk.github.io/notes/en/feed.xml</id>
+  <title>TTKK-TK · Field notes</title>
+  <updated>2026-12-03T01:00:42+08:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/en/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/" />
+  <author>
+    <name>TTKK-TK</name>
+    <uri>https://ttkk-tk.github.io/en/</uri>
+  </author>
+  <entry>
+    <title>One lower pass. A different outlet.</title>
+    <id>https://ttkk-tk.github.io/notes/en/saddle/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/saddle/" />
+    <summary>An 11 × 7 grid has two exits. Lower the eastern pass from 16 metres to 8 and follow each basin cell to its final outlet.</summary>
+    <content type="html">&lt;h2&gt;Why does an eight-metre cut lower the spill level by only four?&lt;/h2&gt;&lt;p&gt;Water could already escape over the 12 m western pass. The eastern pass started 4 m above that. At 8 m it becomes the lower way out.&lt;/p&gt;&lt;h2&gt;Follow the whole route&lt;/h2&gt;&lt;p&gt;At 8 m, 25 cells switch to the eastern outlet. Only 15 change their immediate downstream neighbour. Other cells keep their first step and switch further along the route.&lt;/p&gt;&lt;h2&gt;How the result was checked&lt;/h2&gt;&lt;p&gt;The two grids differ only at column 9, row 4. The model fills each depression to its lowest escape level, then traces eight-neighbour paths to the boundary. It models neither rainfall nor flow speed.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/saddle/"&gt;Open the interactive figures and fixtures&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Turn one long whistle down by 30 dB.</title>
+    <id>https://ttkk-tk.github.io/notes/en/whistle/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/whistle/" />
+    <summary>Copper Steps is an eight-second original synthesised piece. A steady 1,500 Hz tone sits over the melody from second two to second five. Listen for it.</summary>
+    <content type="html">&lt;h2&gt;Why select such a narrow band?&lt;/h2&gt;&lt;p&gt;The bass and keys change frequency with the tune. The 1,500 Hz line holds steady for three seconds. Select 2–5 s and 1,400–1,600 Hz, then set the gain inside the rectangle to −30 dB.&lt;/p&gt;&lt;h2&gt;How much quieter did it get?&lt;/h2&gt;&lt;p&gt;Take 200 ms of the left channel beginning at 3.25 s. Measuring the 1,500 Hz component in each PCM file gives −14.43 dBFS before and −44.27 dBFS after, a 29.84 dB drop using the unrounded levels.&lt;/p&gt;&lt;h2&gt;Listen before committing&lt;/h2&gt;&lt;p&gt;A steady line can also be a deliberately sustained musical note. The fixture identifies this tone as interference. On another recording, compare both versions before applying a mask.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/whistle/"&gt;Open the interactive figures and fixtures&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Close one period. Move three classes.</title>
+    <id>https://ttkk-tk.github.io/notes/en/room/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/room/" />
+    <summary>At the fictional Prism Workshop, the optics room closes for one period at 09:50 on Monday. Its 16 classes use five rooms. Why would a Tuesday class have to move too?</summary>
+    <content type="html">&lt;h2&gt;It starts with a double period&lt;/h2&gt;&lt;p&gt;Darkroom Optics takes two consecutive periods. Its allowed starts are Monday period 1 and Monday period 3. Closing period 2 forces it into periods 3–4 and displaces Pinhole Calibration.&lt;/p&gt;&lt;h2&gt;Why does a third class move?&lt;/h2&gt;&lt;p&gt;Pinhole Calibration has just one alternative, Tuesday period 1. Lens Atlas already occupies that slot. All three classes require optics equipment, which none of the other four rooms has.&lt;/p&gt;&lt;h2&gt;Check the minimum&lt;/h2&gt;&lt;p&gt;With a two-move limit the solver finds no schedule. Three moves allow a schedule with a preference penalty of 12. A separate Python search using the original input finds the same optimum.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/room/"&gt;Open the interactive figures and fixtures&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

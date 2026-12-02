@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turn one long whistle down by 30 dB. · TTKK-TK</title>
+    <meta
+      name="description"
+      content="Copper Steps is an eight-second original synthesised piece. A steady 1,500 Hz tone sits over the melody from second two to second five. Listen for it."
+    />
+    <meta name="theme-color" content="#f8f9f4" />
+    <link rel="canonical" href="https://ttkk-tk.github.io/notes/en/whistle/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/notes/whistle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/notes/en/whistle/"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/notes/en/feed.xml"
+      title="Field notes · Atom"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/notes/note.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/en/"
+          ><img src="/mark.svg" alt="" width="30" height="30" />TTKK-TK</a
+        >
+        <nav aria-label="Site navigation">
+          <a href="/en/">Home</a><a href="/notes/en/">Field notes</a
+          ><a class="lang" hreflang="zh-CN" href="/notes/whistle/">中文</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell article" data-article="whistle">
+      <a class="back" href="/notes/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">ToneWeft <span>/</span> Sound / Spectrum</div>
+        <h1>Turn one long whistle down by 30 dB.</h1>
+        <p class="dek">
+          Copper Steps is an eight-second original synthesised piece. A steady
+          1,500 Hz tone sits over the melody from second two to second five.
+          Listen for it.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment" aria-labelledby="experiment">
+        <h2 id="experiment">Listen to the same passage twice</h2>
+        <div class="lab whistle">
+          <div class="spectro">
+            <div class="hz">
+              <span>2 kHz</span><span>1.5</span><span>1</span><span>0.5</span
+              ><span>0</span>
+            </div>
+            <div class="spec-inner">
+              <img
+                id="spectrum"
+                width="840"
+                height="256"
+                src="/notes/assets/whistle-original.webp"
+                alt="Original 0–2,000 Hz spectrum. A sustained line runs from 2 to 5 seconds."
+              />
+              <div class="band" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="time-axis">
+            <span>0 s</span><span>2</span><span>4</span><span>6</span
+            ><span>8 s</span>
+          </div>
+          <div class="audio-controls">
+            <div
+              class="switcher"
+              role="group"
+              aria-label="Select listening version"
+            >
+              <button data-version="original" aria-pressed="true">
+                Original</button
+              ><button data-version="filtered" aria-pressed="false">
+                Filtered
+              </button>
+            </div>
+            <audio
+              controls
+              preload="none"
+              id="clip"
+              aria-label="Two-second listening excerpt"
+              src="/notes/assets/whistle-original.wav"
+            ></audio>
+          </div>
+        </div>
+        <noscript
+          ><style>
+            .switcher,
+            #gate,
+            .range-ends {
+              display: none;
+            }
+          </style>
+          <div class="fallback">
+            <p>
+              The player above holds the original. Play the same filtered
+              passage below.
+            </p>
+            <audio
+              controls
+              preload="none"
+              src="/notes/assets/whistle-filtered.wav"
+              aria-label="Filtered two-second excerpt"
+            ></audio></div
+        ></noscript>
+        <p class="caption">
+          The spectrum covers all eight seconds. Time runs horizontally and
+          frequency vertically. Brighter colours mean a stronger frequency
+          component. The listening excerpt runs from 2.5 to 4.5 s.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>Why select such a narrow band?</h2>
+          <p>
+            The bass and keys change frequency with the tune. The 1,500 Hz line
+            holds steady for three seconds. Select 2–5 s and 1,400–1,600 Hz,
+            then set the gain inside the rectangle to −30 dB.
+          </p>
+        </section>
+        <section>
+          <h2>How much quieter did it get?</h2>
+          <p>
+            Take 200 ms of the left channel beginning at 3.25 s. Measuring the
+            1,500 Hz component in each PCM file gives −14.43 dBFS before and
+            −44.27 dBFS after, a 29.84 dB drop using the unrounded levels.
+          </p>
+        </section>
+        <section>
+          <h2>Listen before committing</h2>
+          <p>
+            A steady line can also be a deliberately sustained musical note. The
+            fixture identifies this tone as interference. On another recording,
+            compare both versions before applying a mask.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/ToneWeft/"
+          >Open the spectrum editor ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/ToneWeft/blob/9d0df365f895b3e50107141caea7e8a90beb2e61/assets/demo.json"
+          >Track and mask settings ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/ToneWeft/blob/9d0df365f895b3e50107141caea7e8a90beb2e61/docs/CLI.md"
+          >Measurement method and stereo results ↗</a
+        >
+      </section>
+    </main>
+    <script type="module" src="/notes/note.mjs"></script>
+    <footer class="base">
+      <div class="shell">
+        <span>TTKK-TK / Field notes</span>
+        <p>
+          AI assisted with development and editing. The figures come from the
+          linked fixtures.
+        </p>
+        <a href="/en/">Back to home ↗</a
+        ><a href="/notes/en/feed.xml">Subscribe via Atom</a>
+      </div>
+    </footer>
+  </body>
+</html>

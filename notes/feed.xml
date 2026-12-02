@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <id>https://ttkk-tk.github.io/notes/feed.xml</id>
+  <title>TTKK-TK · 项目手记</title>
+  <updated>2026-12-03T01:00:42+08:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/" />
+  <author>
+    <name>TTKK-TK</name>
+    <uri>https://ttkk-tk.github.io/</uri>
+  </author>
+  <entry>
+    <title>挖低一格，水就改道了</title>
+    <id>https://ttkk-tk.github.io/notes/saddle/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/saddle/" />
+    <summary>一块 11 × 7 格的小地形有两个出口。把东边的垭口从 16 米挖到 8 米，追踪盆底每一格最后流向哪一侧。</summary>
+    <content type="html">&lt;h2&gt;为什么挖低 8 米，积水面只降了 4 米？&lt;/h2&gt;&lt;p&gt;盆地原来先从西边 12 米的缺口溢出。东侧原高 16 米，比它高 4 米；挖到 8 米后，东侧才成为更低的出路。&lt;/p&gt;&lt;h2&gt;跟到最终出口&lt;/h2&gt;&lt;p&gt;东侧降到 8 米时，25 格改从东边排出。只有 15 格的下一步流向改变。其余格子仍先走向原来的邻格，但后面的路变了。&lt;/p&gt;&lt;h2&gt;怎么算的&lt;/h2&gt;&lt;p&gt;两份栅格只有第 9 列、第 4 行的高程不同。程序先找能排到边界的最低溢流面，再沿八个相邻方向追到出口。这个小模型没有降雨量或流速。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/saddle/"&gt;打开交互图与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>把一声长哨压低 30 分贝</title>
+    <id>https://ttkk-tk.github.io/notes/whistle/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/whistle/" />
+    <summary>《铜阶》是一段 8 秒的原创合成音乐。第 2 到第 5 秒有一声固定在 1500 Hz 的长音，先听听它怎样盖在旋律上。</summary>
+    <content type="html">&lt;h2&gt;为什么只框一条窄带？&lt;/h2&gt;&lt;p&gt;贝斯和键音在频谱上随旋律换位置，1500 Hz 的亮线却连续横跨 3 秒。框选 2–5 秒、1400–1600 Hz 后，把选区内的增益设成 −30 dB。&lt;/p&gt;&lt;h2&gt;实际压下了多少？&lt;/h2&gt;&lt;p&gt;在左声道取 3.25 秒开始的 200 毫秒，在原始和处理后的 PCM 音频中分别量出 1500 Hz 的振幅。结果从 −14.43 降至 −44.27 dBFS，相差 29.84 dB（按未舍入值计算）。&lt;/p&gt;&lt;h2&gt;听完再决定&lt;/h2&gt;&lt;p&gt;一条平直的线也可能是特意写进音乐的持续音。本例的作者在样例中标记了这声干扰；应用到别的录音时，可以先比对原音与处理版。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/whistle/"&gt;打开交互图与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>教室关一节，三场课得搬</title>
+    <id>https://ttkk-tk.github.io/notes/room/</id>
+    <published>2026-12-03T01:00:42+08:00</published>
+    <updated>2026-12-03T01:00:42+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/room/" />
+    <summary>在虚构的棱镜工坊开放周，光学校准室周一 09:50 起停用一节。原本有 16 场课分布在 5 间教室，为什么只有一个房间关门，周二的课也得挪？</summary>
+    <content type="html">&lt;h2&gt;连锁从一场两节的课开始&lt;/h2&gt;&lt;p&gt;暗箱与光路要连上两节，能选的开头只有周一第 1 节或第 3 节。维修占了第 2 节，它只能搬到第 3–4 节，原来第 3 节的针孔标定随即要让位。&lt;/p&gt;&lt;h2&gt;第三场为什么也要挪？&lt;/h2&gt;&lt;p&gt;针孔标定剩下的时段是周二第 1 节，那里已经排了透镜比对图谱。这三场都需要光学设备，其他四间教室都无法替代。&lt;/p&gt;&lt;h2&gt;核对最少移动数&lt;/h2&gt;&lt;p&gt;把最多移动场次设为 2，求解器报告无解。放宽到 3，找到代价 12 的方案。用独立 Python 程序枚举原始输入，得到相同的最优结果；代价表示排课偏好扣分。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/room/"&gt;打开交互图与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>
