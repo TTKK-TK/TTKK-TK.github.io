@@ -53,14 +53,19 @@ async function checkTerrain(page) {
   await canvas.waitFor({ state: 'visible' });
   const original = await canvas.getAttribute('data-angle');
   await canvas.focus();
-  await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle !== angle, original);
+  for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(()=>document.querySelector('[data-terrain]').dataset.angle==='60');
+  assert.match(await page.locator('[data-terrain-orientation]').textContent(),/60°/);
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForFunction(()=>document.querySelector('[data-terrain]').dataset.angle==='40');
+  assert.match(await page.locator('[data-terrain-orientation]').textContent(),/40°/);
   await page.keyboard.press('Home');
   await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle === angle, original);
   await page.locator('[data-terrain-rotate]').click();
   await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle !== angle, original);
   await page.locator('[data-terrain-reset]').click();
   await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle === angle, original);
+  assert.match(await page.locator('[data-terrain-orientation]').textContent(),/0°/);
 }
 
 export async function checkPersonal(page, base,{profile=loadProfile(),records=loadOwnerProjects()}={}) {
@@ -70,6 +75,7 @@ export async function checkPersonal(page, base,{profile=loadProfile(),records=lo
   await page.locator('header a[hreflang="en"]').click();
   await page.waitForURL(new URL('/en/', base).href);
   await checkHome(page, base, '/en/', 'en',ids,records);
+  await checkTerrain(page);
 
   // Old project bookmarks either land on a featured card or on the full directory.
   for (const languagePath of ['/', '/en/']) {
@@ -94,6 +100,8 @@ export async function checkPersonalWithoutScript(page, base) {
   assert.equal(await page.locator('.terrain-fallback').evaluate(image => image.naturalWidth > 0), true);
   assert.equal(await page.locator('canvas[data-terrain]').isVisible(), false);
   assert.equal(await page.locator('[data-terrain-rotate]').isVisible(), false);
+  assert.ok(await page.locator('[data-terrain-orientation]').isHidden());
+  assert.ok(await page.locator('#terrain-help').isHidden());
   await page.keyboard.press('Tab');
   const target = await page.locator(':focus').getAttribute('href');
   assert.match(target, /^#[\w-]+$/);

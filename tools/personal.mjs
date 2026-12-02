@@ -36,7 +36,7 @@ const words = {
     specimen: '地形习作',
     rotate: '旋转',
     reset: '复位',
-    drag: '拖动可旋转，键盘可用左右键。',
+    drag: '拖动可以旋转。左右方向键每次转 20°，Home 键回到初始视角。',
     terrainAlt: '一块有山脊、河谷和岩层的合成地形',
     bioHead: '关于我',
     github: '去 GitHub 看源码',
@@ -74,7 +74,7 @@ const words = {
     specimen: 'Terrain study',
     rotate: 'Rotate',
     reset: 'Reset',
-    drag: 'Drag to rotate, or use the left and right arrow keys.',
+    drag: 'Drag to rotate. The arrow keys turn 20° at a time. Home restores the initial view.',
     terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
     bioHead: 'About me',
     github: 'Find me on GitHub',
@@ -198,9 +198,9 @@ export function renderPersonal(locale, profileData = loadProfile(), ownerRecords
     </div>
     <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
       <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" srcset="${root}assets/personal/terrain-poster-384.webp 384w, ${root}assets/personal/terrain-poster.webp 532w" sizes="(max-width: 760px) min(90vw, 580px), min(44.32vw, 645px)" width="532" height="345" fetchpriority="high" alt="${t.terrainAlt}">
-      <canvas data-terrain tabindex="0" role="img" aria-label="${t.terrainAlt}" aria-describedby="terrain-help" hidden></canvas>
+      <canvas data-terrain tabindex="0" role="img" aria-label="${t.terrainAlt}" aria-describedby="terrain-help terrain-orientation" hidden></canvas>
     </div><figcaption><a class="field-link" href="${field[locale][2]}"><i aria-hidden="true">∿</i> ${en ? 'Drop rain on this terrain' : '在这座山上落一滴雨'}</a><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
-    <span class="sr" id="terrain-help">${t.drag}</span></figure>
+    <span class="sr" id="terrain-help" hidden>${t.drag}</span><span class="sr" id="terrain-orientation" data-terrain-orientation role="status" aria-atomic="true" hidden>${en?'Initial view, 0°.':'初始视角，0°。'}</span></figure>
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="${root}show/${en ? 'en/' : ''}">${en ? 'Build a showcase' : '自选展示清单'}</a><a class="all" href="work/">${t.all}</a></div></div>
   <div class="cards"${bookmarkData}>${renderFeatured(locale,ids,ownerRecords)}</div>${fallbackLinks}

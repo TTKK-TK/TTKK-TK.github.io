@@ -48,6 +48,7 @@ async function activateTerrain() {
       if (!canvas.hasAttribute('data-ready')) return;
       document.querySelector('.specimen').classList.add('interactive');
       document.querySelector('.terrain-tools').hidden = false;
+      for(const description of document.querySelectorAll('#terrain-help,[data-terrain-orientation]'))description.hidden=false;
       observer.disconnect();
     };
     const observer = new MutationObserver(activate);

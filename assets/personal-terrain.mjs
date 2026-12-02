@@ -237,6 +237,24 @@ export function mountTerrain(canvas) {
   if (!ctx) return null;
   let worker = null, busy = false, pending = false;
   let angle = FIRST_ANGLE, frame = 0, motion = 0, drag = null;
+  // Accumulate keyboard turns from the requested pose, even while the previous turn is animating.
+  let targetAngle = FIRST_ANGLE;
+  const orientation = canvas.closest('figure')?.querySelector('[data-terrain-orientation]');
+  function describeOrientation() {
+    if (!orientation) return;
+    const degrees = Math.round((targetAngle - FIRST_ANGLE) * 180 / Math.PI);
+    const signed = ((degrees + 180) % 360 + 360) % 360 - 180;
+    const en = canvas.ownerDocument.documentElement.lang === 'en';
+    let text;
+    if (signed === 0) text = en ? 'Initial view, 0°.' : '初始视角，0°。';
+    else if (signed === -180) text = en ? 'Opposite the initial view, 180°.' : '与初始视角相反，180°。';
+    else {
+      const direction = signed < 0 ? (en ? 'left' : '左') : (en ? 'right' : '右');
+      text = en ? Math.abs(signed) + '° ' + direction + ' of the initial view.' :
+        '比初始视角向' + direction + ' ' + Math.abs(signed) + '°。';
+    }
+    if (orientation.textContent !== text) orientation.textContent = text;
+  }
   let cssWidth = 0, cssHeight = 0, ratio = 1;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
@@ -302,17 +320,18 @@ export function mountTerrain(canvas) {
   function stopMotion() { cancelAnimationFrame(motion); motion = 0; }
   function turn(target) {
     stopMotion();
+    targetAngle=target;
     const from = angle, delta = (target - from) % TAU;
     const shortest = delta > Math.PI ? delta - TAU : delta < -Math.PI ? delta + TAU : delta;
     if (reduced.matches || Math.abs(shortest) < 0.001) {
-      angle = target; requestDraw(); return;
+      angle = target; requestDraw(); describeOrientation(); return;
     }
     const start = performance.now();
     function step(now) {
       const t = Math.min(1, (now - start) / 240);
       angle = t >= 1 ? target : from + shortest * (1 - (1 - t) ** 3);
       if (t < 1) motion = requestAnimationFrame(step);
-      else motion = 0;
+      else {motion = 0;describeOrientation();}
       requestDraw();
     }
     motion = requestAnimationFrame(step);
@@ -320,22 +339,24 @@ export function mountTerrain(canvas) {
   canvas.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
     stopMotion();
+    targetAngle=angle;
     drag = {id: e.pointerId, x: e.clientX, angle};
     canvas.setPointerCapture(e.pointerId);
   }, options);
   canvas.addEventListener('pointermove', e => {
     if (!drag || drag.id !== e.pointerId) return;
     angle = drag.angle + (e.clientX - drag.x) * 4.2 / Math.max(200, cssWidth);
+    targetAngle=angle;
     requestDraw();
   }, options);
   function release(e) {
-    if (drag && drag.id === e.pointerId) drag = null;
+    if (drag && drag.id === e.pointerId) {drag = null;describeOrientation();}
   }
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, release, options);
   canvas.addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home') return;
     e.preventDefault();
-    turn(e.key === 'Home' ? FIRST_ANGLE : angle + (e.key === 'ArrowLeft' ? -STEP : STEP));
+    turn(e.key === 'Home' ? FIRST_ANGLE : targetAngle + (e.key === 'ArrowLeft' ? -STEP : STEP));
   }, options);
   const scope = canvas.closest('[data-terrain-scene]') || document;
   for (const button of scope.querySelectorAll('[data-terrain-reset]')) {
@@ -343,7 +364,7 @@ export function mountTerrain(canvas) {
   }
   for (const button of scope.querySelectorAll('[data-terrain-rotate]')) {
     const dir = ['left', '-1'].includes(button.dataset.terrainRotate) ? -1 : 1;
-    button.addEventListener('click', () => turn(angle + dir * STEP), options);
+    button.addEventListener('click', () => turn(targetAngle + dir * STEP), options);
   }
   const observer = new ResizeObserver(requestDraw);
   observer.observe(canvas);
