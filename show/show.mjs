@@ -1,3 +1,4 @@
+import {mountTakeaway} from './takeaway.mjs';
 const {records,defaults,labels} = JSON.parse(document.querySelector('#show-data').textContent);
 const byId = new Map(records.map(item=>[item.id,item]));
 const get = id=>document.getElementById(id);
@@ -5,6 +6,7 @@ const inputs=[...document.querySelectorAll('.choices input')];
 const alternate=get('other').getAttribute('href');
 const limit=6;
 let selected=[], step=null;
+const updateTakeaway=mountTakeaway(document.documentElement.lang==='en'?'en':'zh');
 
 function readLocation(){
   const query=new URLSearchParams(location.search);
@@ -86,7 +88,6 @@ function drawEditor(){
   get('order').replaceChildren(...selected.map(editRow));
   if(!selected.length) get('count').textContent=labels.empty;
   document.querySelector('[data-start]').disabled=!selected.length;
-  document.querySelector('#editor [data-copy]').disabled=!selected.length;
 }
 function drawViewer(){
   const item=byId.get(selected[step]);
@@ -112,6 +113,7 @@ function paint(){
   get('editor').hidden=step!==null;get('heading').hidden=step!==null;
   get('viewer').hidden=step===null;
   if(step===null) drawEditor(); else drawViewer();
+  updateTakeaway(selected.map(id=>byId.get(id)),step);
 }
 for(const input of inputs) input.addEventListener('change',()=>{
   const next=input.checked?[...selected,input.value]:selected.filter(id=>id!==input.value);
@@ -122,17 +124,6 @@ document.querySelector('[data-start]').addEventListener('click',()=>selectPositi
 document.querySelector('[data-edit]').addEventListener('click',()=>selectPosition(null));
 get('previous').addEventListener('click',()=>selectPosition(step-1));
 get('next').addEventListener('click',()=>selectPosition(step+1));
-for(const copy of document.querySelectorAll('[data-copy]')) copy.addEventListener('click',async()=>{
-  const url=urlFor(location.pathname,step??0).href;
-  try {
-    await navigator.clipboard.writeText(url);
-    get('message').textContent=labels.copied;
-  }catch{
-    get('message').textContent=labels.fallback;
-    document.querySelector('.share-fallback').hidden=false;
-    get('share-url').value=url;get('share-url').select();
-  }
-});
 const full=document.querySelector('[data-full]');
 if(document.fullscreenEnabled){
   full.hidden=false;
@@ -142,7 +133,7 @@ if(document.fullscreenEnabled){
   });
 }
 window.addEventListener('keydown',event=>{
-  if(step===null||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.matches('input,textarea,select')) return;
+  if(step===null||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.matches('input,textarea,select')||event.target.closest('#takeaway')) return;
   if(event.key==='ArrowLeft'&&step>0){event.preventDefault();selectPosition(step-1);}
   if(event.key==='ArrowRight'&&step+1<selected.length){event.preventDefault();selectPosition(step+1);}
 });

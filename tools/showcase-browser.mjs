@@ -5,6 +5,10 @@ export async function checkShowcase(page, base) {
   await page.goto(new URL('/show/',base).href);
   const order=page.locator('#order li strong');
   assert.equal(await order.count(),3);
+  await page.locator('#editor [data-takeaway]').click();
+  assert.equal(new URL(await page.locator('#public-link').getAttribute('href')).origin,'https://ttkk-tk.github.io');
+  assert.equal(new URL(page.url()).origin,new URL(base).origin);
+  assert.equal(await page.locator('#qr-preview svg').count(),1);
   await page.locator('[data-preset="toneweft,framequarry"]').click();
   assert.deepEqual(await order.allTextContents(),['ToneWeft','FrameQuarry']);
   await page.locator('[data-item="framequarry"][data-action="up"]').click();
