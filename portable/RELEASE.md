@@ -33,3 +33,5 @@ node portable/verify-release.mjs native ./personal-dist windows-x64 FULL_COMMIT_
 Use `linux-x64` or `macos-arm64` for the matching host. Set `PYTHON_BIN`, `PLAYWRIGHT_MODULE` or `BROWSER_BIN` to use existing installations. Native verification writes the proof only after the executable and browser checks succeed. Source assets and desktop executables are never uploaded during a local test.
 
 Packaging revisions containing `portable/smoke-1.1.mjs` also use `jsqr@1.4.0` to decode the actual generated QR image during the native test. This is a test dependency; the three ZIPs contain the packaged website and its runtime resources.
+
+For 1.2, the Linux runner also installs Poppler, Noto CJK and FFmpeg. The native tests generate two six-page A4 books with synthetic long titles and descriptions. Linux must decode the public share link from every rendered page, including its Chinese and English versions. All three platforms check the corresponding on-screen code and half-size poster against the URL. The earlier 1.0 and 1.1 content commits still select their original inputs.

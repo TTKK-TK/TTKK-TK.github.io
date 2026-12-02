@@ -13,6 +13,21 @@ SPEC.loader.exec_module(builder)
 
 
 class BundleTests(unittest.TestCase):
+    def test_only_declared_content_addressed_owner_covers_can_enter(self):
+        image = "/assets/owner-projects/" + "a" * 64 + ".png"
+        self.assertEqual(builder.owner_covers([{}, {"cover": image}, {"cover": image}]), {image[1:]})
+        for name in ["../private.png", "/assets/owner-projects/logo.png", "https://example.org/x.png"]:
+            with self.assertRaisesRegex(ValueError, "Invalid public project cover"):
+                builder.owner_covers([{"cover": name}])
+
+    def test_latest_download_notice_uses_current_edition_and_preserves_old_download_link(self):
+        url = "https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.1.0"
+        raw = {"lab/index.html": b"<main></main>", "bench/report.mjs": b"export {};",
+               "download/index.html": ('<main><a href="' + url + '">1.1</a></main>').encode()}
+        page = builder.prepare_site(raw, {}, {})["site/download/index.html"]
+        self.assertIn(b'data-local-edition="1.2"', page)
+        self.assertIn(url.encode(), page)
+
     def test_modern_exports_share_public_addresses_and_local_downloads_show_their_snapshot(
         self,
     ):

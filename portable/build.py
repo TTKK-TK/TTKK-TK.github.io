@@ -57,6 +57,20 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(REPO), *args])
 
 
+def owner_covers(records):
+    names = set()
+    for record in records:
+        cover = record.get("cover")
+        if cover is None:
+            continue
+        if not isinstance(cover, str) or not re.fullmatch(
+            r"/assets/owner-projects/[0-9a-f]{64}\.png", cover
+        ):
+            raise ValueError("Invalid public project cover in the pinned catalogue.")
+        names.add(cover[1:])
+    return names
+
+
 def read_site(revision):
     if (
         not re.fullmatch("[0-9a-f]{40}", revision)
@@ -80,6 +94,12 @@ def read_site(revision):
     if modern["trigger"] in listed:
         names.update(modern["required"])
         features.extend(["lab", "score", "clocks", "atlas", "bench", "code"])
+    latest = json.loads((HERE / "site-1.2-files.json").read_text(encoding="utf-8"))
+    covers = set()
+    if latest["trigger"] in listed:
+        names.update(latest["required"])
+        covers = owner_covers(json.loads(git("show", revision + ":data/owner-projects.json")))
+        names.update(covers)
     absent = names - listed
     if absent:
         raise ValueError(
@@ -104,6 +124,8 @@ def read_site(revision):
             if not entry.isfile() or entry.name not in names or entry.name in out:
                 raise ValueError("Unexpected Git member: " + entry.name)
             data = source.extractfile(entry).read()
+            if entry.name in covers and digest(data) != PurePosixPath(entry.name).stem:
+                raise ValueError("Public project cover digest mismatch: " + entry.name)
             if entry.name.endswith(
                 (
                     ".mjs",
@@ -182,6 +204,7 @@ def local_html(text):
 def prepare_site(raw, inherited, pins):
     files = {}
     modern = "lab/index.html" in raw
+    edition = "1.2" if "bench/report.mjs" in raw else "1.1"
     for path, data in raw.items():
         if path.endswith(".html"):
             html = local_html(data.decode("utf-8"))
@@ -213,9 +236,9 @@ def prepare_site(raw, inherited, pins):
                 }:
                     en = "/en/" in path
                     notice = (
-                        "You are running the personal site locally, offline edition 1.1. The download records below were captured when this copy was built. "
+                        f"You are running the personal site locally, offline edition {edition}. The download records below were captured when this copy was built. "
                         if en
-                        else "你正在本机运行整站离线演示版 1.1。下方下载记录来自打包时的网站。"
+                        else f"你正在本机运行整站离线演示版 {edition}。下方下载记录来自打包时的网站。"
                     )
                     link = (
                         "Check the latest public release online"
@@ -223,7 +246,7 @@ def prepare_site(raw, inherited, pins):
                         else "联网查看最新公开发行"
                     )
                     banner = (
-                        '<aside role="note" data-local-edition="1.1"><p>'
+                        f'<aside role="note" data-local-edition="{edition}"><p>'
                         + notice
                         + '<a href="https://github.com/TTKK-TK/TTKK-TK.github.io/releases">'
                         + link
@@ -411,7 +434,7 @@ def assemble(base_zip, target, raw, features, revision, out):
     if "lab/index.html" in raw:
         inventory["personal_site"].update(
             {
-                "edition": "1.1",
+                "edition": "1.2" if "bench/report.mjs" in raw else "1.1",
                 "experiments": [
                     "field",
                     "routes",
@@ -435,6 +458,10 @@ def assemble(base_zip, target, raw, features, revision, out):
                 ],
             }
         )
+    if "bench/report.mjs" in raw:
+        inventory["personal_site"]["bench_cases"] = [
+            "water", "routes", "audio", "print", "score", "clocks"
+        ]
     inventory["base_release"] = {
         "tag": BASE_TAG,
         "platform": target,

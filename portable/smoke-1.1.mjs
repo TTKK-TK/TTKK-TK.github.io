@@ -12,6 +12,7 @@ export async function checkExpanded({
   base,
   site,
   open,
+  edition = "1.1",
 }) {
   const publicSite = "https://ttkk-tk.github.io";
   async function download(id) {
@@ -102,10 +103,11 @@ export async function checkExpanded({
       !document.querySelector("#all").disabled,
   );
   const report = JSON.parse(await download("download"));
-  assert.equal(report.completed, 4);
+  const expanded = edition === "1.2";
+  assert.equal(report.completed, expanded ? 6 : 4);
   assert.equal(
     report.cases.reduce((a, c) => a + c.comparisons.length, 0),
-    22,
+    expanded ? 33 : 22,
   );
   assert.ok(report.cases.every((c) => c.status === "pass"));
   await evidence("bench.json", JSON.stringify(report, null, 2));
@@ -115,8 +117,8 @@ export async function checkExpanded({
     assert.ok((await p.locator("#shifts pre").count()) > 0);
     await open("/download/studio/" + dir);
     assert.match(
-      await p.locator('[data-local-edition="1.1"]').innerText(),
-      /1\.1/,
+      await p.locator('[data-local-edition="' + edition + '"]').innerText(),
+      new RegExp(edition.replace(".", "\\.")),
     );
   }
   await open("/pocket/");
@@ -279,10 +281,14 @@ export async function checkExpanded({
       );
     }
     await p.emulateMedia({ media: "screen" });
+    if (expanded) {
+      const { checkCurrent } = await import("./smoke-1.2.mjs");
+      await checkCurrent({ browser, context, page: p, base, site, open, download, scanner, scan });
+    }
   } finally {
     await scanner.close();
   }
   console.log(
-    "PASS expanded 1.1: six experiments, atlas SVG/JSON/audio, 22 worker comparisons, bilingual source guides, eight-note CacheStorage, public QR scan and standalone HTML/printed PDF.",
+    "PASS expanded " + edition + ": six experiments, atlas SVG/JSON/audio, " + (expanded ? 33 : 22) + " worker comparisons, bilingual source guides, eight-note CacheStorage, public QR scan and standalone HTML/printed PDF.",
   );
 }

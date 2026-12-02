@@ -1,0 +1,15 @@
+{
+  "trigger": "bench/report.mjs",
+  "required": [
+    "assets/owner-projects/project-cover.png",
+    "bench/labels.mjs",
+    "bench/music-clock-reference.mjs",
+    "bench/report.mjs",
+    "bench/share.mjs",
+    "routes/compare.mjs",
+    "routes/recovery.mjs",
+    "show/poster.mjs",
+    "tour/site/walk.mp4",
+    "tour/three-tools.mp4"
+  ]
+}

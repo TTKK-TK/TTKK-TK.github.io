@@ -145,6 +145,11 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - if: runner.os != 'Linux'
         run: npx --no-install playwright install chromium
+      - name: Prepare native PDF raster checks and H.264 decoding on Linux for edition 1.2
+        if: runner.os == 'Linux' && hashFiles('portable/smoke-1.2.mjs') != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-noto-cjk ffmpeg
       - name: Check ZIP, launch the native executable and open the extracted website
         run: node portable/verify-release.mjs native dist "${{ matrix.platform }}" "${{ needs.package.outputs.commit }}" "${{ matrix.platform }}.json"
       - uses: actions/upload-artifact@v4

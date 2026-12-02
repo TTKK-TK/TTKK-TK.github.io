@@ -6,6 +6,8 @@ The browser runs the bilingual portfolio, all eight field notes, both captioned 
 
 [Personal edition 1.1](1.1.md) additionally includes the six-experiment gallery, sample atlas, independent replay bench, source-code walkthroughs, selective eight-note pocket reader and portable presentation exports. Its [additive input list](site-1.1-files.json) operates only on a complete matching Git tree. The 1.0 layout and its archive checksums remain reproducible from the earlier pinned tree.
 
+[Edition 1.2](1.2.md) packages the six-case reproduction bench and its offline review record, scannable long posters and print layouts, independently decodable atlas SVGs and H.264 copies of both films. It has a separate [public file list](site-1.2-files.json).
+
 ## Inputs and contents
 
 The build uses the three **published** base ZIPs from the [offline-v1.1.0 release](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/offline-v1.1.0). Each provides its native launcher, eight complete tool directories, runtime and third-party notices. A different Git commit supplies the personal pages. [site-files.json](site-files.json) names every admitted website file and feature group. Local changes and scratch directories are outside the Git object read used by the builder.

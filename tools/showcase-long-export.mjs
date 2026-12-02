@@ -23,13 +23,22 @@ function longProjects(){
   });
 }
 
-export async function checkLongShowcase({browser,page,scanner,root,base,save,scan,executable}){
+export async function checkLongShowcase({browser,page,scanner,root,base,save,scan,executable,loadShell,rasterize=true}){
   const projects=longProjects();
   const ids=ownerProjectViews('en',projects).map(p=>p.id);
   await page.setViewportSize({width:320,height:750});
-  await page.route(/\/show\/(?:en\/)?\?pick=/,route=>{
+  await page.route(/\/show\/(?:en\/)?\?pick=/,async route=>{
     const lang=new URL(route.request().url()).pathname.includes('/en/')?'en':'zh';
-    return route.fulfill({contentType:'text/html;charset=utf-8',body:renderShowcase(lang,projects)});
+    let html=renderShowcase(lang,projects);
+    if(loadShell){
+      const dataTag=/<script\b[^>]*\bid="show-data"[^>]*>[\s\S]*?<\/script>/;
+      const shell=await loadShell(lang);
+      assert.match(shell,dataTag);
+      const fixture=html.match(dataTag);
+      assert.ok(fixture);
+      html=shell.replace(dataTag,()=>fixture[0]);
+    }
+    return route.fulfill({contentType:'text/html;charset=utf-8',body:html});
   });
   // Record the actual poster draw calls, including text metrics, while executing the native canvas implementation.
   await page.addInitScript(()=>{
@@ -108,9 +117,12 @@ export async function checkLongShowcase({browser,page,scanner,root,base,save,sca
     }));
     assert.deepEqual(sheets.map(r=>r.id),ids);assert.ok(sheets.every(r=>r.normal&&r.inside),'sheet text fits inside physical A4 before footer');
     const pdf=dest('book.pdf');await page.pdf({path:pdf,preferCSSPageSize:true,printBackground:true});
-    const info=executable(process.env.PDFINFO_BIN||'pdfinfo',[pdf]);assert.match(info,/Pages:\s+6\b/);
-    const prefix=dest('page');executable(process.env.PDFTOPPM_BIN||'pdftoppm',['-r','150','-png',pdf,prefix]);
-    for(let n=1;n<=6;n++)assert.equal(await scan(await readFile(prefix+'-'+n+'.png'),true),expected,'physical '+lang+' page '+n);
+    assert.equal((await readFile(pdf)).subarray(0,5).toString(),'%PDF-');
+    if(rasterize){
+      const info=executable(process.env.PDFINFO_BIN||'pdfinfo',[pdf]);assert.match(info,/Pages:\s+6\b/);
+      const prefix=dest('page');executable(process.env.PDFTOPPM_BIN||'pdftoppm',['-r','150','-png',pdf,prefix]);
+      for(let n=1;n<=6;n++)assert.equal(await scan(await readFile(prefix+'-'+n+'.png'),true),expected,'physical '+lang+' page '+n);
+    }
     await page.emulateMedia({media:'screen'});
   }
 }
