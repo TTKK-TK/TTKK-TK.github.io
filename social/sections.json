@@ -31,7 +31,7 @@
   },
   "studio": {
     "path": "/download/studio/", "art": "Original site terrain and SHA-256 bytes from published release records",
-    "zh": ["整站离线演示版", "把个人网站带走", "下载 Windows、Linux 或 macOS 版本，在本机打开个人网站和八个项目工具。下载页可以核对 ZIP 的 SHA-256。", "真实首页地形与三份发行包的 SHA-256 摘要图，分别标有 Windows、Linux 和 macOS。"],
-    "en": ["Offline site edition", "Take the portfolio with you", "Download the site and eight tools for Windows, Linux or macOS. Verify the ZIP locally against its published SHA-256.", "Original homepage terrain above three visual SHA-256 fingerprints for the Windows, Linux and macOS archives."]
+    "zh": ["整站离线演示版", "把个人网站带走", "下载 Windows、Linux 或 macOS 版本，在本机打开个人网站和八个项目工具。下载页可以核对 ZIP 的 SHA-256。", "真实首页地形及历史样例：v1.0.0 的 Windows、Linux 和 macOS 发行包摘要。"],
+    "en": ["Offline site edition", "Take the portfolio with you", "Download the site and eight tools for Windows, Linux or macOS. Verify the ZIP locally against its published SHA-256.", "Original homepage terrain with a historical sample of the v1.0.0 Windows, Linux and macOS archive fingerprints."]
   }
 }

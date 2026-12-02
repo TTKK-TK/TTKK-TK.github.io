@@ -244,7 +244,8 @@ async function artwork(key, lang) {
   return (
     '<div class="studio"><img src="' +
     (await image("assets/personal/terrain-poster.webp")) +
-    '"><div class="hashes"><header>SHA-256 · v' +
+    '"><div class="hashes"><header>' +
+    (en ? "Historical sample · " : "历史样例 · ") + "SHA-256 · v" +
     release.version +
     "</header>" +
     rows +

@@ -90,15 +90,15 @@
       "file": "studio-zh.jpg",
       "locale": "zh",
       "path": "/download/studio/",
-      "bytes": 87846,
-      "sha256": "5800ac6a17c353c4e4037069765d57e758333793a82645a18edac23eb78690c6"
+      "bytes": 88462,
+      "sha256": "7e9877a5625f3d6909f0b01a0d99bf0e58e7331ed98649a8a7348f38936e4424"
     },
     {
       "file": "studio-en.jpg",
       "locale": "en",
       "path": "/download/studio/en/",
-      "bytes": 85630,
-      "sha256": "e86c826455a6c88e6358ca2f0e41deb1e1e2f5706affd440c9571bf73c21e8d7"
+      "bytes": 87496,
+      "sha256": "dbe82fb40ad2efb02c17937e7660fe0982aaa3ea43cc8417a7000b5104961854"
     }
   ]
 }
