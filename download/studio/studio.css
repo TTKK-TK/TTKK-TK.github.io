@@ -62,6 +62,8 @@
 .release summary {
   cursor: pointer;
 }
+.release-archive{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.release-archive summary{width:fit-content;font-weight:650}.release-archive li{margin-block:.35rem}
 .hash,
 #file-status {
   overflow-wrap: anywhere;

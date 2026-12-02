@@ -16,6 +16,8 @@ test('the browser checks actual bytes, independent of a renamed ZIP', async () =
   ];
   const good = new File([bytes], 'renamed.zip');
   assert.equal((await verifyFile(good, files)).platform, 'example');
+  const previous=files.map(file=>({...file,version:'1.0.0',current:false}));
+  const seen=await verifyFile(good,previous);assert.equal(seen.state,'previous');assert.equal(seen.version,'1.0.0');
   assert.equal(
     (await verifyFile(new File([Buffer.alloc(bytes.length)], 'same.zip'), files)).state,
     'different'
@@ -46,4 +48,12 @@ test('both download pages name the exact public assets, source and native verifi
   const bad = structuredClone(release);
   bad.files[1] = bad.files[0];
   assert.throws(() => validateStudioRelease(bad));
+  assert.throws(()=>validateStudioRelease({...release,previous:[release]}));
+  if(release.previous.length){
+    const html=renderStudioDownload('en',release);
+    for(const old of release.previous){
+      assert.ok(html.includes('/releases/tag/personal-v'+old.version));
+      for(const file of old.files)assert.ok(html.includes(file.sha256));
+    }
+  }
 });

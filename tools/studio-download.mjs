@@ -6,14 +6,16 @@ const platforms = [
   ['linux-x64', 'Linux x64', './Portfolio'],
   ['macos-arm64', 'macOS · Apple silicon', './Portfolio'],
 ];
-export function validateStudioRelease(release) {
+function validateEntry(release) {
   if (
     !/^\d+\.\d+\.\d+$/.test(release.version) ||
     !/^\d+$/.test(release.run) ||
     !/^\d{4}-\d\d-\d\d$/.test(release.date)
   )
     throw Error('Invalid personal release identity');
-  if (!/^[0-9a-f]{40}$/.test(release.siteCommit) || release.files.length !== platforms.length)
+  if (!/^[0-9a-f]{40}$/.test(release.siteCommit) || !Array.isArray(release.files) || release.files.length !== platforms.length ||
+      !Number.isSafeInteger(release.labCount)||release.labCount<1||
+      !Number.isSafeInteger(release.fileCount)||release.fileCount<1)
     throw Error('Incomplete personal release');
   for (const [platform] of platforms) {
     const files = release.files.filter((f) => f.platform === platform);
@@ -27,6 +29,16 @@ export function validateStudioRelease(release) {
   }
   return release;
 }
+export function validateStudioRelease(release) {
+  const versions=new Set();
+  if(!Array.isArray(release.previous))throw Error('Missing release archive');
+  for(const entry of [release,...release.previous]){
+    validateEntry(entry);
+    if(versions.has(entry.version))throw Error('Duplicate personal release version');
+    versions.add(entry.version);
+  }
+  return release;
+}
 export function renderStudioDownload(locale, release) {
   validateStudioRelease(release);
   const en = locale === 'en',
@@ -35,7 +47,7 @@ export function renderStudioDownload(locale, release) {
     ? {
         title: 'The offline site',
         intro:
-          'Run the personal website, four interactive labs, eight project notes, two captioned films and eight tools locally. Word comparisons include their own Python runtime.',
+          `Run the personal website, ${release.labCount} interactive labs, eight project notes, two captioned films and eight tools locally. Word comparisons include their own Python runtime.`,
         home: 'Homepage',
         other: '中文',
         download: 'Download ZIP',
@@ -58,7 +70,7 @@ export function renderStudioDownload(locale, release) {
     : {
         title: '整站离线演示版',
         intro:
-          '个人主页、四个互动实验、八篇项目手记、两部带字幕的录像和八个工具都在包里。Word 对照所需的 Python 也随包提供。',
+          `个人主页、${release.labCount} 个互动实验、八篇项目手记、两部带字幕的录像和八个工具都在包里。Word 对照所需的 Python 也随包提供。`,
         home: '个人主页',
         other: 'English',
         download: '下载 ZIP',
@@ -80,6 +92,10 @@ export function renderStudioDownload(locale, release) {
   const tag = 'personal-v' + release.version,
     releaseURL = github + '/releases/tag/' + tag,
     base = github + '/releases/download/' + tag + '/';
+  const knownFiles=[release,...release.previous].flatMap(entry=>
+    entry.files.map(file=>({...file,version:entry.version,current:entry.version===release.version})));
+  const archive=release.previous.length?`<details class="release-archive"><summary>${en?'Earlier site downloads':'早期整站版本'}</summary><ul>${release.previous.map(entry=>
+    `<li><a href="${github}/releases/tag/personal-v${entry.version}">v${entry.version}</a> · ${entry.date} · ${entry.labCount}${en?' labs':' 个实验'} · ${entry.fileCount}${en?' files per ZIP':' 个文件／包'}</li>`).join('')}</ul></details>`:'';
   const cards = platforms
     .map(([id, name, program]) => {
       const f = release.files.find((f) => f.platform === id);
@@ -94,5 +110,5 @@ export function renderStudioDownload(locale, release) {
     <section class="verification"><h2>${t.verify}<span>.</span></h2><p>${t.explain}</p><label id="pick" hidden>${t.pick}<input id="archive-file" type="file" accept=".zip,application/zip"></label><p id="file-status" role="status" aria-label="${t.report}"></p>
     <details><summary>${t.manual}</summary><dl><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\u005cTTKK-Site-Demo-windows-x64.zip -Algorithm SHA256</code></dd><dt>Linux</dt><dd><code>sha256sum TTKK-Site-Demo-linux-x64.zip</code></dd><dt>macOS</dt><dd><code>shasum -a 256 TTKK-Site-Demo-macos-arm64.zip</code></dd></dl></details></section>
     <p class="release-links"><a href="${releaseURL}">${t.release}</a><a href="${base}SHA256SUMS">${t.files}</a><a href="${github}/actions/runs/${release.run}">${t.checks}</a></p><p class="snapshot">${t.sample} <a href="${github}/commit/${release.siteCommit}">${t.code} ${release.siteCommit.slice(0, 7)}</a></p>
-    </main><script type="application/json" id="release-files">${JSON.stringify(release.files)}</script><script type="module" src="/download/studio/check-file.mjs"></script></body></html>`;
+    ${archive}</main><script type="application/json" id="release-files">${JSON.stringify(knownFiles)}</script><script type="module" src="/download/studio/check-file.mjs"></script></body></html>`;
 }

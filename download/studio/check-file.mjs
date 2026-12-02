@@ -8,9 +8,10 @@ export async function verifyFile(file, files) {
   ).join('');
   const match = sizes.find((info) => info.sha256 === sha256);
   return {
-    state: match ? 'match' : 'different',
+    state: match ? (match.current===false?'previous':'match') : 'different',
     sha256,
     platform: match?.platform,
+    version: match?.version,
     bytes: file.size,
   };
 }
@@ -25,6 +26,7 @@ if (typeof document !== 'undefined' && globalThis.crypto?.subtle) {
   input.addEventListener('change', async () => {
     const id = ++generation,
       file = input.files[0];
+    delete status.dataset.result;
     if (!file) {
       status.textContent = '';
       return;
@@ -35,24 +37,28 @@ if (typeof document !== 'undefined' && globalThis.crypto?.subtle) {
       if (id !== generation) return;
       const size = result.bytes.toLocaleString(en ? 'en-US' : 'zh-CN') + ' bytes';
       status.dataset.result = result.state;
-      if (result.state === 'match')
+      if (result.state === 'match' || result.state==='previous') {
+        const label=result.state==='previous'?(en?'Verified earlier release':'早期发行版核对通过'):(en?'Verified':'核对通过');
+        const version=result.version?'v'+result.version+' · ':'';
         status.textContent = en
-          ? `Verified · ${result.platform} · ${size}. The SHA-256 matches the release.`
-          : `核对通过 · ${result.platform} · ${size}。SHA-256 与发行版一致。`;
-      else if (result.state === 'size')
+          ? `${label} · ${version}${result.platform} · ${size}. The SHA-256 matches the release.`
+          : `${label} · ${version}${result.platform} · ${size}。SHA-256 与发行版一致。`;
+      } else if (result.state === 'size')
         status.textContent = en
-          ? `Size differs · ${size}. None of the three published ZIPs has this size.`
-          : `大小不同 · ${size}。三份正式 ZIP 都不是这个大小。`;
+          ? `Size differs · ${size}. This size does not match a listed site ZIP.`
+          : `大小不同 · ${size}。这个文件的大小与已收录的整站 ZIP 均不相符。`;
       else
         status.textContent =
           (en
             ? 'The size matches, but the SHA-256 differs. Calculated digest: '
             : '大小相同，SHA-256 不同。本机算出的值为 ') + result.sha256;
     } catch {
-      if (id === generation)
+      if (id === generation) {
+        status.dataset.result='error';
         status.textContent = en
           ? 'The browser could not read this file. Try the system command below.'
           : '浏览器未能读取这个文件，可用下方系统命令核对。';
+      }
     }
   });
 }
