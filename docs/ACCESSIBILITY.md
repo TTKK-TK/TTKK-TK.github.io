@@ -16,6 +16,8 @@ Set `PLAYWRIGHT_MODULE`, `BROWSER_BIN` and `AXE_FILE` to use existing local inst
 
 The sitemap check opens every listed page at 320 × 720 and 844 × 360, with JavaScript on and off. It decodes the actual illustrations, SVGs and video posters that the browser found. It also checks page width and header/footer link hit targets. Project tables and code blocks can scroll inside their own containers.
 
+The standard browser run also checks the Chinese and English directory and search filters with Windows-style forced colors at a 320-pixel viewport. A selected category has a double underline, so readers can distinguish it when the system overrides background colors. Keyboard focus retains a separate outer outline.
+
 ```sh
 node tools/sitemap-browser.mjs https://ttkk-tk.github.io --report public-site.json
 node tools/sitemap-browser.mjs https://ttkk-tk.github.io --route /en/ --route /en/work/ --text-scale 2

@@ -166,6 +166,18 @@ try {
     if (viewport.width <= 760) await keyboardChecks(page,base);
     await page.close();
   }));
+  const contrast=await browser.newPage({viewport:{width:320,height:780},forcedColors:'active'});
+  for(const [route,button] of [['/work/','[data-filter="media"]'],['/en/work/','[data-filter="model"]'],['/find/','[data-scope="code"]'],['/find/en/','[data-scope="labs"]']]){
+    await contrast.goto(base+route);
+    const choice=contrast.locator(button);await choice.press('Enter');
+    assert.equal(await choice.getAttribute('aria-pressed'),'true');
+    assert.ok(await choice.evaluate(el=>{
+      const css=getComputedStyle(el);
+      return css.textDecorationStyle==='double'&&css.textDecorationLine.includes('underline')&&el===document.activeElement;
+    }),route+' selected option needs a visible shape in forced colors');
+    assert.ok(await contrast.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await contrast.close();
   if (process.env.ACCESSIBILITY_ZOOM === '1') await actualZoom(base);
   if (findings.length) {console.error(JSON.stringify(findings)); process.exitCode=1;}
   else console.log(routes.length + ' routes × desktop, 320px and 740×360 landscape; reduced motion, axe WCAG A/AA, reflow and keyboard navigation passed.');

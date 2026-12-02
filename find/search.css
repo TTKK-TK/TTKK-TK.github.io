@@ -63,6 +63,13 @@
   border-color: #253f2e;
   color: white;
 }
+@media (forced-colors: active) {
+  .scopes button[aria-pressed='true'] {
+    font-weight: 700;
+    text-decoration: underline double;
+    text-underline-offset: .18em;
+  }
+}
 .result-count {
   margin: 1.8rem 0 0.55rem;
   color: var(--muted);
