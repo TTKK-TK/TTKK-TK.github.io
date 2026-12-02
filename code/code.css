@@ -110,7 +110,17 @@
   justify-content: space-between;
   overflow-wrap: anywhere;
 }
-.excerpt-head a {
+.excerpt-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-width: 0;
+}
+.excerpt-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

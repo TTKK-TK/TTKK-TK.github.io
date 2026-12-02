@@ -15,6 +15,7 @@ const escape = (text) =>
 function excerpt(item, role, labels) {
   const [path, start, end, focus] = item[role];
   const link = `https://github.com/TTKK-TK/${item.repo}/blob/${item.revision}/${path}#L${start}-L${end}`;
+  const raw = `https://raw.githubusercontent.com/TTKK-TK/${item.repo}/${item.revision}/${path}`;
   const lines = records[item.id][role].lines;
   if (lines.length !== end - start + 1) throw Error('Out-of-date code excerpt: ' + path);
   const markup = lines
@@ -23,7 +24,7 @@ function excerpt(item, role, labels) {
         `<span class="source-line${start + i === focus ? ' chosen' : ''}"><span class="ln" aria-hidden="true">${start + i}</span><span>${escape(line)}</span></span>`
     )
     .join('');
-  return `<div class="excerpt-head"><span>${labels[role]}</span><a href="${link}">${escape(path)} · ${start}–${end}</a></div><pre class="source-pre" tabindex="0" aria-label="${labels[role]} · ${escape(path)}"><code>${markup}</code></pre>`;
+  return `<div class="excerpt-head"><span>${labels[role]}</span><div class="excerpt-links"><a href="${link}">${escape(path)} · ${start}–${end}</a><a href="${raw}" aria-label="${labels.raw} · ${escape(path)}">${labels.raw}</a></div></div><pre class="source-pre" tabindex="0" aria-label="${labels[role]} · ${escape(path)}"><code>${markup}</code></pre>`;
 }
 export function renderSourceWalk(lang) {
   const en = lang === 'en';
@@ -35,6 +36,7 @@ export function renderSourceWalk(lang) {
         code: 'Implementation',
         test: 'Test',
         revision: 'Pinned revision',
+        raw: 'Raw file',
         demo: 'Open the demo',
         home: 'Homepage',
         skip: 'Skip to the code',
@@ -48,6 +50,7 @@ export function renderSourceWalk(lang) {
         code: '实现',
         test: '测试',
         revision: '对应版本',
+        raw: '原始文件',
         demo: '打开演示',
         home: '个人主页',
         skip: '跳到源码',

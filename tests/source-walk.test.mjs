@@ -18,6 +18,9 @@ test('each implementation and test excerpt retains its exact source range and pa
         assert.match(snapshots[entry.id][kind].blob, /^[0-9a-f]{40}$/);
         assert.match(snapshots[entry.id][kind].sha256, /^[0-9a-f]{64}$/);
         assert.ok(focus >= begin && focus <= end);
+        const raw = `https://raw.githubusercontent.com/TTKK-TK/${entry.repo}/${entry.revision}/${file}`;
+        const label = locale === 'en' ? 'Raw file' : '原始文件';
+        assert.ok(html.includes(`href="${raw}" aria-label="${label} · ${file}">${label}</a>`));
         assert.ok(
           html.includes(
             '/' + entry.repo + '/blob/' + entry.revision + '/' + file + '#L' + begin + '-L' + end
