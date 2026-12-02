@@ -25,11 +25,17 @@ Loading a JSON file or pasting its contents restores only validated inputs; the 
 
 ## Checks
 
+The HTML experiment record saves the measurements returned by the current browser session. It lists every case's inputs and public replay link, each observed and reference value, status, original computation details, and the export time in UTC. Unrun or canceled cases have no comparison rows. Changing inputs or restoring a JSON file clears prior measurements for the affected cases. The HTML file has no scripts, remote images, fonts or style dependencies. Open it directly or use the browser's Print command for A4.
+
 ```sh
 node --test bench/checks.test.mjs
 node bench/browser-smoke.mjs
+node --test bench/report.test.mjs
+node bench/report-browser.mjs
 ```
 
 The numerical tests exercise false-result detection with controlled changes to a height, a route list, two audio samples, a cap coordinate and rendered SVG references. The browser suite runs all checks after loading the site and disabling networking. It tests cancel, report download/import, fresh reruns, phone width, keyboard input and the no-script explanation. An isolated HTTP server then changes only the routing solver's returned cost by +1 ms. The displayed comparison and downloaded JSON must both show 13 vs 12 ms. This altered module exists only in that test server's memory.
 
 Playwright is optional outside the browser tests. Set `BENCH_ENGINE` to `chromium`, `firefox`, or `webkit`; `PLAYWRIGHT_MODULE`, `BROWSER_BIN`, `BENCH_AXE_FILE` and `BENCH_SCREENSHOTS` can point to local installations or a scratch capture directory.
+
+Set `BENCH_REPORT_DIR` to retain the downloaded reports and 320 px screenshots. The Chromium run prints five actual PDFs, including full reports in both languages, cancellations and a deliberately incorrect route result. With `pypdf` installed, run `python bench/verify_report_pdf.py PATH_TO_BENCH_REPORT_DIR` to reopen all five PDFs and find the HTML's original numeric and structured values on A4 pages. The browser test uses temporary altered modules for the discrepancy and failure; the production source and public page contain no sample passes or fabricated records.
