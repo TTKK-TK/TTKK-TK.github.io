@@ -122,28 +122,55 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
     const proof = await json(join(proofDir,platform+'.json'));
     assert.ok(matchesProof(proof,platform,commit,files),'Mismatched native proof: '+platform);
   }
-  // gh alone receives the ephemeral token. It communicates with the official GitHub host.
+  // Authenticated requests go only to GitHub's API and its validated asset-upload endpoint.
   const ghEnv = {PATH:process.env.PATH,HOME:process.env.HOME,GH_TOKEN:token,
     GH_HOST:'github.com',GH_PROMPT_DISABLED:'1'};
   const gh = (...args) => command('gh',args,{env:ghEnv,stdio:['ignore','pipe','pipe']});
   const collection = 'repos/'+repo+'/releases';
+  const sourceMarker = '<!-- personal-offline '+object+' '+toolsCommit+' '+commit+' run ';
   const findRelease = () => {
-    const pages = JSON.parse(gh('api','--paginate','--slurp',collection+'?per_page=100'));
-    const matches = pages.flat().filter(release => release.tag_name === tag);
+    const candidates = new Map();
+    const pages = JSON.parse(gh('api','--paginate','--slurp',collection+'?per_page=100&lookup='+Date.now()));
+    for (const item of pages.flat()) {
+      if (item.tag_name === tag || item.body?.includes(sourceMarker)) candidates.set(item.id,item);
+    }
+    // The tag endpoint and the list can become visible at different times.
+    try {
+      const byTag = JSON.parse(gh('api',collection+'/tags/'+tag+'?lookup='+Date.now()));
+      candidates.set(byTag.id,byTag);
+    } catch (error) { if (!String(error.stderr).includes('HTTP 404')) throw error; }
+    if (!candidates.size) {
+      try {
+        const {databaseId} = JSON.parse(gh('release','view',tag,'--repo',repo,'--json','databaseId'));
+        assert.ok(Number.isSafeInteger(databaseId) && databaseId>0);
+        const draft = JSON.parse(gh('api',collection+'/'+databaseId));
+        candidates.set(draft.id,draft);
+      } catch (error) {
+        if (!/release not found|HTTP 404/i.test(String(error.stderr))) throw error;
+      }
+    }
+    const matches = Array.from(candidates.values());
     assert.ok(matches.length <= 1,'Conflicting releases use the selected tag');
     return matches[0];
   };
-  const marker = '<!-- personal-offline '+object+' '+toolsCommit+' '+commit+' run '+process.env.GITHUB_RUN_ID+' -->';
+  const marker = sourceMarker+process.env.GITHUB_RUN_ID+' -->';
   let release = findRelease();
   if (!release) {
     const notes = 'Download the ZIP for your operating system, extract it and open Portfolio. The package includes the bilingual site and eight offline tools.\n\nWebsite source: '+commit+'\nBuild and verification code: '+toolsCommit+'\n\n'+marker;
-    gh('release','create',tag,'--repo',repo,'--verify-tag','--draft','--latest=false','--title','TTKK-TK personal site '+tag,'--notes',notes);
-    release = findRelease();
+    // The POST reply contains the authoritative release ID. Do not try to rediscover a new
+    // draft immediately via the eventually consistent listing or derive its ID from a web URL.
+    release = JSON.parse(gh('api','--method','POST',collection,'-f','tag_name='+tag,
+      '-f','target_commitish='+toolsCommit,'-f','name=TTKK-TK personal site '+tag,
+      '-f','body='+notes,'-F','draft=true','-f','make_latest=false'));
   }
-  assert.ok(release,'Created draft is not visible');
-  const get = () => JSON.parse(gh('api',collection+'/'+release.id));
-  assert.equal(release.tag_name,tag);
-  assert.ok(release.body?.includes(marker),'An existing release belongs to a different run; leaving it intact.');
+  assert.ok(Number.isSafeInteger(release.id) && release.id > 0,'A GitHub release ID is required');
+  const get = () => JSON.parse(gh('api',collection+'/'+release.id+'?readback='+Date.now()));
+  assert.ok(release.body?.includes(sourceMarker),'An existing release is for a different tool, site or tag object.');
+  if (release.tag_name !== tag) {
+    assert.ok(release.draft && /^untagged-[a-z0-9-]+$/i.test(release.tag_name) &&
+      release.name === 'TTKK-TK personal site '+tag,'Unexpected tag on the matching GitHub draft');
+  }
+  console.log('Verified GitHub release ID '+release.id+' for '+tag);
   function verifyAssets(current,complete) {
     const seen = new Set();
     for (const asset of current.assets) {
@@ -158,12 +185,37 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   }
   const present = verifyAssets(release,!release.draft);
   if (!release.draft) return;
-  for (const name of expected) if (!present.has(name)) gh('release','upload',tag,resolve(dir,name),'--repo',repo);
-  verifyAssets(get(),true);
+  for (const name of expected) {
+    if (present.has(name)) continue;
+    const url = new URL(release.upload_url.replace(/\{[^}]+\}$/,''));
+    assert.equal(url.origin,'https://uploads.github.com');
+    assert.equal(url.pathname,'/repos/'+repo+'/releases/'+release.id+'/assets');
+    url.search = new URLSearchParams({name}).toString();
+    const result = await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(150000),
+      headers:{Authorization:'Bearer '+token,'User-Agent':'TTKK-TK-personal-offline',
+        'Content-Type':name.endsWith('.zip')?'application/zip':'text/plain'},
+      body:await readFile(join(dir,name))});
+    assert.equal(result.status,201,'GitHub asset upload: '+name);
+    let asset = await result.json();
+    assert.ok(Number.isSafeInteger(asset.id) && asset.id > 0);
+    assert.equal(asset.name,name);
+    for (let attempt=0;!asset.digest && attempt<6;attempt++) {
+      await new Promise(resolve => setTimeout(resolve,2000));
+      asset = JSON.parse(gh('api',collection+'/assets/'+asset.id+'?readback='+Date.now()));
+    }
+    assert.equal(verifyAssets({assets:[asset]},false).has(name),true);
+  }
+  let current;
+  for (let attempt=0;attempt<8;attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve,2000));
+    current = get();
+    if (verifyAssets(current,false).size === expected.length) break;
+  }
+  verifyAssets(current,true);
   checkRemoteTag(tag,object,toolsCommit);
-  gh('api','--method','PATCH','repos/'+repo+'/releases/'+release.id,'-F','draft=false','-f','make_latest=false');
-  const published = get();
-  assert.equal(published.draft,false); verifyAssets(published,true);
+  const published = JSON.parse(gh('api','--method','PATCH',collection+'/'+release.id,
+    '-f','tag_name='+tag,'-f','target_commitish='+toolsCommit,'-F','draft=false','-f','make_latest=false'));
+  assert.equal(published.tag_name,tag); assert.equal(published.draft,false); verifyAssets(published,true);
   console.log(published.html_url);
 }
 
