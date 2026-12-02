@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
+import { ownerProjectViews } from './owner-projects.mjs';
 import { renderFind } from './find.mjs';
 import { sitemap } from './sitemap.mjs';
 import { renderBrief } from './brief.mjs';
@@ -26,7 +27,7 @@ const copy = {
   zh: {
     lang: 'zh-CN',
     title: 'TTKK-TK 作品集',
-    intro: '在浏览器里剪片、辨音、看水流。每件作品都附有源码、样例和验证方法。',
+    intro: '在浏览器里剪片、辨音、看水流。选一件作品打开，或者从源码看它怎样实现。',
     work: '作品',
     methods: '怎样验证',
     other: 'English',
@@ -50,7 +51,7 @@ const copy = {
     note: '这些项目使用 AI 辅助开发。数值来自各仓库公开的样例或测试，截图取自实际运行的页面。',
     foot: '回到顶部',
     how: '从结果回到代码',
-    howText: '每个条目都提供对应的验证入口，可以找到示例从哪里来、怎样重建，以及数字在哪些条件下成立。',
+    howText: '下表列出了八件工具的实测结果。点开右侧链接，可以找到样例、运行方法或测试代码。',
     feature: '打开流域地形台',
     languageLink: '../en/work/',
     home: '个人主页',
@@ -59,7 +60,7 @@ const copy = {
     lang: 'en',
     title: 'Tools by TTKK-TK',
     intro:
-      'Edit video and sound, follow water across a terrain, and inspect real software behavior. Every project includes source, samples and a way to verify the result.',
+      'Edit video and sound, follow water across a terrain, and inspect software behavior. Open a project or explore the code that makes it work.',
     work: 'Projects',
     methods: 'Verification',
     other: '中文',
@@ -90,10 +91,20 @@ const copy = {
     home: 'Personal homepage',
   },
 };
-export function render(locale) {
+export function render(locale, ownerRecords) {
   const l = copy[locale],
     p = locale === 'en' ? '../../' : '../',
     path = locale === 'en' ? 'en/work/' : 'work/';
+  const additions = ownerProjectViews(locale, ownerRecords);
+  const ownerLabel = locale === 'en' ? 'Personal projects' : '个人项目';
+  const ownerCards = additions.map(item => {
+    const name=escape(item.title), repo=escape(item.owner+'/'+item.repo);
+    const demo=item.demo ? `<a href="${escape(item.demo)}">${l.live}</a>` : '';
+    const evidence=item.verification ? `<a href="${escape(item.verification)}">${l.proof}</a>` : '';
+    const tags=item.tech ? `<div class="tech">${escape(item.tech)}</div>` : '';
+    const searchable=escape([item.owner,item.repo,item.title,item.desc,item.tech,ownerLabel].join(' '));
+    return `<article class="project" data-category="owner" data-search="${searchable}" id="project-${escape(item.id)}"><a class="shot" href="${escape(item.url)}"><img src="${item.image}" alt="${escape(item.imageAlt)}" loading="lazy" decoding="async"></a><div class="cardbody"><div class="cardhead"><span class="repo">${repo}</span><span class="category">${ownerLabel}</span></div><h3>${name}</h3><p>${escape(item.desc)}</p>${tags}<div class="cardlinks">${demo}<a href="${escape(item.source)}">${l.source}</a>${evidence}</div></div></article>`;
+  }).join('\n');
   const img = (name, alt) =>
     '<img src="' +
     p +
@@ -262,7 +273,7 @@ export function render(locale) {
     '" hidden><button data-filter="all" aria-pressed="true">' +
     l.all +
     ' <small>' +
-    projects.length +
+    (projects.length+additions.length) +
     '</small></button>' +
     Object.entries(categories)
       .map(
@@ -276,7 +287,8 @@ export function render(locale) {
           '</small></button>'
       )
       .join('') +
-    '</div><div class="grid">' +
+    (additions.length ? `<button data-filter="owner" aria-pressed="false">${ownerLabel} <small>${additions.length}</small></button>` : '') +
+    '</div><div class="grid">' + ownerCards +
     links +
     '</div><p id="empty" hidden>' +
     l.zero +

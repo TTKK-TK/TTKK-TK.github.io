@@ -40,7 +40,7 @@ document.querySelector('#reset').addEventListener('click', () => {
 // A verification-row link must still work when its project is filtered out.
 for (const anchor of document.querySelectorAll('#verification a[href^="#project-"]')) {
   anchor.addEventListener('click', () => {
-    const card = document.querySelector(anchor.hash);
+    const card = document.getElementById(anchor.hash.slice(1));
     if (card?.hidden) {
       current = 'all';
       query.value = '';

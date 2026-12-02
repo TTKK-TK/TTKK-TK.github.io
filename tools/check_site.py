@@ -1,6 +1,7 @@
 """Check public page links, fragments, locale pairs and local asset dependencies."""
 from __future__ import annotations
 
+import json
 import re
 from collections import deque
 from html.parser import HTMLParser
@@ -55,6 +56,11 @@ def filename(path: str) -> Path:
 
 
 def check_site() -> tuple[int, int]:
+    external_apps = set(APPS)
+    for project in json.loads((ROOT / "data/owner-projects.json").read_text(encoding="utf-8")):
+        repo = urlsplit(project["source"]).path.strip("/").split("/")
+        if len(repo) == 2 and repo[0].lower() == "ttkk-tk" and repo[1].lower() != "ttkk-tk.github.io":
+            external_apps.add(repo[1])
     tree = ET.parse(ROOT / "sitemap.xml")
     listed = {}
     for node in tree.findall("s:url", XML):
@@ -102,7 +108,8 @@ def check_site() -> tuple[int, int]:
             if full.scheme not in ("http", "https") or full.netloc != "ttkk-tk.github.io":
                 continue
             target = unquote(full.path)
-            if target.strip("/").split("/")[0] in APPS:
+            mount = target.strip("/").split("/")[0]
+            if mount in external_apps and not filename("/" + mount + "/").is_file():
                 continue
             dest = SITE + full.path
             queue.append(dest)

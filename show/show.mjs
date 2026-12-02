@@ -98,6 +98,11 @@ function drawViewer(){
   get('evidence').textContent=item.evidence;get('evidence').hidden=!item.evidence;
   get('picture').src=item.image;get('picture').alt=item.alt;
   get('demo').href=item.link; get('proof').href=item.source;
+  get('proof').hidden=item.source===item.link;
+  const repository=get('repository');
+  repository.hidden=!item.repository||[item.link,item.source].includes(item.repository);
+  if(repository.hidden)repository.removeAttribute('href');else repository.href=item.repository;
+  get('proof').textContent=item.proofType==='source'?(document.documentElement.lang==='en'?'Project source':'项目源码'):labels.proof;
   get('previous').disabled=step===0;get('next').disabled=step===selected.length-1;
   get('steps').replaceChildren(...selected.map((id,i)=>{
     const li=document.createElement('li');

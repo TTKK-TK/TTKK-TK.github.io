@@ -4,6 +4,8 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { projects } from '../data/projects.mjs';
+import { loadOwnerProjects } from './owner-projects.mjs';
+const galleryCount=projects.length+loadOwnerProjects().length;
 import { checkPersonal, checkPersonalWithoutScript } from './personal-browser.mjs';
 import { checkFind } from './find-browser.mjs';
 import { checkShowcase } from './showcase-browser.mjs';
@@ -54,7 +56,7 @@ try {
   await page.locator('main a[href="work/"]').first().click();
   await page.waitForURL(galleryURL);
   const cards = page.locator('.project:visible');
-  assert.equal(await cards.count(), projects.length);
+  assert.equal(await cards.count(), galleryCount);
   await page.locator('#divider').fill('79');
   assert.equal(await page.locator('.stage').evaluate((e) => e.style.getPropertyValue('--split')), '79%');
   await page.locator('[data-filter="media"]').click();
@@ -64,7 +66,7 @@ try {
   await page.locator('#query').fill('not-a-project');
   assert.ok(await page.locator('#empty').isVisible());
   await page.locator('#reset').click();
-  assert.equal(await cards.count(), projects.length);
+  assert.equal(await cards.count(), galleryCount);
   await page.locator('[data-filter="media"]').click();
   await page.locator('#verification a[href="#project-BasinSketch"]').click();
   assert.ok(await page.locator('#project-BasinSketch').isVisible());
@@ -73,7 +75,7 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.equal(await page.locator('a.brand').evaluate(a => new URL(a.href).pathname), '/en/');
   await page.locator('#query').fill('WAV');
-  assert.equal(await cards.count(), 1);
+  assert.ok(await page.locator('#project-ToneWeft').isVisible());
   await page.locator('a[hreflang="zh-CN"]').click();
   await page.waitForURL(galleryURL);
   for (const width of [390, 320]) {
@@ -105,7 +107,7 @@ try {
   assert.equal(await noJS.evaluate(() => document.activeElement?.href), directory);
   await noJS.keyboard.press('Enter');
   await noJS.waitForURL('**/en/work/');
-  assert.equal(await noJS.locator('.project:visible').count(), projects.length);
+  assert.equal(await noJS.locator('.project:visible').count(), galleryCount);
   assert.equal(await noJS.locator('.filters').isVisible(), false);
   assert.ok(await noJS.locator('#verification table').isVisible());
   await plain.close();

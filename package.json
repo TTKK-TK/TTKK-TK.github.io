@@ -2,7 +2,9 @@
   "name": "ttkk-personal-site",
   "private": true,
   "description": "Bilingual personal website, browser experiments and verifiable project notes by TTKK-TK",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node tools/serve.mjs",
     "studio": "node tools/profile-studio.mjs --open",
@@ -13,6 +15,7 @@
   },
   "devDependencies": {
     "axe-core": "4.14.1",
+    "jsqr": "1.4.0",
     "playwright": "1.62.1"
   }
 }

@@ -50,6 +50,15 @@ try{
     for(const r of expected)assert.ok(r.evidence&&r.source.includes('/blob/')&&!r.source.includes('/blob/main/'));
     await page.locator('#copy-public').click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),canonical);
     const png=await save('save-qr',join(root,name+'-qr.png'));assert.equal(await scan(png),canonical,name+' exported PNG scan');
+    await page.locator('#make-poster').click();await page.locator('#poster-result').waitFor();
+    const poster=await save('poster-file',join(root,name+'-poster.png'));
+    assert.equal(poster.readUInt32BE(16),1080);
+    assert.ok(poster.readUInt32BE(20)>500);
+    assert.equal(await scan(poster),canonical,name+' poster scan');
+    await page.locator('#poster-copy').click();
+    const caption=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.ok(caption.endsWith(canonical));
+    for(const [index,item] of expected.entries())assert.ok(caption.includes((index+1)+'. '+item.name));
     const dest=join(root,name+'.html'),html=(await save('save-book',dest)).toString('utf8');
     assert.doesNotMatch(html,/<script\b|src="(?:https?:|\/\/)|@import|<link\b|127\.0\.0\.1|localhost/i);
     const offline=await browser.newContext({javaScriptEnabled:false,offline:true}),file=await offline.newPage(),net=[];
@@ -90,5 +99,5 @@ try{
   const noQRBook=(await save('save-book',join(root,'without-qr.html'))).toString('utf8');assert.doesNotMatch(noQRBook,/<svg\b/);
   await page.setViewportSize({width:320,height:700});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await writeFile(join(root,'scans.json'),JSON.stringify(manifest,null,2));assert.deepEqual(errs,[]);
-  console.log('Independent jsQR decoded 6 downloaded PNGs and all 8 rasterized A4 PDF pages; both languages × 1/3/6 items, exact public URL, no-script offline HTML, optional QR and narrow layout verified.');
+  console.log('Independent jsQR decoded 6 QR PNGs, 6 sharing posters and all 8 rasterized A4 pages. Exact public URLs, bilingual descriptions, 1/3/6 items, script-free books and narrow layouts passed.');
 }finally{await browser?.close();server.close();}

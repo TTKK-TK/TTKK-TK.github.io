@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { render, build } from '../tools/build.mjs';
 import { projects, categories } from '../data/projects.mjs';
+import {loadOwnerProjects} from '../tools/owner-projects.mjs';
 
 test('both personal homepages, galleries and download pages match their generators', async () =>
   await build(true));
@@ -51,7 +52,7 @@ test('each project has a real screenshot, its own source and method, and both lo
 test('all demos and verification links are present before JavaScript runs', () => {
   for (const lang of ['zh', 'en']) {
     const html = render(lang);
-    assert.equal((html.match(/<article class="project"/g) || []).length, projects.length);
+    assert.equal((html.match(/<article class="project"/g) || []).length, projects.length+loadOwnerProjects().length);
     assert.equal((html.match(/<th scope="row"/g) || []).length, projects.length);
     assert.match(html, /<noscript>/);
     assert.doesNotMatch(html, /<script[^>]*src="https?:/);

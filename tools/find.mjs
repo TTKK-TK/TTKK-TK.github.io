@@ -1,4 +1,5 @@
 import { projects, categories } from '../data/projects.mjs';
+import { ownerProjectViews } from './owner-projects.mjs';
 import { labs } from '../data/personal-pages.mjs';
 import { journalEntries } from './journal-index.mjs';
 import { readFileSync } from 'node:fs';
@@ -168,7 +169,7 @@ const escape = (value) =>
     .replaceAll('>', '&gt;');
 const languages = ['zh', 'en'];
 
-function entries(locale) {
+function entries(locale, ownerRecords) {
   const items = projects.map((p) => ({
     group: 'projects',
     title: p.repo,
@@ -191,15 +192,21 @@ function entries(locale) {
       aliases: [page.repo || '', ...languages.flatMap((l) => page[l].slice(0, 2))].join(' '),
     });
   }
-  return items;
+  const otherLanguage = new Map(ownerProjectViews(locale==='en'?'zh':'en',ownerRecords).map(item=>[item.id,item]));
+  const additions=ownerProjectViews(locale,ownerRecords).map(item=>({
+    group:'projects',title:item.title,sub:item.owner+'/'+item.repo,info:item.desc,url:item.url,
+    aliases:[item.title,item.owner,item.repo,item.desc,item.tech,otherLanguage.get(item.id).title,
+      otherLanguage.get(item.id).desc,otherLanguage.get(item.id).tech].join(' '),
+  }));
+  return [...additions,...items];
 }
 
-export function renderFind(locale) {
+export function renderFind(locale, ownerRecords) {
   const en = locale === 'en';
   const lang = en ? 'en' : 'zh-CN';
   const t = { ...labels[locale], labs: en ? 'Experiments' : '实验', notes: en ? 'Notes' : '手记' };
   const path = '/find/' + (en ? 'en/' : '');
-  const localized = entries(locale);
+  const localized = entries(locale, ownerRecords);
   const searchable = Object.fromEntries(
     localized
       .filter((item) => Object.hasOwn(passages, item.url))
@@ -210,7 +217,7 @@ export function renderFind(locale) {
       (
         item
       ) => `<li data-result="${item.group}" data-keywords="${escape(item.title + ' ' + item.aliases)}">
-    <a href="${item.url}"><span class="entry"><strong>${escape(item.title)}</strong>${item.sub ? ' <span>' + escape(item.sub) + '</span>' : ''}</span><span class="desc">${escape(item.info)}</span><small>${escape(t[item.group])}</small></a></li>`
+    <a href="${escape(item.url)}"><span class="entry"><strong>${escape(item.title)}</strong>${item.sub ? ' <span>' + escape(item.sub) + '</span>' : ''}</span><span class="desc">${escape(item.info)}</span><small>${escape(t[item.group])}</small></a></li>`
     )
     .join('\n');
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

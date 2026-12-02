@@ -10,10 +10,11 @@ export function publicShowURL(lang,items,step){
   url.searchParams.set('step',String(Math.max(0,Math.min(items.length-1,step??0))+1));
   return url.href;
 }
-function publicLink(value){
+function publicLink(value,record){
   const u=new URL(value,publicSite);
   const demo=u.origin===publicSite,source=u.origin==='https://github.com'&&u.pathname.startsWith('/TTKK-TK/');
-  if(!(demo||source)||u.username||u.password)throw Error('Unexpected public link');
+  const ownerLink=record.id.startsWith('owner-') && [record.link,record.source,record.repository].includes(value) && u.protocol==='https:';
+  if(!(demo||source||ownerLink)||u.username||u.password)throw Error('Unexpected public link');
   return u.href;
 }
 export function qrMatrix(value){
@@ -56,7 +57,12 @@ export function renderSheets({items,lang,step,images,withQR=true,matrix}){
     const group=items.slice(i*3,i*3+3);
     const cards=group.map((r,j)=>{
       const pic=images.get(r.id);if(!pic)throw Error('Missing thumbnail');
-      return '<li class="folio-card" data-item="'+esc(r.id)+'"><img src="'+esc(pic)+'" alt="'+esc(r.alt)+'"><div><p class="folio-sub">'+(i*3+j+1)+' / '+items.length+' · '+esc(r.title)+'</p><h2>'+esc(r.name)+'</h2><p>'+esc(r.text)+'</p><p class="folio-evidence">'+esc(r.evidence)+'</p><div class="folio-links"><a href="'+esc(publicLink(r.link))+'">'+t('打开作品','Open project')+'</a><a href="'+esc(publicLink(r.source))+'">'+t('验证依据','Evidence')+'</a></div></div></li>';
+      const evidence=r.evidence?'<p class="folio-evidence">'+esc(r.evidence)+'</p>':'';
+      const proofLabel=r.proofType==='source'?t('项目源码','Project source'):t('验证依据','Evidence');
+      const proof=r.source!==r.link?'<a href="'+esc(publicLink(r.source,r))+'">'+proofLabel+'</a>':'';
+      const repository=r.repository&&![r.link,r.source].includes(r.repository)
+        ? '<a href="'+esc(publicLink(r.repository,r))+'">'+t('项目源码','Project source')+'</a>' : '';
+      return '<li class="folio-card" data-item="'+esc(r.id)+'"><img src="'+esc(pic)+'" alt="'+esc(r.alt)+'"><div><p class="folio-sub">'+(i*3+j+1)+' / '+items.length+' · '+esc(r.title)+'</p><h2>'+esc(r.name)+'</h2><p>'+esc(r.text)+'</p>'+evidence+'<div class="folio-links"><a href="'+esc(publicLink(r.link,r))+'">'+t('打开作品','Open project')+'</a>'+proof+repository+'</div></div></li>';
     }).join('');
     html.push('<section class="folio-sheet" data-cards="'+group.length+'"><header class="folio-head"><div><p class="folio-brand">TTKK-TK</p><h1>'+t('自选作品展示册','Selected work')+'</h1><p>'+t('共 '+items.length+' 件作品，线上演示从第 '+current+' 件开始。',items.length+(items.length===1?' project':' projects')+' · The presentation opens at item '+current+'.')+'</p></div>'+qr+'</header><ol class="folio-items" start="'+(i*3+1)+'">'+cards+'</ol><footer class="folio-footer"><a href="'+esc(share)+'">'+esc(share)+'</a><span>'+t('第 '+(i+1)+' / '+pages+' 页','Page '+(i+1)+' / '+pages)+'</span></footer></section>');
   }
@@ -70,7 +76,9 @@ export function renderOfflineBook(options){
 const cache=new Map();
 function embeddedImage(path){
   const url=new URL(path,location.origin);
-  if(url.origin!==location.origin||!/^\/assets\/(?:personal\/)?[\w-]+\.(?:jpe?g|webp|png)$/.test(url.pathname))throw Error('Unavailable local thumbnail');
+  const galleryImage=/^\/assets\/(?:personal\/)?[\w-]+\.(?:jpe?g|webp|png)$/.test(url.pathname);
+  const ownerImage=/^\/assets\/owner-projects\/(?:project-cover|[a-f0-9]{64})\.png$/.test(url.pathname);
+  if(url.origin!==location.origin||!(galleryImage||ownerImage))throw Error('Unavailable local thumbnail');
   if(!cache.has(url.href)){
     const job=(async()=>{
       const res=await fetch(url.href,{cache:'force-cache',credentials:'same-origin'});if(!res.ok)throw Error('Thumbnail HTTP '+res.status);
@@ -89,7 +97,7 @@ function download(blob,name){
 
 export function mountTakeaway(lang){
   const get=id=>document.getElementById(id),t=(zh,en)=>words(lang,zh,en),panel=get('takeaway');
-  let current=null,matrix=[],key='',serial=0;
+  let current=null,matrix=[],key='',serial=0,posterURL='';
   const style=document.createElement('style');style.textContent=folioCSS;document.head.append(style);
   const sheets=document.createElement('div');sheets.id='show-paper';document.body.append(sheets);
   function paper(){
@@ -101,6 +109,9 @@ export function mountTakeaway(lang){
     const next=publicShowURL(lang,items,step)||'';
     if(current&&next===key)return;
     serial++;key=next;current={items:[...items],lang,step};
+    if(posterURL){URL.revokeObjectURL(posterURL);posterURL='';}
+    get('poster-result').hidden=true;
+    get('poster-image').removeAttribute('src');
     panel.hidden=!items.length;
     for(const button of document.querySelectorAll('[data-takeaway]'))button.disabled=!items.length;
     get('message').textContent='';document.querySelector('.share-fallback').hidden=true;
@@ -136,6 +147,33 @@ export function mountTakeaway(lang){
     finally{button.disabled=false;}
   });
   get('print-qr').addEventListener('change',paper);
+  get('make-poster').addEventListener('click',async()=>{
+    const button=get('make-poster'),active=current,stamp=serial,code=matrix;
+    button.disabled=true;
+    try{
+      const {showcasePoster,posterDescription}=await import('./poster.mjs');
+      const images=new Map(await Promise.all(active.items.map(async item=>[item.id,await embeddedImage(item.image)])));
+      const blob=await showcasePoster({...active,images,matrix:code});
+      if(stamp!==serial){message(t('清单已改变，请再次生成。','The selection changed. Generate the new poster.'));return;}
+      if(posterURL)URL.revokeObjectURL(posterURL);
+      posterURL=URL.createObjectURL(blob);
+      const description=posterDescription(active.items,lang,publicShowURL(lang,active.items,active.step));
+      get('poster-image').src=posterURL;
+      get('poster-image').alt=description.split('\n').slice(0,-1).join(' ');
+      get('poster-file').href=posterURL;
+      get('poster-file').download='TTKK-showcase-'+lang+'-'+active.items.length+'.png';
+      get('poster-description').value=description;
+      get('poster-description').hidden=true;
+      get('poster-result').hidden=false;
+      message(t('海报已生成，可以保存或复制图片说明。','Poster ready. Save the image or copy its description.'));
+    }catch{message(t('海报未能生成，请确认缩略图可以打开后重试。','The poster could not be generated. Check the thumbnails and try again.'));}
+    finally{button.disabled=false;}
+  });
+  get('poster-copy').addEventListener('click',async()=>{
+    const field=get('poster-description');
+    try{await navigator.clipboard.writeText(field.value);message(t('图片说明已复制。','Image description copied.'));}
+    catch{field.hidden=false;field.focus();field.select();}
+  });
   get('print-list').addEventListener('click',async()=>{
     try{await Promise.all([...sheets.querySelectorAll('img')].map(img=>img.decode()));window.print();}
     catch{message(t('打印图片尚未完整载入，请重试。','The print images did not load completely. Try again.'));}
