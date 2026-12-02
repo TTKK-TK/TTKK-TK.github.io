@@ -1,5 +1,6 @@
 import {nodes,nodeIds,links,presets,normalize,readConditions,writeConditions,edgeId,legCosts,solve} from './model.mjs';
 import {renderComparison} from './compare.mjs';
+import {localBenchPath} from '../lab/bench-link.mjs';
 
 const $=id=>document.getElementById(id), isEnglish=document.documentElement.lang==='en';
 const t=(zh,en)=>isEnglish?en:zh, svgNS='http://www.w3.org/2000/svg';
@@ -109,6 +110,7 @@ function apply(next,store=true){
   const local=new URL(location.href),other=new URL($('lang').href);
   local.search=writeConditions(state).toString();other.search=local.search;
   $('lang').href=other.href;$('share').href=local.href;
+  $('bench-1').href=localBenchPath('routes',state);
   $('manual-share').hidden=true;$('copy-status').textContent='';
   if(store)history.replaceState(null,'',local.href);
   render();

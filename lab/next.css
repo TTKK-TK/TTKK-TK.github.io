@@ -1,0 +1,22 @@
+.experiment-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.3rem;
+  align-items: center;
+  margin: 1rem 0 2.5rem;
+  padding: .8rem 1rem;
+  border-block: 1px solid #b6c7ae;
+  background: #edf1e4;
+  color: #243e2f;
+}
+.experiment-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font: inherit;
+  color: #243e2f;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+}
+.experiment-links a:focus-visible { outline: 3px solid #365d3c; outline-offset: 2px; }

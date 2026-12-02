@@ -1,5 +1,6 @@
 import {fromQuery,toQuery,settings,packetCount,musicMs,network,evaluate,soundtrack,reconstruct,wav,csv,sampleAsset} from './model.mjs';
 import {Audition,NativeAudition} from './transport.mjs';
+import {localBenchPath} from '../lab/bench-link.mjs';
 
 const $=id=>document.getElementById(id),en=document.documentElement.lang==='en',t=(zh,english)=>en?english:zh;
 const narrow=matchMedia('(max-width:600px)'),svgNS='http://www.w3.org/2000/svg';
@@ -67,6 +68,8 @@ function inspect(){
   moveLine('cursor',xAt((i+.5)/packetCount));
 }
 function links(store){
+  $('bench-1').href=localBenchPath('audio',{profile:conf.profile,buffer:conf.a,packet:activePacket});
+  $('bench-2').href=localBenchPath('audio',{profile:conf.profile,buffer:conf.b,packet:activePacket});
   const query=toQuery(conf);if(activePacket!==3)query.set('p',activePacket);
   const local=new URL(location.href),other=new URL($('lang').href);local.search=query.toString();other.search=local.search;
   $('lang').href=other.href;$('share').href=local.href;if(store)history.replaceState(null,'',local.href);

@@ -1,3 +1,4 @@
+import {localBenchPath} from '../lab/bench-link.mjs';
 import {defaults,fromQuery,toQuery,renderPlate,selectLayers,settings,inks} from './plate.mjs';
 import {makePrintPng} from './png.mjs';
 
@@ -21,6 +22,7 @@ function apply(input,record=true){
   for(const radio of document.querySelectorAll('[name=ink]'))radio.checked=radio.value===state.ink;
   const local=new URL(location.href),other=new URL($('lang').href);local.search=toQuery(state).toString();other.search=local.search;
   $('lang').href=other.href;$('share').href=local.href;
+  $('bench-1').href=localBenchPath('print',state);
   if(record)history.replaceState(null,'',local.href);
   if(!running)$('status').textContent='';
   $('manual').hidden=true;

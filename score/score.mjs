@@ -1,3 +1,4 @@
+import {localBenchPath} from '../lab/bench-link.mjs';
 import {
   compose,
   defaults,
@@ -44,6 +45,7 @@ function share() {
   const query = queryFor({ ...config, note: selected });
   const path = lang === "en" ? "/score/en/" : "/score/";
   $("share").href = path + "?" + query;
+  $("bench-1").href=localBenchPath('score',config);
   $("language").href = (lang === "en" ? "/score/" : "/score/en/") + "?" + query;
   const source = new URL(location.href);
   if (

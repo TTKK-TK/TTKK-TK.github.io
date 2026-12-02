@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>两点之间 · TTKK-TK</title><meta name="description" content="在七个虚构节点之间关闭链路、比较最短路径，逐步查看 Dijkstra 如何确定到达代价。">
 <link rel="icon" href="../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"><link rel="stylesheet" href="./style.css">
-</head><body><a class="skip" href="#main">跳到拓扑</a>
+<link rel="stylesheet" href="/lab/next.css"></head><body><a class="skip" href="#main">跳到拓扑</a>
 <header><nav class="shell"><a class="brand" href="../"><img src="../mark.svg" width="33" height="33" alt="">TTKK-TK</a><div><a href="../">← 个人主页</a><a id="lang" hreflang="en" lang="en" href="en/">English</a></div></nav></header>
 <main id="main" class="shell">
 <div class="intro"><h1>两点之间<span>.</span></h1><p>七个节点，十条链路。关闭其中一条，看消息换哪条路走，多用几毫秒。</p></div>
@@ -26,4 +26,4 @@
 <p class="sr" aria-live="polite" id="announce"></p></div>
 <section class="notes"><h2>关于这张图</h2><p>每条线可双向通行，数字是人为设定的单程延迟（毫秒）。一次走完的延迟是沿途各段之和；页面在本地计算，图中没有真实网络地址。</p>
 <p>算法每次确定代价最小的未定节点，平手时按 A 到 G 排序。同长前驱全部保留，最终路线按节点序列排序。</p></section>
-</main><script type="module" src="./app.mjs"></script></body></html>
+<nav class="experiment-links" aria-label="相关实验"><a id="bench-1" href="/bench/?case=routes&amp;off=">复算这张图的最短路</a><a href="/lab/">全部实验</a></nav></main><script type="module" src="./app.mjs"></script></body></html>

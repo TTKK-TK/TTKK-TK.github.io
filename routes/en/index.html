@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>Between two nodes · TTKK-TK</title><meta name="description" content="Close links in a seven-node teaching network, compare shortest routes and step through Dijkstra’s decisions.">
 <link rel="icon" href="../../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/routes/en/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/routes/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/routes/en/"><link rel="stylesheet" href="../style.css">
-</head><body><a class="skip" href="#main">Skip to the topology</a>
+<link rel="stylesheet" href="/lab/next.css"></head><body><a class="skip" href="#main">Skip to the topology</a>
 <header><nav class="shell"><a class="brand" href="../../en/"><img src="../../mark.svg" width="33" height="33" alt="">TTKK-TK</a><div><a href="../../en/">← Home</a><a id="lang" hreflang="zh-CN" lang="zh-CN" href="../">中文</a></div></nav></header>
 <main id="main" class="shell">
 <div class="intro"><h1>Between two nodes<span>.</span></h1><p>Seven nodes, ten links. Take a link offline and see where the message goes and how many milliseconds it costs.</p></div>
@@ -26,4 +26,4 @@
 <p class="sr" aria-live="polite" id="announce"></p></div>
 <section class="notes"><h2>About this network</h2><p>Links work in both directions. Each weight is an assigned one-way delay in milliseconds. Route delay is their sum. This model runs locally with fictional nodes.</p>
 <p>At each step, Dijkstra settles the lowest-cost unsettled node, using A–G order for ties. All equal-cost predecessors are retained. Final routes are listed in node-sequence order.</p></section>
-</main><script type="module" src="../app.mjs"></script></body></html>
+<nav class="experiment-links" aria-label="Related experiments"><a id="bench-1" href="/bench/en/?case=routes&amp;off=">Check the shortest routes on this diagram</a><a href="/lab/en/">All experiments</a></nav></main><script type="module" src="../app.mjs"></script></body></html>
