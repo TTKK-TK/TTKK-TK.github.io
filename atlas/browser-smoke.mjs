@@ -61,6 +61,20 @@ try {
   assert.ok(Number(await page.locator('#point').inputValue()) > 10);
   await page.setViewportSize({ width: 320, height: 740 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.setViewportSize({ width: 1180, height: 840 });
+  const minimumGap = await page.locator('.values dl').evaluate((list) => {
+    // Enlarge the text independently of its surrounding grid, as in a user stylesheet.
+    const text = [...list.querySelectorAll('dt, strong, small, a')];
+    const sizes = text.map((element) => parseFloat(getComputedStyle(element).fontSize));
+    text.forEach((element, i) => { element.style.fontSize = sizes[i] * 2 + 'px'; });
+    return Math.min(...[...list.querySelectorAll('dt')].map((label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const furthestWord = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+      return label.nextElementSibling.getBoundingClientRect().left - furthestWord;
+    }));
+  });
+  assert.ok(minimumGap >= 4, 'Enlarged English labels must leave space before their values');
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const basic = await plain.newPage();
   await basic.goto(base + '/atlas/');
