@@ -1,5 +1,7 @@
 # The personal site, offline
 
+**复核公开下载。** 在仓库根目录运行 `node portable/check-public.mjs`，即可核对三个版本、九个 ZIP 的公开发行信息和校验清单。加 `--bytes 1.2.0` 会把该版本三个 ZIP 的响应逐块算出 SHA-256。只需 Node.js 22 或更新版，无需登录。[Public verification commands and results](RELEASE.md#check-the-public-downloads)
+
 Unzip the entire platform archive into a new folder. On Windows x64 double-click **Portfolio.exe**. On Linux x64 or Apple silicon run `./Portfolio` in the extracted folder. The native launcher serves the site on a random port on `127.0.0.1` and opens the default browser. Leave its window open during the demo. Press Ctrl+C to stop it.
 
 The browser runs the bilingual portfolio, all eight field notes, both captioned films, the terrain, rain, routing and print experiments, and the eight pinned tools from that folder. The Word comparison runs its bundled Python runtime locally and exports a real review DOCX. Optional features present in the pinned website commit are listed in `SOURCES.json`. The pocket reader continues to verify the bytes in its own edition manifest.

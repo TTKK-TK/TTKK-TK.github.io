@@ -10,7 +10,7 @@ const repo = 'TTKK-TK/TTKK-TK.github.io';
 const platforms = ['windows-x64','linux-x64','macos-arm64'];
 const sumName = 'SHA256SUMS';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const filename = platform => 'TTKK-Site-Demo-' + platform + '.zip';
+export const filename = platform => 'TTKK-Site-Demo-' + platform + '.zip';
 const expected = [...platforms.map(filename),sumName].sort();
 const command = (bin,args,options={}) => execFileSync(bin,args,{encoding:'utf8',windowsHide:true,...options});
 const json = async file => JSON.parse(await readFile(file,'utf8'));
@@ -35,9 +35,7 @@ async function downloadBases(directory) {
     await writeFile(join(directory,name),bytes,{flag:'wx'});
   }
 }
-async function verifyOuter(dir) {
-  assert.deepEqual((await readdir(dir)).sort(),expected,'Expected three ZIPs and the shared checksums');
-  const checksumBytes = await readFile(join(dir,sumName));
+export function parseChecksums(checksumBytes) {
   const sums = {};
   for (const line of checksumBytes.toString('utf8').trimEnd().split(/\r?\n/)) {
     const match = /^([a-f0-9]{64})  (TTKK-Site-Demo-(?:windows-x64|linux-x64|macos-arm64)\.zip)$/.exec(line);
@@ -45,6 +43,12 @@ async function verifyOuter(dir) {
     sums[match[2]] = match[1];
   }
   assert.deepEqual(Object.keys(sums).sort(),platforms.map(filename).sort());
+  return sums;
+}
+async function verifyOuter(dir) {
+  assert.deepEqual((await readdir(dir)).sort(),expected,'Expected three ZIPs and the shared checksums');
+  const checksumBytes = await readFile(join(dir,sumName));
+  const sums = parseChecksums(checksumBytes);
   const files = {[sumName]:{bytes:checksumBytes.length,sha256:digest(checksumBytes)}};
   for (const [name,hash] of Object.entries(sums)) {
     const bytes = await readFile(join(dir,name));

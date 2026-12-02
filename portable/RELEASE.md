@@ -1,5 +1,26 @@
 # Release the portable personal site
 
+## Check the public downloads
+
+From a clone of this repository, run these with Node.js 22 or later. The first command makes two anonymous GET requests per version to read its public Release record and its published `SHA256SUMS`. It checks the tag, publication status and website source. It also compares every uploaded asset's name, size and SHA-256 with the checksum list and the [release catalogue](../data/personal-release.json).
+
+```sh
+node portable/check-public.mjs
+node portable/check-public.mjs --bytes 1.2.0
+```
+
+The second command also streams the three ZIPs for the selected version, counts their actual bytes and hashes them without saving or executing them. Use `--bytes 1.1.0` or `--bytes 1.0.0` for an older edition. A missing release, a rate limit or a mismatch exits with a nonzero status. Neither command reads a GitHub token or needs `gh` or npm packages.
+
+On December 3, 2026, each of the three versions above was checked with `--bytes`. All nine publicly downloaded responses matched their listed byte counts and SHA-256 values. The last column identifies each downloaded checksum list itself.
+
+| Edition | Public ZIP bytes in total | SHA-256 of the public `SHA256SUMS` |
+| --- | ---: | --- |
+| [1.2.0](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.2.0) | 80,212,731 | `8947776950d2e6746c66caa2f35d98a077b063e5c641d5a2887cc0f2b993fe2e` |
+| [1.1.0](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.1.0) | 71,073,688 | `1b0794baca7c22024304fd94ab49718214870b52cdaf287ed658a303e6e61458` |
+| [1.0.0](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.0.0) | 68,182,270 | `3c928b619289447d8300e50856e33cb2122e646fae6b6e748bef478efa0d9e7d` |
+
+## Maintainer release workflow
+
 The **Verify and release the portable personal site** workflow has two entry points:
 
 - To rehearse, choose **Run workflow** on the branch containing the reviewed packaging code. Paste the full 40-character website content SHA into `commit`. The content commit must be an ancestor of the packaging checkout, which must itself be in the history of `main`. A successful run leaves the checksums, all three ZIPs and the native test records available as Actions artifacts for seven days.
