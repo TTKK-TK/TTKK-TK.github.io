@@ -15,7 +15,9 @@ The **Verify and release the portable personal site** workflow has two entry poi
 
 The public assets are `TTKK-Site-Demo-windows-x64.zip`, `TTKK-Site-Demo-linux-x64.zip`, `TTKK-Site-Demo-macos-arm64.zip` and `SHA256SUMS`. Unzip one archive into a fresh folder before running the platform launcher. Browser tests on GitHub-hosted runners do not establish code signing, notarization or compatibility with every workstation.
 
-If GitHub denies the final publication permission after the four upload checks have passed, the Maintainer page printed in the job opens the exact draft by its temporary web URL. A maintainer can confirm the four asset hashes and the existing tag, choose the **None** release label, and publish that draft. The Actions job stays failed if it did not perform the final publication.
+The release job reports two distinct outcomes. `published=true` supplies the public URL and requires a publication timestamp. If the final PATCH returns GitHub’s specific `Resource not accessible by integration (HTTP 403)` response, the job reads the same database ID again and checks the tag and all four hashes. A matching draft yields `published=false`, `awaiting_maintainer=true`, its numeric `draft_id` and its temporary `draft_url`. The Actions summary shows **已核对的草稿，待维护者发布** and a warning. The step confirming a public release is skipped.
+
+A maintainer can open that exact draft, confirm the assets and existing tag, select the **None** release label, and publish. Other API or validation errors still fail the job. Run `node --test portable/publication-status.test.mjs` to exercise both outcomes and the error cases without contacting GitHub.
 
 ## Reproduce the native test locally
 
@@ -29,3 +31,5 @@ node portable/verify-release.mjs native ./personal-dist windows-x64 FULL_COMMIT_
 ```
 
 Use `linux-x64` or `macos-arm64` for the matching host. Set `PYTHON_BIN`, `PLAYWRIGHT_MODULE` or `BROWSER_BIN` to use existing installations. Native verification writes the proof only after the executable and browser checks succeed. Source assets and desktop executables are never uploaded during a local test.
+
+Packaging revisions containing `portable/smoke-1.1.mjs` also use `jsqr@1.4.0` to decode the actual generated QR image during the native test. This is a test dependency; the three ZIPs contain the packaged website and its runtime resources.

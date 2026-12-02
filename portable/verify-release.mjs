@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const repo = 'TTKK-TK/TTKK-TK.github.io';
 const platforms = ['windows-x64','linux-x64','macos-arm64'];
@@ -100,6 +101,63 @@ function checkRemoteTag(tag,object,commit) {
     'refs/tags/' + tag, 'refs/tags/' + tag + '^{}']).trim().split(/\r?\n/);
   assert.deepEqual(lines, [object+'\trefs/tags/'+tag,commit+'\trefs/tags/'+tag+'^{}'],'Remote annotated tag changed');
 }
+
+export function verifiedAssetNames(current,files,complete) {
+  const seen = new Set();
+  for (const asset of current.assets) {
+    const local = files[asset.name];
+    assert.ok(local && !seen.has(asset.name),'Unexpected or duplicate release asset');
+    assert.equal(asset.state,'uploaded'); assert.equal(asset.size,local.bytes,asset.name);
+    assert.equal(asset.digest,'sha256:'+local.sha256,asset.name);
+    seen.add(asset.name);
+  }
+  if (complete) assert.deepEqual([...seen].sort(),expected);
+  return seen;
+}
+
+// The final visibility change is the only operation with a policy fallback.
+// Asset uploads, integrity errors, tag checks, timeouts and other 403s keep throwing.
+export function finishVerifiedRelease(original, {patch, read, verify}) {
+  function checked(record) {
+    assert.ok(Number.isSafeInteger(record.id) && record.id > 0);
+    assert.equal(record.id,original.id,'Release ID changed');
+    assert.equal(record.tag_name,original.tag_name,'Release tag changed');
+    assert.equal(typeof record.draft,'boolean');
+    verify(record);
+    const url = new URL(record.html_url);
+    assert.equal(url.origin,'https://github.com');
+    assert.ok(!url.username && !url.password && !url.search && !url.hash,'Unexpected release URL');
+    const base = '/'+repo+'/releases/tag/';
+    assert.ok(url.pathname === base+record.tag_name ||
+      (record.draft && url.pathname.startsWith(base) && /^untagged-[a-z0-9-]+$/i.test(url.pathname.slice(base.length))));
+    if (!record.draft) assert.ok(Number.isFinite(Date.parse(record.published_at)),'Public release lacks a publication timestamp');
+    return {published:!record.draft,awaiting_maintainer:record.draft,release_id:record.id,
+      draft_id:record.draft ? record.id : '',public_url:record.draft ? '' : url.href,draft_url:record.draft ? url.href : ''};
+  }
+  const initial = checked(original);
+  if (initial.published) return initial;
+  let result;
+  try { result = patch(); }
+  catch (error) {
+    const denied = /^(?:gh: )?Resource not accessible by integration \(HTTP 403\)$/mi.test(String(error.stderr || '').trim());
+    if (!denied) throw error;
+    // Require an independent read by the same database ID after GitHub's denial.
+    return checked(read());
+  }
+  const outcome = checked(result);
+  assert.equal(outcome.published,true,'GitHub did not confirm publication');
+  return outcome;
+}
+
+async function recordOutcome(outcome) {
+  const values = Object.entries(outcome).map(([key,value]) => key+'='+value).join('\n')+'\n';
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,values);
+  const summary = outcome.published
+    ? `## 正式发行已公开\n\n四个附件均已复核。GitHub 已确认发行 ID ${outcome.release_id} 的公布时间。\n\n[打开公开发行页](${outcome.public_url})`
+    : `## 已核对的草稿，待维护者发布\n\n四个附件均已复核。最后一次切换可见性时，GitHub 返回 HTTP 403。再次读取时，同一草稿 ID ${outcome.draft_id} 的标签、文件大小及 SHA-256 仍匹配。\n\n[维护者打开已验草稿](${outcome.draft_url})，选择 **None** 并发布。`;
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
+  console.log(summary);
+}
 async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   const token = process.env.GH_TOKEN;
   delete process.env.GH_TOKEN;
@@ -169,20 +227,11 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   assert.equal(release.tag_name,tag,'The draft must already refer to the verified tag');
   console.log('Verified GitHub release ID '+release.id+' for '+tag);
   console.log('Maintainer page: '+release.html_url);
-  function verifyAssets(current,complete) {
-    const seen = new Set();
-    for (const asset of current.assets) {
-      const local = files[asset.name];
-      assert.ok(local && !seen.has(asset.name),'Unexpected release asset');
-      assert.equal(asset.state,'uploaded'); assert.equal(asset.size,local.bytes);
-      assert.equal(asset.digest,'sha256:'+local.sha256,asset.name);
-      seen.add(asset.name);
-    }
-    if (complete) assert.deepEqual([...seen].sort(),expected);
-    return seen;
-  }
+  const verifyAssets = (current,complete) => verifiedAssetNames(current,files,complete);
   const present = verifyAssets(release,!release.draft);
-  if (!release.draft) return;
+  if (!release.draft) {
+    return recordOutcome(finishVerifiedRelease(release,{verify:record => verifyAssets(record,true)}));
+  }
   for (const name of expected) {
     if (present.has(name)) continue;
     const url = new URL(release.upload_url.replace(/\{[^}]+\}$/,''));
@@ -213,18 +262,27 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   checkRemoteTag(tag,object,toolsCommit);
   // The tag and its commit were independently verified. Supplying these fields
   // on PATCH can make GitHub require workflow/ref modification permissions.
-  const published = JSON.parse(gh('api','--method','PATCH',collection+'/'+release.id,
-    '-F','draft=false','-f','make_latest=false'));
-  assert.equal(published.tag_name,tag); assert.equal(published.draft,false); verifyAssets(published,true);
-  console.log(published.html_url);
+  await recordOutcome(finishVerifiedRelease(current,{
+    patch:() => JSON.parse(gh('api','--method','PATCH',collection+'/'+release.id,'-F','draft=false','-f','make_latest=false')),
+    read:get,
+    verify:record => {
+      assert.equal(record.id,release.id);
+      assert.equal(record.tag_name,tag);
+      assert.ok(record.body?.includes(sourceMarker),'Source revisions changed');
+      checkRemoteTag(tag,object,toolsCommit);
+      verifyAssets(record,true);
+    }
+  }));
 }
 
-const [mode,...args] = process.argv.slice(2);
-switch (mode) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+ const [mode,...args] = process.argv.slice(2);
+ switch (mode) {
   case 'bases': await downloadBases(...args); break;
   case 'archives': console.log(await verifyOuter(...args)); break;
   case 'native': await native(...args); break;
   case 'proofs': await selectProofs(...args); break;
   case 'publish': await publish(...args); break;
   default: throw Error('Expected bases DIR | archives DIR | native DIR PLATFORM COMMIT PROOF | proofs DIR INPUT OUTPUT COMMIT | publish DIR PROOFS TAG TAG_OBJECT CONTENT_COMMIT TOOLS_COMMIT');
+ }
 }

@@ -135,7 +135,12 @@ jobs:
           artifact-ids: ${{ needs.package.outputs.artifact_id }}
           path: dist
           merge-multiple: true
-      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Prepare the browser for the original pack
+        if: hashFiles('portable/smoke-1.1.mjs') == ''
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Prepare the browser and independent QR decoder for the extended pack
+        if: hashFiles('portable/smoke-1.1.mjs') != ''
+        run: npm install --no-save --package-lock=false playwright@1.62.1 jsqr@1.4.0
       - if: runner.os == 'Linux'
         run: npx --no-install playwright install --with-deps chromium
       - if: runner.os != 'Linux'
@@ -150,12 +155,20 @@ jobs:
           if-no-files-found: error
 
   publish:
+    name: Verify the release assets and report their public or draft status
     needs: [package, native]
     if: needs.package.outputs.release_tag != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
+    outputs:
+      published: ${{ steps.finish.outputs.published }}
+      awaiting_maintainer: ${{ steps.finish.outputs.awaiting_maintainer }}
+      release_id: ${{ steps.finish.outputs.release_id }}
+      public_url: ${{ steps.finish.outputs.public_url }}
+      draft_id: ${{ steps.finish.outputs.draft_id }}
+      draft_url: ${{ steps.finish.outputs.draft_url }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false}
@@ -178,7 +191,8 @@ jobs:
           path: proofs
       - name: Select native proofs matching this run and the tested archive bytes
         run: node "$RUNNER_TEMP/portable-publication.mjs" proofs dist proofs selected "${{ needs.package.outputs.commit }}"
-      - name: Publish the verified draft without replacing existing downloads
+      - name: Verify uploaded hashes, attempt publication and record the observed visibility
+        id: finish
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ needs.package.outputs.commit }}
@@ -188,3 +202,17 @@ jobs:
           RECOVER: ${{ inputs.recover }}
           EXPECTED: ${{ inputs.commit }}
         run: node "$RUNNER_TEMP/portable-publication.mjs" publish dist selected "$RELEASE_TAG" "$TAG_OBJECT" "$COMMIT" "$TOOLS_COMMIT"
+      - name: Confirm the published release
+        if: steps.finish.outputs.published == 'true'
+        env:
+          PUBLIC_URL: ${{ steps.finish.outputs.public_url }}
+        run: echo "Published and verified $PUBLIC_URL"
+      - name: Verified draft awaits maintainer publication
+        if: steps.finish.outputs.awaiting_maintainer == 'true'
+        env:
+          DRAFT_ID: ${{ steps.finish.outputs.draft_id }}
+          DRAFT_URL: ${{ steps.finish.outputs.draft_url }}
+        run: echo "::warning::Uploaded hashes verified. GitHub denied automatic publication. Maintainer action for draft $DRAFT_ID at $DRAFT_URL"
+      - name: Report an unsuccessful verification or publication request
+        if: failure()
+        run: echo '## 发行检查失败。请查看失败步骤，再决定是否重试。' >> "$GITHUB_STEP_SUMMARY"
