@@ -1,0 +1,71 @@
+import {analyzeTerrain,followDrop} from '../field/hydrology.mjs';
+import {links,solve} from '../routes/model.mjs';
+import {network,evaluate,soundtrack,reconstruct,wav} from '../jitter/model.mjs';
+import {renderPlate} from '../prints/plate.mjs';
+import {terrainRelief} from '../assets/personal-terrain.mjs';
+import {thresholdDrainage,enumerateRoutes,packetEvents,inspectPCM,inspectVector} from './reference.mjs';
+
+import {cleanInput,sources,terrainFixture} from './cases.mjs';
+export {ids,defaults} from './cases.mjs';
+
+function compare(key,actual,expected){return {key,actual,expected,match:JSON.stringify(actual)===JSON.stringify(expected)};}
+function report(caseId,input,comparisons,evidence){
+  return {caseId,input,status:comparisons.every(c=>c.match)?'pass':'difference',comparisons,evidence,sources:sources[caseId]};
+}
+export function compareWater(input,grid,model,drop){
+  const oracle=thresholdDrainage(grid,5,5,12),actual=Array.from(model.filled);
+  const sum=values=>values.reduce((s,v,i)=>s+v-grid[i],0);
+  const path=drop.cells,isAdjacent=path.every((v,i)=>{
+    if(!i)return v===12;const p=path[i-1];
+    return p!==v&&Math.abs(p%5-v%5)<=1&&Math.abs(Math.floor(p/5)-Math.floor(v/5))<=1&&actual[v]<=actual[p];
+  });
+  const valid=path.at(-1)===drop.outlet&&oracle.eligibleOutlets.includes(drop.outlet)&&new Set(path).size===path.length&&isAdjacent;
+  return report('water',input,[
+    compare('spill',actual[12],oracle.filled[12]),compare('increase',sum(actual),sum(oracle.filled)),
+    compare('filled',actual,oracle.filled),compare('validRoute',valid,true),
+  ],{width:5,height:5,terrain:grid,startIndex:12,routeIndices:path,outletIndex:drop.outlet,eligibleOutlets:oracle.eligibleOutlets});
+}
+export function compareRoutes(input,actual){
+  const oracle=enumerateRoutes(links,input.from,input.to,input.closed);
+  const paths=actual.paths.map(p=>p.join('–')).sort(),cost=Number.isFinite(actual.cost)?actual.cost:null;
+  return report('routes',input,[compare('routeCost',cost,oracle.cost),compare('numberRoutes',paths.length,oracle.paths.length),compare('routeList',paths,oracle.paths)],
+    {weights:links.map(({id,cost})=>({link:id,ms:cost})),simplePathsEnumerated:oracle.enumerated,settled:actual.steps.filter(s=>s.node).map(s=>s.node)});
+}
+export function compareAudio(input,packets,result,pcmSource,waveBytes){
+  const ref=packetEvents(packets,input.buffer),one=result.rows[input.packet-1],chosen=ref[input.packet-1];
+  const samples=inspectPCM(waveBytes,pcmSource,ref,input.buffer,input.packet);
+  const quiet=ref.filter(p=>p.status!=='onTime').length;
+  const discrepancies=result.rows.reduce((n,p,i)=>n+Number(p.status!==ref[i].status||p.deadlineMs!==ref[i].deadline),0);
+  const source=pcmSource.subarray((input.packet-1)*960,input.packet*960);
+  const expectedNonzero=chosen.status==='onTime'?source.reduce((n,s)=>n+Number(s!==0),0):0;
+  return report('audio',input,[
+    compare('deadline',one.deadlineMs,chosen.deadline),compare('packetState',one.status,chosen.status),
+    compare('packetDifferences',discrepancies,0),compare('chosenNonzero',samples.chosenNonzero,expectedNonzero),
+    compare('silentPackets',samples.silent,quiet),compare('pcmLength',samples.samples,samples.expectedCount),compare('pcmDifferences',samples.mismatches,0),
+  ],{sendMs:one.sendMs,arrivalMs:one.arrivalMs,sequence:one.seq,packets:packets.length,sampleRateHz:24000,samplesPerPacket:960,
+    sampleRangeInWav:[input.buffer*24+(input.packet-1)*960,input.buffer*24+input.packet*960],chosenPeak:samples.chosenPeak,nonzeroStartupSamples:samples.nonzeroStartup});
+}
+export async function comparePrint(input,svg,raw){
+  const result=inspectVector(svg,raw,input.angle,input.gap);
+  const bytes=new TextEncoder().encode(svg),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  const sha256=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');
+  return report('print',input,[
+    compare('paperSize',result.physicalSize,['210mm','297mm']),compare('viewBox',result.viewBox,'0 0 840 1188'),
+    compare('capPaths',result.actualCaps,result.expectedCaps),compare('ringDifferences',result.details.filter(p=>!p.structureMatches).length,0),
+    compare('paintedCaps',result.paintedDifferences,0),compare('wrongVertices',result.wrong,0),compare('badLinks',result.brokenReferences,0),compare('vectorOnly',result.hardwareFree,true),
+  ],{sha256,bytes:bytes.length,vertices:result.vertices,tolerancePerAxis:.00501,maximumAxisError:result.maxError,perPath:result.details});
+}
+export async function runCase(id,rawInput,checkpoint=async()=>{}){
+  const input=cleanInput(id,rawInput);await checkpoint('product');
+  if(id==='water'){
+    const grid=terrainFixture(input.gate),model=analyzeTerrain(grid,5,5),drop=followDrop(model,12);
+    await checkpoint('reference');return compareWater(input,grid,model,drop);
+  }
+  if(id==='routes'){const actual=solve(input);await checkpoint('reference');return compareRoutes(input,actual);}
+  if(id==='audio'){
+    const packets=network(input.profile),actual=evaluate(packets,input.buffer),source=soundtrack();
+    const bytes=wav(reconstruct(source,actual));await checkpoint('reference');return compareAudio(input,packets,actual,source,bytes);
+  }
+  const svg=renderPlate(input),raw=terrainRelief().layers;
+  await checkpoint('reference');return comparePrint(input,svg,raw);
+}
