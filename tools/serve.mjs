@@ -46,7 +46,7 @@ const publicPaths = [
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp)|horizons\.webp|figure-(?:before|after)\.png)$/,
   /^\/prints\/(?:(?:en\/)?index\.html|style\.css|(?:app|plate|png|lettering)\.mjs|proof\.svg)$/,
   /^\/brief\/(?:(?:en\/)?(?:index\.html|TTKK-TK-Portfolio\.pdf)|brief\.css|print\.mjs|home-(?:zh|en)\.png)$/,
-  /^\/(?:404\.html|sitemap\.xml|robots\.txt|assets\/not-found\.mjs)$/,
+  /^\/(?:404\.html|sitemap\.xml|robots\.txt|assets\/(?:not-found|recovery)\.mjs)$/,
   /^\/find\/(?:(?:en\/)?index\.html|search\.(?:css|mjs))$/,
   /^\/routes\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|compare|recovery)\.mjs)$/,
   /^\/(?:en\/)?(?:work\/)?index\.html$/,

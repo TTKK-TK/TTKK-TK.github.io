@@ -21,6 +21,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/browser-smoke.mjs
       - run: node log/terrain/story-browser.mjs
+      - run: node tools/not-found-browser.mjs
       - run: node tools/checks-browser.mjs
       - run: node field/browser-smoke.mjs
       - run: node notes/tests/browser.mjs
@@ -33,6 +34,7 @@ jobs:
       - run: node prints/browser-smoke.mjs
       - run: node jitter/browser-smoke.mjs
       - run: node bench/browser-smoke.mjs
+      - run: node tools/lab-bench-browser.mjs
       - run: python3 score/verify_audio.py
       - run: node score/browser-smoke.mjs
       - run: node atlas/browser-smoke.mjs
