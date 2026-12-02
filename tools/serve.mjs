@@ -9,9 +9,28 @@ const types = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webm':'video/webm','.vtt':'text/vtt; charset=utf-8',
+  '.wav': 'audio/wav',
+  '.txt': 'text/plain; charset=utf-8',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
 };
+const publicPaths = [
+  /^\/(?:en\/)?(?:work\/)?index\.html$/,
+  /^\/tour\/(?:index\.html|style\.css|poster\.jpg|three-tools\.webm|captions\.vtt)$/,
+  /^\/field\/(?:(?:en\/)?index\.html|style\.css|(?:app|hydrology|map)\.mjs)$/,
+  /^\/notes\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|note\.(?:css|mjs))$/,
+  /^\/notes\/assets\/[\w-]+\.(?:webp|wav|json)$/,
+  /^\/(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))$/,
+  /^\/(?:data\/projects\.mjs|style\.css|personal\.css|site\.mjs|mark\.svg)$/,
+  /^\/assets\/(?:[a-z]+\.jpg|personal(?:-terrain)?\.mjs)$/,
+  /^\/assets\/personal\/bricolage-LICENSE\.txt$/,
+  /^\/assets\/personal\/(?:[\w-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|svg|avif|woff2)$/,
+];
 const server = createServer(async (req, res) => {
   try {
     if (!['GET', 'HEAD'].includes(req.method)) {
@@ -21,10 +40,7 @@ const server = createServer(async (req, res) => {
     }
     let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (path.endsWith('/')) path += 'index.html';
-    if (
-      !/^\/(?:(?:en\/)?index\.html|tour\/(?:index\.html|style\.css|poster\.jpg|three-tools\.webm|captions\.vtt)|(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))|data\/projects\.mjs|(?:style\.css|site\.mjs|mark\.svg)|assets\/[a-z]+\.jpg)$/.test(path)
-    )
-      throw Error();
+    if (!publicPaths.some((pattern) => pattern.test(path))) throw Error();
     const content = await readFile(resolve(root, '.' + path));
     res.writeHead(200, {
       'Content-Type': types[extname(path)],

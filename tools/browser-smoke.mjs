@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { projects } from '../data/projects.mjs';
+import { checkPersonal, checkPersonalWithoutScript } from './personal-browser.mjs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 let base = process.env.PORTFOLIO_TEST_URL,
   server,
@@ -14,6 +15,7 @@ try {
       cwd: fileURLToPath(new URL('../', import.meta.url)),
       env: { ...process.env, PORT: '0' },
       stdio: ['ignore', 'pipe', 'inherit'],
+      windowsHide: true,
     });
     const [line] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(10000) });
     base = String(line).match(/http:\/\/[^\s]+/)[0];
@@ -23,17 +25,28 @@ try {
     executablePath: process.env.BROWSER_BIN || undefined,
   });
   const errors = [],
-    outgoing = [];
+    outgoing = [], failed = [];
+  function monitor(context) {
+    context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
+    context.on('request', request => {
+      if (new URL(request.url()).origin !== new URL(base).origin) outgoing.push(request.url());
+    });
+    context.on('response', response => {
+      if (response.status() >= 400) failed.push(response.status() + ' ' + response.url());
+    });
+  }
   const context = await browser.newContext({
     viewport: { width: 1440, height: 940 },
     deviceScaleFactor: 1,
   });
-  context.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
-  context.on('request', (r) => {
-    if (new URL(r.url()).origin !== new URL(base).origin) outgoing.push(r.url());
-  });
+  monitor(context);
   const page = await context.newPage();
-  await page.goto(base);
+  const homeURL = new URL('/', base).href;
+  const galleryURL = new URL('/work/', base).href;
+  await checkPersonal(page, base);
+  await page.goto(homeURL);
+  await page.locator('main a[href="work/"]').first().click();
+  await page.waitForURL(galleryURL);
   const cards = page.locator('.project:visible');
   assert.equal(await cards.count(), projects.length);
   await page.locator('#divider').fill('79');
@@ -50,11 +63,13 @@ try {
   await page.locator('#verification a[href="#project-BasinSketch"]').click();
   assert.ok(await page.locator('#project-BasinSketch').isVisible());
   await page.locator('a[hreflang="en"]').click();
-  await page.waitForURL('**/en/');
+  await page.waitForURL('**/en/work/');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.locator('a.brand').evaluate(a => new URL(a.href).pathname), '/en/');
   await page.locator('#query').fill('WAV');
   assert.equal(await cards.count(), 1);
   await page.locator('a[hreflang="zh-CN"]').click();
+  await page.waitForURL(galleryURL);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 850 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -62,21 +77,28 @@ try {
     assert.equal(await cards.count(), projects.filter(p=>p.category==='model').length);
     await page.locator('[data-filter="all"]').click();
   }
-  assert.deepEqual(errors, []);
-  assert.deepEqual(outgoing, []);
+  await page.locator('a.brand').click();
+  await page.waitForURL(homeURL);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
   await context.close();
   const plain = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 799 },
   });
+  monitor(plain);
   const noJS = await plain.newPage();
-  await noJS.goto(base);
+  await checkPersonalWithoutScript(noJS, base);
+  await noJS.locator('main a[href="work/"]').first().click();
+  await noJS.waitForURL('**/en/work/');
   assert.equal(await noJS.locator('.project:visible').count(), projects.length);
   assert.equal(await noJS.locator('.filters').isVisible(), false);
   assert.ok(await noJS.locator('#verification table').isVisible());
   await plain.close();
+  assert.deepEqual(errors, []);
+  assert.deepEqual(outgoing, []);
+  assert.deepEqual(failed, []);
   console.log(
-    'Both languages, all project links, filters, keyboard slider, 320/390 px layouts and script-free navigation passed.'
+    'Both homepages and galleries passed: featured links, terrain controls, legacy bookmarks, filters, 320/390 px layouts and script-free navigation. No off-origin requests or HTTP errors.'
   );
 } finally {
   await browser?.close();

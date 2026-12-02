@@ -3,6 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
 import {buildDownloads} from './downloads.mjs';
+import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const github = 'https://github.com/TTKK-TK/',
   live = 'https://ttkk-tk.github.io/';
@@ -42,7 +43,8 @@ const copy = {
     how: '从结果回到代码',
     howText: '每个条目都提供对应的验证入口，可以找到示例从哪里来、怎样重建，以及数字在哪些条件下成立。',
     feature: '打开流域地形台',
-    languageLink: 'en/',
+    languageLink: '../en/work/',
+    home: '个人主页',
   },
   en: {
     lang: 'en',
@@ -75,13 +77,14 @@ const copy = {
     howText:
       'Each link leads to the fixture, reproduction steps, implementation or test behind the result. Measurements apply to the conditions described there.',
     feature: 'Open BasinSketch',
-    languageLink: '../',
+    languageLink: '../../work/',
+    home: 'Personal homepage',
   },
 };
 export function render(locale) {
   const l = copy[locale],
-    p = locale === 'en' ? '../' : './',
-    path = locale === 'en' ? 'en/' : '';
+    p = locale === 'en' ? '../../' : '../',
+    path = locale === 'en' ? 'en/work/' : 'work/';
   const img = (name, alt) =>
     '<img src="' +
     p +
@@ -174,9 +177,9 @@ export function render(locale) {
     path +
     '"><link rel="alternate" hreflang="zh-CN" href="' +
     live +
-    '"><link rel="alternate" hreflang="en" href="' +
+    'work/"><link rel="alternate" hreflang="en" href="' +
     live +
-    'en/">' +
+    'en/work/">' +
     '<meta property="og:title" content="' +
     l.title +
     '"><meta property="og:description" content="' +
@@ -189,7 +192,7 @@ export function render(locale) {
     'mark.svg"><link rel="stylesheet" href="' +
     p +
     'style.css"></head><body id="top">' +
-    '<header><div class="inner nav"><a class="brand" href="#top"><img src="' +
+    '<header><div class="inner nav"><a class="brand" href="../" aria-label="TTKK-TK · ' + l.home + '" title="' + l.home + '"><img src="' +
     p +
     'mark.svg" alt="">TTKK-TK</a><nav><a href="#projects">' +
     l.work +
@@ -293,15 +296,19 @@ export function render(locale) {
 export async function build(check = false) {
   await buildDownloads(check);
   for (const locale of ['zh', 'en']) {
-    const dir = locale === 'en' ? join(root, 'en') : root,
-      path = join(dir, 'index.html'),
-      content = render(locale);
-    if (check) {
-      if ((await readFile(path, 'utf8')) !== content)
-        throw Error('Out-of-date ' + locale + ' page. Run node tools/build.mjs.');
-    } else {
-      await mkdir(dir, { recursive: true });
-      await writeFile(path, content);
+    const languageDir = locale === 'en' ? join(root, 'en') : root;
+    for (const [dir, html] of [
+      [languageDir, renderPersonal(locale)],
+      [join(languageDir, 'work'), render(locale)],
+    ]) {
+      const file = join(dir, 'index.html');
+      if (check) {
+        if ((await readFile(file, 'utf8')) !== html)
+          throw Error('Out-of-date ' + file + '. Run node tools/build.mjs.');
+      } else {
+        await mkdir(dir, { recursive: true });
+        await writeFile(file, html);
+      }
     }
   }
 }

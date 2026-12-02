@@ -1,0 +1,93 @@
+import { projects } from '../data/projects.mjs';
+
+const origin = 'https://ttkk-tk.github.io';
+const profile = 'https://github.com/TTKK-TK';
+const featured = ['BasinSketch', 'ToneWeft', 'SlotMosaic'];
+const words = {
+  zh: {
+    lang: 'zh-CN', title: 'TTKK-TK · 个人网站', skip: '跳到正文',
+    work: '作品', about: '关于我', language: 'English', home: '个人主页',
+    greet: '你好，我是', role: '创意编程 / 开源工具',
+    intro: '我把声音、地形和日常难题做成可以动手试的小工具。',
+    browse: '看我的作品', tour: '看 27 秒演示', selected: '精选作品', all: '全部 8 件作品',
+    specimen: '地形习作', rotate: '旋转', reset: '复位', drag: '拖动可旋转，键盘可用左右键。',
+    terrainAlt: '一块有山脊、河谷和岩层的合成地形',
+    bioHead: '关于我', bio: '在 GitHub 上，你可以叫我 TTKK-TK。我喜欢追着一个小问题写程序。把山口挖低一点，雨水会换个出口吗？一间教室突然关门，哪几节课得挪？',
+    bio2: '我把样例、源码和复核方法放在一起。你可以拿同一组数据重跑，也可以换一组，看看结论还成不成立。',
+    github: '去 GitHub 看源码', checks: '查看验证记录', offline: '下载离线合集', top: '回到顶部',
+    note: '这些开源作品使用 AI 辅助开发。',
+    focus: ['改一格高程，看水流改道。', '圈出一声尖响，听听前后的差别。', '关闭一间教室，算出最少要挪几场课。'],
+    category: ['地形与水文', '声音与信号', '排程与优化'],
+    imageAlt: ['近处沟谷伸向山脊，左侧的洼地四周被高地围住。', '《铜阶》的频谱，框内的细亮线是第 2 到第 5 秒的 1500 Hz 尖响。', '周一教室维修后的彩色课表，橙框标出改期的课程。'],
+    demos: '打开演示', details: '样例与方法',
+  },
+  en: {
+    lang: 'en', title: 'TTKK-TK · Personal website', skip: 'Skip to content',
+    work: 'Work', about: 'About', language: '中文', home: 'Homepage',
+    greet: 'Hello, I’m', role: 'Creative coding / Open source',
+    intro: 'I build hands-on tools for exploring sound, terrain and everyday puzzles.',
+    browse: 'Explore my work', tour: 'Watch the 27s tour', selected: 'Selected work', all: 'All 8 projects',
+    specimen: 'Terrain study', rotate: 'Rotate', reset: 'Reset', drag: 'Drag to rotate, or use the left and right arrow keys.',
+    terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
+    bioHead: 'About me', bio: 'I go by TTKK-TK on GitHub. A small question is usually where I start. If I lower a saddle, will rain find a different outlet? If a classroom closes, which lessons have to move?',
+    bio2: 'I publish the samples, source and checks together. Run the same inputs, then change one and see whether the result holds.',
+    github: 'Find me on GitHub', checks: 'Verification records', offline: 'Download the offline kit', top: 'Back to top',
+    note: 'These open-source projects were developed with AI assistance.',
+    focus: ['Change one elevation and follow the water.', 'Select a whistle, then listen to the difference.', 'Close a classroom and find the fewest sessions to move.'],
+    category: ['Terrain & water', 'Sound & signal', 'Scheduling'],
+    imageAlt: ['A relief view of a closed depression to the left of a ridge, with gullies on the near slope.', 'A spectrogram of Copper Steps with the 1,500 Hz whistle selected between seconds two and five.', 'A repaired Monday timetable with rescheduled classes outlined in orange.'],
+    demos: 'Try it', details: 'Sample & method',
+  },
+};
+
+function renderCard(repo, index, locale) {
+  const item = projects.find(project => project.repo === repo);
+  const t = words[locale];
+  const prefix = locale === 'en' ? '../' : './';
+  const demo = origin + '/' + repo + '/' + item.path;
+  return `<article class="work-card" id="project-${repo}">
+    <a class="project-image ${item.image}" href="${demo}" aria-label="${t.demos} · ${repo}"><img width="760" height="440" loading="lazy" src="${prefix}assets/personal/${repo.toLowerCase()}.webp" alt="${t.imageAlt[index]}"></a>
+    <div class="card-copy"><span class="category">${t.category[index]}</span>
+      <h3><a href="${demo}">${repo}</a></h3><p>${t.focus[index]}</p>
+      <div class="card-links"><a href="${demo}">${t.demos}</a><a href="${profile}/${repo}/blob/main/${item.evidence}">${t.details}</a></div>
+    </div></article>`;
+}
+
+export function renderPersonal(locale) {
+  const t = words[locale];
+  const en = locale === 'en';
+  const root = en ? '../' : './';
+  const page = origin + (en ? '/en/' : '/');
+  return `<!doctype html>
+<html lang="${t.lang}"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9f4"><title>${t.title}</title><meta name="description" content="${t.intro}">
+  <link rel="canonical" href="${page}"><link rel="alternate" hreflang="zh-CN" href="${origin}/"><link rel="alternate" hreflang="en" href="${origin}/en/">
+  <meta property="og:type" content="website"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.intro}"><meta property="og:url" content="${page}"><meta property="og:image" content="${origin}/assets/personal/share-${locale}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TTKK-TK · ${t.terrainAlt}"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="${root}mark.svg"><link rel="stylesheet" href="${root}personal.css">
+</head><body id="top">
+<a class="skip" href="#main">${t.skip}</a>
+<header class="mast"><div class="shell bar"><a class="brand" href="${en ? '../en/' : './'}" aria-label="TTKK-TK · ${t.home}"><img src="${root}mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
+  <nav aria-label="${en ? 'Main menu' : '主导航'}"><a href="#projects">${t.work}</a><a href="#about">${t.about}</a><a class="language" href="${en ? '../' : 'en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.language}</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="identity"><div class="shell hero-layout">
+    <div class="hero-text"><p class="role"><span aria-hidden="true"></span>${t.role}</p>
+      <p class="hello">${t.greet}</p><h1 id="identity">TTKK-TK<span>.</span></h1><p class="intro">${t.intro}</p>
+      <div class="actions"><a class="primary" href="#projects">${t.browse}</a><a class="tour" href="${root}tour/"><span class="play" aria-hidden="true"></span>${t.tour}</a></div>
+    </div>
+    <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
+      <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" width="800" height="520" alt="${t.terrainAlt}">
+      <canvas data-terrain tabindex="0" role="img" aria-label="${t.terrainAlt}" aria-describedby="terrain-help" hidden></canvas>
+    </div><figcaption><span><i aria-hidden="true">∿</i> ${t.specimen}</span><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
+    <span class="sr" id="terrain-help">${t.drag}</span></figure>
+  </div></section>
+  <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><a class="all" href="work/">${t.all}</a></div>
+  <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
+  <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
+    <a class="profile" href="${profile}">${t.github}</a></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
+</main>
+<footer class="shell"><div class="footrow"><span class="signature">TTKK-TK<span>.</span></span><nav aria-label="${en ? 'Resources' : '更多入口'}"><a id="verification" href="${root}checks/${en ? 'en/' : ''}">${t.checks}</a><a href="${root}download/${en ? 'en/' : ''}">${t.offline}</a><a href="#top">${t.top}</a></nav></div><p>${t.note}</p></footer>
+<script type="module" src="${root}assets/personal.mjs"></script></body></html>
+`;
+}
