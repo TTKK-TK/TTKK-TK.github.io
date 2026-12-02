@@ -14,7 +14,9 @@ One 57 × 57 height field becomes a watershed, a printable relief and a four-bar
 
 ## Work on the site
 
-Use Node.js 22 or later. Run `npm start` and open <http://127.0.0.1:4179>. To edit the introductions, run `npm run studio` and save the previewed text locally. The bilingual copy lives in [data/profile.json](data/profile.json). The [project catalog](data/projects.mjs) and [homepage generator](tools/personal.mjs) are checked in alongside the site.
+Use Node.js 22 or later. Run `npm start` and open <http://127.0.0.1:4179>. Run `npm run studio` to edit the bilingual introduction, add a project, write a build note or select and order one to three homepage features. Preview both languages and save locally. In GitHub Desktop, review the changed files, commit to `main`, then push. The public site updates when GitHub Pages finishes deploying.
+
+[Local editor guide (Chinese)](tools/studio/README.md) · [Profile and featured selection](data/profile.json) · [Owner project catalog](data/owner-projects.json)
 
 ```sh
 npm ci

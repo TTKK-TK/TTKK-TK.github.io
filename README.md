@@ -12,11 +12,13 @@
 - **看一个真实改动**　[八篇项目手记](https://ttkk-tk.github.io/notes/)分别对应八个工具。可以打开[完整目录](https://ttkk-tk.github.io/work/)试用，也可以从[制作日志](https://ttkk-tk.github.io/log/)直接回到当时的文件与提交。
 - **断网演示**　[Windows x64 整站 ZIP（23.80 MB）](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/download/personal-v1.1.0/TTKK-Site-Demo-windows-x64.zip) 完整解压后双击 `Portfolio.exe`。1.1 收录六个互动实验、两部带字幕的录像、八篇手记和八个工具，也可以导出自选作品的离线展示册。[Linux、Apple 芯片 Mac 与校验值](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.1.0) · [三平台原生运行记录](https://github.com/TTKK-TK/TTKK-TK.github.io/actions/runs/46949971448)
 
-## 修改自我介绍
+## 更新自己的网站
 
-安装 Node.js 22 或更新版本。Windows 双击 **编辑我的个人网站.cmd**，其他系统运行 `npm run studio`。编辑器能预览中英文页面。点“保存到本机”后，在 GitHub Desktop 查看修改，提交并推送。
+1. **在电脑上编辑。** 安装 Node.js 22 或更新版本，在仓库文件夹双击 **编辑我的个人网站.cmd**。其他系统运行 `npm run studio`。
+2. **挑首页作品。** 改介绍、加自己的项目或写制作日志，再从「首页精选」挑 1 至 3 件。看一眼中英文预览，点 **保存到本机**。
+3. **发布。** 在 GitHub Desktop 选中 `TTKK-TK.github.io`，看左边列出的修改。在 **Summary** 写下这次改了什么，点 **Commit to main**，再点 **Push origin**。等 GitHub 的 Pages 构建完成，打开个人主页看结果。
 
-个人介绍保存在 [data/profile.json](data/profile.json)。[作品目录数据](data/projects.mjs) 和 [首页生成器](tools/personal.mjs) 也在仓库里。
+[编辑器操作图文说明](tools/studio/README.md) · [个人介绍和精选配置](data/profile.json) · [个人项目清单](data/owner-projects.json)
 
 ## 本地运行和核对
 
