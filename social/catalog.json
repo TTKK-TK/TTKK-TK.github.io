@@ -1,0 +1,42 @@
+{
+  "saddle": {
+    "project": "BasinSketch",
+    "zh": {"headline":["挖低一道山口，","水往哪边走？"],"metric":"25","unit":"格改道","context":"东侧垭口从 16 米降到 8 米","title":"挖低一格，水就改道了","description":"在 11 × 7 格的双出口地形里，把东侧垭口从 16 米挖到 8 米，25 格的出口由西转东。拖动滑块可以重算。","alt":"BasinSketch 双出口网格，东侧垭口从 16 米挖到 8 米后，25 格改从东侧排水。"},
+    "en": {"headline":["A lower pass.","A new outlet."],"metric":"25","unit":"cells rerouted","context":"Eastern pass lowered from 16 m to 8 m","title":"One lower pass. A different outlet.","description":"Lower the eastern pass of an 11 × 7 grid from 16 m to 8 m. Twenty-five cells switch from the western outlet to the eastern one. Move the slider to compare.","alt":"BasinSketch outlet grid after the eastern pass drops from 16 to 8 metres. Twenty-five cells now drain east."}
+  },
+  "whistle": {
+    "project":"ToneWeft",
+    "zh":{"headline":["把一声长哨","单独压低"],"metric":"−29.84","unit":"dB","context":"1500 Hz · 左声道 · 200 毫秒","title":"把一声长哨压低 30 分贝","description":"试听《铜阶》的同一段声音。左声道从 3.25 秒开始的 200 毫秒里，1500 Hz 分量从 −14.43 降到 −44.27 dBFS。","alt":"ToneWeft《铜阶》的原始和处理后频谱。左声道 200 毫秒窗口内，1500 Hz 分量下降 29.84 分贝。"},
+    "en":{"headline":["Turn down","one whistle."],"metric":"−29.84","unit":"dB","context":"1,500 Hz · left channel · 200 ms","title":"Turn one long whistle down by 30 dB.","description":"Hear the same Copper Steps passage twice. In 200 ms of the left channel starting at 3.25 s, the 1,500 Hz component falls from −14.43 to −44.27 dBFS.","alt":"Original and filtered spectra of Copper Steps in ToneWeft. The 1,500 Hz component drops 29.84 dB in a 200 ms left-channel measurement."}
+  },
+  "room":{
+    "project":"SlotMosaic",
+    "zh":{"headline":["教室关一节，","几场课要搬？"],"metric":"3","unit":"场必须改期","context":"16 场课程 · 5 间教室","title":"教室关一节，三场课得搬","description":"光学校准室周一第 2 节停用。对照前后课表追踪三场课，限制最多移动两场时没有可行解。","alt":"SlotMosaic 原排课与维修后课表。周一第二节关闭，暗箱、针孔和透镜三场课都必须改期。"},
+    "en":{"headline":["Close a room.","Move three classes."],"metric":"3","unit":"must move","context":"16 classes · 5 rooms","title":"Close one period. Move three classes.","description":"The optics room closes in Monday’s second period. Compare both timetables and follow the three displaced classes. A two-move limit has no feasible schedule.","alt":"SlotMosaic timetable before and after a closure. Closing Monday period two forces three optics classes to move."}
+  },
+  "beats":{
+    "project":"FrameQuarry",
+    "zh":{"headline":["剪点怎样","落到鼓点上？"],"metric":"+2 / −2 / +3","unit":"帧","context":"24 fps · 160 毫秒容差","title":"剪点该挪几帧？","description":"13 秒原创短片有三个剪点。容差从 50 毫秒放宽到 160 毫秒，匹配数从 0 变成 3，三刀分别移动 +2、−2、+3 帧。","alt":"Four Horizons 的四个实际镜头。在 24 fps 和 160 毫秒容差下，三个剪点分别移动 +2、−2、+3 帧。"},
+    "en":{"headline":["Cut on","the beat."],"metric":"+2 / −2 / +3","unit":"frames","context":"24 fps · 160 ms tolerance","title":"How many frames should a cut move?","description":"Three cuts in a 13-second original film. Widening the tolerance from 50 to 160 ms admits all three hits, moving the cuts by +2, −2 and +3 frames.","alt":"Four real shots from Four Horizons. At 24 fps with 160 ms tolerance, its three cuts move +2, −2 and +3 frames."}
+  },
+  "reflog":{
+    "project":"BranchGlass",
+    "zh":{"headline":["找回消失的","两次提交"],"metric":"2","unit":"次提交找回","context":"给电台版建立 rescue-route 分支","title":"昨天的提交，今天排第几？","description":"回退两步后，给 fd5f8be 建立救援分支就能保住两次提交。切换分支时，HEAD 日志的上一站会改变。","alt":"BranchGlass 的四个真实 Git 样例对象依次排列。main 留在北坡版，rescue-route 指向电台版，保住后两次提交。"},
+    "en":{"headline":["Find the lost","commits."],"metric":"2","unit":"commits rescued","context":"A branch at radio commit fd5f8be","title":"Where did yesterday’s commit go?","description":"After a two-step reset, create rescue-route at fd5f8be to retain both commits. Switching branches changes which commit HEAD@{1} refers to.","alt":"Four verified Git fixture commits. Main stays on the ridge version while rescue-route points to the radio version, preserving two commits."}
+  },
+  "self-time":{
+    "project":"TraceTrellis",
+    "zh":{"headline":["53 毫秒","花在哪儿？"],"metric":"0.538","unit":"ms","context":"基线主线程 · 外层自身耗时","title":"53 毫秒，到底花在哪儿？","description":"一次基线主线程调用占 53.428 毫秒，直接子调用合计 52.890 毫秒。扣掉覆盖区间后，自身耗时为 0.538 毫秒。","alt":"TraceTrellis 基线和候选调用条共用 55 毫秒刻度。基线 53.428 毫秒中，直接子调用占 52.890 毫秒。"},
+    "en":{"headline":["Where did","53 ms go?"],"metric":"0.538","unit":"ms","context":"Main-thread baseline self time","title":"Where did those 53 milliseconds go?","description":"A recorded main-thread span lasts 53.428 ms. Its direct children cover 52.890 ms, leaving 0.538 ms of self time. Read both runs on the same time scale.","alt":"TraceTrellis baseline and candidate spans on a shared 55 ms scale. Immediate children cover 52.890 ms of the 53.428 ms baseline span."}
+  },
+  "figures":{
+    "project":"FolioDelta",
+    "zh":{"headline":["正文没变，","图换了吗？"],"metric":"25 → 33","unit":"","context":"图 1 · 乙组采样计数","title":"正文没变，Word 里的图变了吗？","description":"两份 Word 的正文逐字相同。对照直接解出的两张 PNG，第一幅图的乙组计数从 25 改成 33，第二处只改了替代文字。","alt":"Word 原稿与修订稿中实际解出的两张柱形图。甲组均为 16，乙组从 25 增至 33。"},
+    "en":{"headline":["Same words.","New picture?"],"metric":"25 → 33","unit":"","context":"Figure 1 · Group B sample count","title":"The words match. Did the Word pictures change?","description":"Both Word drafts have identical body text. The original embedded PNGs show Group B changing from 25 to 33 in figure 1. The second placement changes only its alternative text.","alt":"Actual PNG bar charts extracted from both Word drafts. Group A stays at 16, while Group B increases from 25 to 33."}
+  },
+  "shift":{
+    "project":"QueueWeave",
+    "zh":{"headline":["柜台下班后，","谁来收尾？"],"metric":"17","unit":"台·分","context":"两次交班多出 8 + 9 台·分","title":"柜台下班了，手里的单怎么办？","description":"午间排班在第 10 分钟减少开放柜台，已在办理的工单继续。两次交班共产生 17 台·分收尾，实际用时从排定的 114 增至 131 台·分。","alt":"QueueWeave 的 A02 与 A11 两单跨越关台时刻，排班结束后分别继续了 8 和 9 分钟。"},
+    "en":{"headline":["The desk closes.","Who finishes?"],"metric":"17","unit":"desk-min","context":"Two handovers add 8 + 9 desk-min","title":"A desk closes. Who finishes its ticket?","description":"The lunch roster closes desks while tickets are in service. Two handovers add 17 desk-minutes of wrap-up, taking the 114 scheduled desk-minutes to 131 in total.","alt":"QueueWeave tickets A02 and A11 straddle their desk closures, adding eight and nine desk-minutes of wrap-up."}
+  }
+}

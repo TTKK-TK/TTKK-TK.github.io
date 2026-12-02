@@ -1,0 +1,177 @@
+{
+  "dimensions": [
+    1200,
+    630
+  ],
+  "pillow": "13.0.0",
+  "freetype": "2.14.3",
+  "libjpeg_turbo": "3.2.0",
+  "inputs": {
+    "social/catalog.json": "67731f06090135dfbdaa20931151154d497186c02c4e9d9e097cda837a8bdf6e",
+    "social/fonts/specimen-sc.otf": "6f33d1a59e823b2c10a2ce11c8e411f11ac1f61129626917aca075a299fabc82",
+    "social/fonts/specimen-latin.ttf": "6821e4cddd343d255e0f25722c189e6d0d24960927b91c74d2f0cca0dcd90783",
+    "notes/assets/saddle.json": "a60beb7276b92ffc8f3f4b4105c1582fffbadf0a707476fa944b735381e14c75",
+    "notes/assets/case-readings.json": "c6d300daa5a9db60d91986060e9cabaa174287e20f188cf5f734b037abd0e4df",
+    "notes/assets/horizons.webp": "96deb4f1a961ee9dead4862c0b4374e4f17902ff1f3fd8e08c189307f431cf11",
+    "notes/assets/whistle-original.wav": "1e60e52c3a9c6b80ec4c9619b0e5a540a9e49caadd4a77b4d5c2d6d58b2882dc",
+    "notes/assets/whistle-filtered.wav": "c04ab3e072da2748da97dbda8564c285a2d1cab41536dea432ebaf69a78e6072",
+    "notes/assets/whistle-original.webp": "b763d16c5d387673aea7fe4e51ba3b5b16b4e12ef56ec7ac4f3aa63420affff3",
+    "notes/assets/whistle-filtered.webp": "adac180fc9d88f125f137310da213c4fb424650abfd46cf3c6dfc644f12cc99b",
+    "notes/assets/figure-before.png": "d32a0028177182b24bbe74bb3fb036df34c1c8b8666991c11a6e8a10c541856c",
+    "notes/assets/figure-after.png": "91c69dec76b01053b72bdf9b22e45910c197ad850e572dea9008b562ada4511f"
+  },
+  "schedule_cells": {
+    "base": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "repair": [
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ]
+  },
+  "verified_metrics": {
+    "saddle": "25",
+    "whistle": "−29.84",
+    "room": "3",
+    "beats": "+2 / −2 / +3",
+    "reflog": "2",
+    "self-time": "0.538",
+    "figures": "25 → 33",
+    "shift": "17"
+  },
+  "files": [
+    {
+      "file": "saddle-zh.jpg",
+      "locale": "zh",
+      "project": "BasinSketch",
+      "bytes": 96022,
+      "sha256": "b5c3e92f261e19e6c5a81a68eb9d035dbc9ba61169436ac961b485a09589fb39"
+    },
+    {
+      "file": "saddle-en.jpg",
+      "locale": "en",
+      "project": "BasinSketch",
+      "bytes": 95510,
+      "sha256": "5ef40a224359fad06647e1988dbb1f58c4adde85b496922251383055e062bd13"
+    },
+    {
+      "file": "whistle-zh.jpg",
+      "locale": "zh",
+      "project": "ToneWeft",
+      "bytes": 114645,
+      "sha256": "4ec6c4ba186cb47f8e5c19fb12425eac6c0132a58d31546506a25600487b54af"
+    },
+    {
+      "file": "whistle-en.jpg",
+      "locale": "en",
+      "project": "ToneWeft",
+      "bytes": 115803,
+      "sha256": "c260022606edcf29b910e34ed75fcb5d03c44b4804e3510b88f17c37bc33da0d"
+    },
+    {
+      "file": "room-zh.jpg",
+      "locale": "zh",
+      "project": "SlotMosaic",
+      "bytes": 82587,
+      "sha256": "f3f9313dbb239a0a13c20f6d41d69a9cfc41227c1caf1f1136b32ab7cf3ae685"
+    },
+    {
+      "file": "room-en.jpg",
+      "locale": "en",
+      "project": "SlotMosaic",
+      "bytes": 78605,
+      "sha256": "c31bdfa35245cd802dc9264e847896eeb86b9def056ff9483b0bae06d115de5d"
+    },
+    {
+      "file": "beats-zh.jpg",
+      "locale": "zh",
+      "project": "FrameQuarry",
+      "bytes": 103840,
+      "sha256": "aace9945120884694a0697afbe9aee8c0e252037c5dc2fab7f29564952137f12"
+    },
+    {
+      "file": "beats-en.jpg",
+      "locale": "en",
+      "project": "FrameQuarry",
+      "bytes": 95683,
+      "sha256": "7833a25b73cda96fb7684e351b1e762d7afa0a12d48dbb00e29d0fa33ce547f4"
+    },
+    {
+      "file": "reflog-zh.jpg",
+      "locale": "zh",
+      "project": "BranchGlass",
+      "bytes": 95245,
+      "sha256": "6ff8cac25f08d644e6bdf80f51d43c5f6661cb8689f4407da12bcefef10fe511"
+    },
+    {
+      "file": "reflog-en.jpg",
+      "locale": "en",
+      "project": "BranchGlass",
+      "bytes": 90417,
+      "sha256": "6ffe2eee03ea42b44135f77bd77d25f842ff696f7a2e7f73906dcb62903d1cac"
+    },
+    {
+      "file": "self-time-zh.jpg",
+      "locale": "zh",
+      "project": "TraceTrellis",
+      "bytes": 79456,
+      "sha256": "5d42a815ea433b3ca27e85ee8abb5c4979447f5e3628f0b25050fad40472a70e"
+    },
+    {
+      "file": "self-time-en.jpg",
+      "locale": "en",
+      "project": "TraceTrellis",
+      "bytes": 81610,
+      "sha256": "358939557a586f66dfcab02a568d16973287616ef5489da11202718268fd2531"
+    },
+    {
+      "file": "figures-zh.jpg",
+      "locale": "zh",
+      "project": "FolioDelta",
+      "bytes": 71795,
+      "sha256": "0dd95631c5711aa8da0672a410bcc3f1160fb5b0beba36642a6c204ab2da9748"
+    },
+    {
+      "file": "figures-en.jpg",
+      "locale": "en",
+      "project": "FolioDelta",
+      "bytes": 77136,
+      "sha256": "5534dcb41dec10b21714be214fb0a172a12e9b4b17b198d48c2164eaf8f63ba7"
+    },
+    {
+      "file": "shift-zh.jpg",
+      "locale": "zh",
+      "project": "QueueWeave",
+      "bytes": 81763,
+      "sha256": "668463dcabc8d271599c2f4e17fdf4689b1052369828374ebc44125fc15cb233"
+    },
+    {
+      "file": "shift-en.jpg",
+      "locale": "en",
+      "project": "QueueWeave",
+      "bytes": 86182,
+      "sha256": "414a94364b02399112d8a08fe024222e2d0fcd252e2b6e5fc99e3a10bbc74d09"
+    }
+  ]
+}
