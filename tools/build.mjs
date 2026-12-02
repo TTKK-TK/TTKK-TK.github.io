@@ -3,6 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
 import { renderFind } from './find.mjs';
+import { sitemap } from './sitemap.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -296,6 +297,12 @@ export function render(locale) {
 }
 export async function build(check = false) {
   await buildDownloads(check);
+  const mapPath = join(root, 'sitemap.xml');
+  if (check) {
+    if (await readFile(mapPath, 'utf8') !== sitemap()) throw Error('Out-of-date sitemap.xml');
+  } else {
+    await writeFile(mapPath, sitemap());
+  }
   for (const locale of ['zh', 'en']) {
     const languageDir = locale === 'en' ? join(root, 'en') : root;
     for (const [dir, html] of [

@@ -1,4 +1,5 @@
 import { projects } from '../data/projects.mjs';
+import { field, notes } from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const profile = 'https://github.com/TTKK-TK';
@@ -58,13 +59,18 @@ export function renderPersonal(locale) {
   const en = locale === 'en';
   const root = en ? '../' : './';
   const page = origin + (en ? '/en/' : '/');
+  const journalPath = '/notes/' + (en ? 'en/' : '');
+  const journal = en ? 'Project notes' : '项目手记';
+  const person = {'@context':'https://schema.org','@type':'Person',name:'TTKK-TK',url:origin+'/',sameAs:[profile]};
+  const noteRows = notes.map(note => `<li><a href="${note[locale][2]}"><span class="note-name">${note.repo}</span><strong>${note[locale][0]}</strong><span class="note-value">${note.metric} <small>${note.unit[locale]}</small></span></a></li>`).join('\n');
   return `<!doctype html>
 <html lang="${t.lang}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f9f4"><title>${t.title}</title><meta name="description" content="${t.intro}">
   <link rel="canonical" href="${page}"><link rel="alternate" hreflang="zh-CN" href="${origin}/"><link rel="alternate" hreflang="en" href="${origin}/en/">
   <meta property="og:type" content="website"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.intro}"><meta property="og:url" content="${page}"><meta property="og:image" content="${origin}/assets/personal/share-${locale}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TTKK-TK · ${t.terrainAlt}"><meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="${root}mark.svg"><link rel="stylesheet" href="${root}personal.css">
+  <link rel="alternate" type="application/atom+xml" title="TTKK-TK · ${journal}" href="${journalPath}feed.xml">
+  <link rel="icon" href="${root}mark.svg"><link rel="stylesheet" href="${root}personal.css"><script type="application/ld+json">${JSON.stringify(person)}</script>
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header class="mast"><div class="shell bar"><a class="brand" href="${en ? '../en/' : './'}" aria-label="TTKK-TK · ${t.home}"><img src="${root}mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
@@ -79,11 +85,14 @@ export function renderPersonal(locale) {
     <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
       <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" width="800" height="520" alt="${t.terrainAlt}">
       <canvas data-terrain tabindex="0" role="img" aria-label="${t.terrainAlt}" aria-describedby="terrain-help" hidden></canvas>
-    </div><figcaption><span><i aria-hidden="true">∿</i> ${t.specimen}</span><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
+    </div><figcaption><a class="field-link" href="${field[locale][2]}"><i aria-hidden="true">∿</i> ${en ? 'Drop rain on this terrain' : '在这座山上落一滴雨'}</a><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>${t.rotate}</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>${t.reset}</button></span></figcaption>
     <span class="sr" id="terrain-help">${t.drag}</span></figure>
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><a class="all" href="work/">${t.all}</a></div>
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
+  <section class="journal" id="notes"><div class="shell journal-layout">
+    <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a></div>
+    <ul>${noteRows}</ul></div></section>
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
     <a class="profile" href="${profile}">${t.github}</a></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
 </main>

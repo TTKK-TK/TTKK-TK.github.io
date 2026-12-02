@@ -4,7 +4,8 @@
   <meta name="theme-color" content="#f8f9f4"><title>TTKK-TK · 个人网站</title><meta name="description" content="我把声音、地形和日常难题做成可以动手试的小工具。">
   <link rel="canonical" href="https://ttkk-tk.github.io/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/en/">
   <meta property="og:type" content="website"><meta property="og:title" content="TTKK-TK · 个人网站"><meta property="og:description" content="我把声音、地形和日常难题做成可以动手试的小工具。"><meta property="og:url" content="https://ttkk-tk.github.io/"><meta property="og:image" content="https://ttkk-tk.github.io/assets/personal/share-zh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TTKK-TK · 一块有山脊、河谷和岩层的合成地形"><meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./personal.css">
+  <link rel="alternate" type="application/atom+xml" title="TTKK-TK · 项目手记" href="/notes/feed.xml">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./personal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"TTKK-TK","url":"https://ttkk-tk.github.io/","sameAs":["https://github.com/TTKK-TK"]}</script>
 </head><body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="shell bar"><a class="brand" href="./" aria-label="TTKK-TK · 个人主页"><img src="./mark.svg" width="34" height="34" alt=""><span>TTKK-TK</span></a>
@@ -19,7 +20,7 @@
     <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
       <img class="terrain-fallback" src="./assets/personal/terrain-poster.webp" width="800" height="520" alt="一块有山脊、河谷和岩层的合成地形">
       <canvas data-terrain tabindex="0" role="img" aria-label="一块有山脊、河谷和岩层的合成地形" aria-describedby="terrain-help" hidden></canvas>
-    </div><figcaption><span><i aria-hidden="true">∿</i> 地形习作</span><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>旋转</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>复位</button></span></figcaption>
+    </div><figcaption><a class="field-link" href="/field/"><i aria-hidden="true">∿</i> 在这座山上落一滴雨</a><span class="terrain-tools" hidden><button type="button" data-terrain-rotate>旋转</button><span aria-hidden="true">/</span><button type="button" data-terrain-reset>复位</button></span></figcaption>
     <span class="sr" id="terrain-help">拖动可旋转，键盘可用左右键。</span></figure>
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">精选作品<b aria-hidden="true">.</b></h2><a class="all" href="work/">全部 8 件作品</a></div>
@@ -41,6 +42,11 @@
       <h3><a href="https://ttkk-tk.github.io/SlotMosaic/">SlotMosaic</a></h3><p>关闭一间教室，算出最少要挪几场课。</p>
       <div class="card-links"><a href="https://ttkk-tk.github.io/SlotMosaic/">打开演示</a><a href="https://github.com/TTKK-TK/SlotMosaic/blob/main/docs/SCENARIOS.md">样例与方法</a></div>
     </div></article></div></section>
+  <section class="journal" id="notes"><div class="shell journal-layout">
+    <div><h2>项目手记<b aria-hidden="true">.</b></h2><p>每篇挑一个改动，看看结果差在哪儿。</p><a class="all" href="/notes/">浏览手记</a></div>
+    <ul><li><a href="/notes/saddle/"><span class="note-name">BasinSketch</span><strong>挖低一格，水就改道了</strong><span class="note-value">25 <small>格</small></span></a></li>
+<li><a href="/notes/whistle/"><span class="note-name">ToneWeft</span><strong>把一声长哨压低 30 分贝</strong><span class="note-value">1500 <small>Hz</small></span></a></li>
+<li><a href="/notes/room/"><span class="note-name">SlotMosaic</span><strong>教室关一节，三场课得搬</strong><span class="note-value">3 <small>场</small></span></a></li></ul></div></section>
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>关于我<b aria-hidden="true">.</b></h2>
     <a class="profile" href="https://github.com/TTKK-TK">去 GitHub 看源码</a></div><div class="bio"><p>在 GitHub 上，你可以叫我 TTKK-TK。我喜欢追着一个小问题写程序。把山口挖低一点，雨水会换个出口吗？一间教室突然关门，哪几节课得挪？</p><p>我把样例、源码和复核方法放在一起。你可以拿同一组数据重跑，也可以换一组，看看结论还成不成立。</p></div></div></section>
 </main>

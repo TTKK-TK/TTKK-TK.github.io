@@ -20,4 +20,10 @@
 .desc { grid-column:1; line-height:1.6; }
 #results small { grid-column:2; grid-row:1; font-size:.8rem; color:var(--muted); }
 #nothing { padding-block:1.6rem; }
+.missing { min-height:70vh; display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center; padding-block:3rem; }
+.missing h1 { white-space:normal; font-size:clamp(2.5rem,5vw,5.25rem); line-height:1.15; margin:1.4rem 0 1rem; letter-spacing:-.06em; }
+.missing-en { line-height:1.6; color:var(--muted); margin-top:.65rem; }
+.missing-art { width:100%; height:auto; }
+#suggest { margin-top:1.4rem; } #suggest-link { text-decoration:underline; text-underline-offset:.2em; font-weight:650; }
+@media(max-width:760px){.missing{grid-template-columns:1fr;gap:2rem;}.missing-art{max-width:32rem;justify-self:center;}}
 @media(max-width:460px){ #results a{display:block;} #results small,.desc{display:block;margin-top:.35rem;} .searchbox{gap:.6rem;padding-inline:.7rem;} #clear{font-size:.8rem;padding:.35rem .5rem;} }

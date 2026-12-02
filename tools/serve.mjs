@@ -11,6 +11,7 @@ const types = {
   '.webm':'video/webm','.vtt':'text/vtt; charset=utf-8',
   '.wav': 'audio/wav',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
@@ -20,11 +21,14 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/(?:404\.html|sitemap\.xml|robots\.txt|assets\/not-found\.mjs)$/,
   /^\/find\/(?:(?:en\/)?index\.html|search\.(?:css|mjs))$/,
+  /^\/routes\/(?:(?:en\/)?index\.html|style\.css|(?:app|model)\.mjs)$/,
   /^\/(?:en\/)?(?:work\/)?index\.html$/,
   /^\/tour\/(?:index\.html|style\.css|poster\.jpg|three-tools\.webm|captions\.vtt)$/,
   /^\/field\/(?:(?:en\/)?index\.html|style\.css|(?:app|hydrology|map)\.mjs)$/,
   /^\/notes\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|note\.(?:css|mjs))$/,
+  /^\/notes\/(?:en\/)?feed\.xml$/,
   /^\/notes\/assets\/[\w-]+\.(?:webp|wav|json)$/,
   /^\/(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))$/,
   /^\/(?:data\/projects\.mjs|style\.css|personal\.css|site\.mjs|mark\.svg)$/,
@@ -44,14 +48,15 @@ const server = createServer(async (req, res) => {
     if (!publicPaths.some((pattern) => pattern.test(path))) throw Error();
     const content = await readFile(resolve(root, '.' + path));
     res.writeHead(200, {
-      'Content-Type': types[extname(path)],
+      'Content-Type': path.endsWith('/feed.xml') ? 'application/atom+xml; charset=utf-8' : types[extname(path)],
       'Content-Length': content.length,
       'X-Content-Type-Options': 'nosniff',
     });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch {
-    res.writeHead(404);
-    res.end('Not found');
+    const page = await readFile(resolve(root, '404.html'));
+    res.writeHead(404, {'Content-Type':'text/html; charset=utf-8','Content-Length':page.length});
+    res.end(req.method === 'HEAD' ? undefined : page);
   }
 });
 server.listen(Number(process.env.PORT || 4179), '127.0.0.1', () =>

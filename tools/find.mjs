@@ -1,4 +1,5 @@
 import {projects, categories} from '../data/projects.mjs';
+import {field, notes} from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const labels = {
@@ -6,6 +7,8 @@ const labels = {
   en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
 };
 const sitePages = [
+  field, ...notes,
+  {zh:['项目手记','从一次真实改动读懂一个项目。','/notes/'],en:['Project notes','A closer look at three changes in real projects.','/notes/en/']},
   {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
   {zh:['27 秒实操','看三段真实操作，配中文字幕。','/tour/'],en:['27-second tour','Watch three real workflows with Chinese captions.','/tour/']},
   {zh:['复核记录','查看项目的源码版本、测试和部署。','/checks/'],en:['Verification records','Inspect source revisions, tests and deployments.','/checks/en/']},

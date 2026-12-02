@@ -1,0 +1,16 @@
+export const field = {
+  zh:['一滴水的旅行','在首页的山体上选一格，看看一滴水会走哪条路。','/field/'],
+  en:['Follow a raindrop','Pick a point on the homepage terrain and trace the water to an outlet.','/field/en/'],
+};
+
+export const notes = [
+  {repo:'BasinSketch',metric:'25',unit:{zh:'格',en:'cells'},
+    zh:['挖低一格，水就改道了','把垭口从 16 米降到 8 米，两侧的出水口重新分配。','/notes/saddle/'],
+    en:['One lower pass. A different outlet.','Lower a saddle from 16 to 8 metres and see where the basin drains.','/notes/en/saddle/']},
+  {repo:'ToneWeft',metric:'1500',unit:{zh:'Hz',en:'Hz'},
+    zh:['把一声长哨压低 30 分贝','用同一段音乐试听滤波前后，再读测量值。','/notes/whistle/'],
+    en:['Turn one long whistle down by 30 dB.','Hear the same passage before and after filtering, then check the measurement.','/notes/en/whistle/']},
+  {repo:'SlotMosaic',metric:'3',unit:{zh:'场',en:'moves'},
+    zh:['教室关一节，三场课得搬','从 16 场活动的原课表出发，核对哪些课程必须移动。','/notes/room/'],
+    en:['Close one period. Move three classes.','Start with the 16-session timetable and check which sessions must move.','/notes/en/room/']},
+];
