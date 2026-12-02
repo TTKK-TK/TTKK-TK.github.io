@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {createServer} from 'node:http';
 import {serveSite} from '../tools/serve.mjs';
 import {parseCommit,proofStore} from '../tools/studio/proofs.mjs';
-import {renderLogbook,safeLogPath} from '../tools/logbook.mjs';
+import {renderLogFeed,renderLogbook,safeLogPath} from '../tools/logbook.mjs';
 import {studioFixture} from './fixtures/log-studio.mjs';
 
 const text={zh:['临时核对 <1>','确认 & 保留真实提交。'],en:['Temporary <proof>','Keep the exact file & revision.']};
@@ -17,7 +17,7 @@ test('fixed commit metadata, tracked file picker, bilingual preview and isolated
   const f=await studioFixture();t.after(()=>f.close());const p=await proof(f);
   assert.equal(p.sha,f.sha);assert.equal(p.author,'Studio Fixture Author');assert.equal(p.date,'2024-05-07T00:30:45+08:00');assert.equal(p.source,'local');
   await writeFile(join(f.repo,'tests','untracked.txt'),'local only'); // changed working files cannot enter the Git tree
-  const draft={...text,mode:'new',token:p.token,file:'tests/检查 #1.mjs',date:'2000-01-01',author:'unverified',repo:'Other',sha:'bad'};
+  const draft={...text,mode:'new',token:p.token,file:'tests/检查 #1.mjs',date:'2000-01-01',updated:'1999-12-01T00:00:00Z',author:'unverified',repo:'Other',sha:'bad'};
   const rejected=await f.post('save',{revision:f.config.revision,draft:{...draft,file:'tests/untracked.txt'}});assert.equal(rejected.status,422);
   assert.equal((await f.post('list',{token:p.token,directory:'../'})).status,400);
   for(const locale of ['zh','en']){
@@ -26,10 +26,16 @@ test('fixed commit metadata, tracked file picker, bilingual preview and isolated
     assert.ok(html.includes(locale==='en'?'Temporary &lt;proof&gt;':'临时核对 &lt;1&gt;'));
   }
   assert.deepEqual(await f.data(),[]);
-  const result=await f.post('save',{draft,revision:f.config.revision});assert.equal(result.status,200);
+  const start=Date.now(),result=await f.post('save',{draft,revision:f.config.revision});assert.equal(result.status,200);
   const ack=await result.json(),[entry]=await f.data();assert.notEqual(ack.revision,f.config.revision);assert.deepEqual(ack.entries,[entry]);
-  assert.deepEqual(entry,{repo:'StudioFixture',sha:f.sha,date:p.date,author:p.author,file:'tests/检查 #1.mjs',...text});
-  for(const [lang,path] of [['zh','log/index.html'],['en','log/en/index.html']])assert.equal(await readFile(join(f.root,path),'utf8'),renderLogbook(lang,[entry]));
+  assert.ok(start<=Date.parse(entry.updated)&&Date.parse(entry.updated)<=Date.now());
+  assert.equal(entry.updated,new Date(entry.updated).toISOString());
+  assert.deepEqual(entry,{repo:'StudioFixture',sha:f.sha,date:p.date,author:p.author,file:'tests/检查 #1.mjs',updated:entry.updated,...text});
+  for(const [lang,path] of [['zh','log/'],['en','log/en/']]){
+    assert.equal(await readFile(join(f.root,path,'index.html'),'utf8'),renderLogbook(lang,[entry]));
+    const atom=await fetch(f.origin+'/'+path+'feed.xml');assert.match(atom.headers.get('content-type'),/^application\/atom\+xml/);
+    assert.equal(await atom.text(),renderLogFeed(lang,[entry]));
+  }
   assert.equal(f.git('rev-parse','HEAD'),f.sha);
   assert.equal((await f.post('save',{draft,revision:f.config.revision})).status,409);
 });

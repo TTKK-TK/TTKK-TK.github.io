@@ -2,10 +2,10 @@ import {mkdtemp,mkdir,writeFile,rm,readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {renderLogbook} from '../../tools/logbook.mjs';
+import {renderLogFeed,renderLogbook} from '../../tools/logbook.mjs';
 import {createStudio} from '../../tools/profile-studio.mjs';
 
-export async function studioFixture(fetcher=()=>{throw Error('Unexpected network access');}){
+export async function studioFixture(fetcher=()=>{throw Error('Unexpected network access');},{legacyFeeds=false}={}){
   const parent=await mkdtemp(join(tmpdir(),'ttkk-log-studio-')),root=join(parent,'TTKK-TK.github.io'),repo=join(parent,'StudioFixture');
   for(const p of [join(root,'data'),join(root,'en'),join(root,'log','en'),join(repo,'tests'),join(repo,'docs')])await mkdir(p,{recursive:true});
   const demo={role:'Local fixture',intro:'Test only',bio:'Isolated profile',bio2:'Temporary file'};
@@ -13,6 +13,9 @@ export async function studioFixture(fetcher=()=>{throw Error('Unexpected network
   await writeFile(join(root,'index.html'),'<p>Local fixture</p>');await writeFile(join(root,'en','index.html'),'<p>Local fixture</p>');
   await writeFile(join(root,'data','logbook.json'),'[]\n');
   await writeFile(join(root,'log','index.html'),renderLogbook('zh',[]));await writeFile(join(root,'log','en','index.html'),renderLogbook('en',[]));
+  if(!legacyFeeds){
+    for(const [lang,file] of [['zh','log/feed.xml'],['en','log/en/feed.xml']])await writeFile(join(root,file),renderLogFeed(lang,[]));
+  }
   await writeFile(join(repo,'tests','检查 #1.mjs'),'export const fixture = 1;\n');await writeFile(join(repo,'docs','readme.md'),'A disposable QA checkout.\n');
   const env={...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:process.platform==='win32'?'NUL':'/dev/null',
     GIT_AUTHOR_NAME:'Studio Fixture Author',GIT_AUTHOR_EMAIL:'author@example.invalid',GIT_AUTHOR_DATE:'2024-05-06T12:30:45-04:00',

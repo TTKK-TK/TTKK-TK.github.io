@@ -9,10 +9,18 @@ export const homePaths=['data/profile.json','index.html','en/index.html'];
 export const homeLock='site-home';
 function problem(status,message){return Object.assign(new Error(message),{status});}
 
-export async function snapshotFiles(root,paths) {
-  const bytes=await Promise.all(paths.map(file=>readFile(join(root,file))));
+export async function snapshotFiles(root,paths,optional=[]) {
+  const bytes=await Promise.all(paths.map(async file=>{
+    try{return await readFile(join(root,file));}
+    catch(error){if(error.code==='ENOENT'&&optional.includes(file))return null;throw error;}
+  }));
   const hash=createHash('sha256');
-  for (const buffer of bytes) { hash.update(buffer); hash.update('\0'); }
+  for(const buffer of bytes){
+    if(!optional.length){hash.update(buffer).update('\0');continue;}
+    // A missing optional output differs from an existing empty file.
+    hash.update(String(buffer?.length??-1)+':');
+    if(buffer)hash.update(buffer);
+  }
   return {revision:hash.digest('hex'),bytes};
 }
 export async function snapshot(root){
@@ -64,32 +72,36 @@ async function reserve(root,name) {
   }
 }
 
-export async function writeSet(root,paths,name,expected,render) {
+export async function writeSet(root,paths,name,expected,render,optional=[]) {
   const lock=await reserve(root,name);
   const staged=[], replaced=[];
   let before,undoAttachment;
   try {
-    before=await snapshotFiles(root,paths);
+    before=await snapshotFiles(root,paths,optional);
     if(expected!==before.revision) throw problem(409,'已有其他修改。请先重新读取，再保存你的文字。');
     const rendered=await render(before);
     const content=Array.isArray(rendered)?rendered:rendered.content;
     for(let i=0;i<paths.length;i++){
-      if(before.bytes[i].equals(Buffer.from(content[i])))continue;
+      if(before.bytes[i]?.equals(Buffer.from(content[i])))continue;
       const target=join(root,paths[i]);
       const temp=target+'.'+randomUUID()+'.tmp';
       staged[i]=temp;
       await writeFile(temp,content[i],{flag:'wx'});
     }
-    if((await snapshotFiles(root,paths)).revision!==expected)throw problem(409,'文件在保存期间发生变化，本次没有写入。');
+    if((await snapshotFiles(root,paths,optional)).revision!==expected)throw problem(409,'文件在保存期间发生变化，本次没有写入。');
     if(rendered.install)undoAttachment=await rendered.install();
     for(let i=0;i<paths.length;i++){
       if(!staged[i])continue;
       await rename(staged[i],join(root,paths[i]));
       replaced.push(i);
     }
-    return (await snapshotFiles(root,paths)).revision;
+    return (await snapshotFiles(root,paths,optional)).revision;
   }catch(error){
-    for(const i of replaced.reverse()) await writeFile(join(root,paths[i]),before.bytes[i]);
+    for(const i of replaced.reverse()){
+      const path=join(root,paths[i]);
+      if(before.bytes[i]===null)await rm(path,{force:true});
+      else await writeFile(path,before.bytes[i]);
+    }
     if(undoAttachment)await undoAttachment();
     throw error;
   }finally{

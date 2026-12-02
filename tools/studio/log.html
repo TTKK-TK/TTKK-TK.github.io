@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>写制作日志 · 本机网站编辑器</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/__studio/style.css"></head><body>
 <header class="mast"><div class="shell bar"><span class="brand"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</span><a href="/log/" target="_blank" rel="noopener">打开本机日志页</a></div></header>
 <main class="shell studio"><nav class="workspace-tabs" aria-label="本机编辑器"><a href="/__studio/">个人介绍</a><a href="/__studio/log/" aria-current="page">写制作日志</a><a href="/__studio/projects/">添加自己的项目</a><a href="/__studio/featured/">首页精选</a></nav>
-<div class="intro"><h1>写制作日志<span>.</span></h1><p>把一项改动写给读者看。选定的文件会链接到当时的版本；保存后，两种语言的日志页都会更新在这台电脑上。</p></div>
+<div class="intro"><h1>写制作日志<span>.</span></h1><p>写下这次改动，选一份当时的文件。保存后，中英文日志页和 Atom 订阅文件会一起更新在这台电脑上。</p></div>
 <div class="desk"><div><label>要编辑的记录<select id="entry"><option value="">新增一条日志</option></select></label>
 <section id="lookup" class="group"><h2>先找当时的版本</h2><label>GitHub 提交链接<input type="url" id="commit-url" autocomplete="off" spellcheck="false" placeholder="https://github.com/TTKK-TK/仓库名/commit/完整SHA"></label>
 <p class="hint">在 GitHub 仓库打开 Commits，点进某一次提交，复制浏览器地址。先从同一工作区的本机仓库核对。</p>
@@ -14,5 +14,5 @@
 <div class="controls"><button type="submit" id="save" class="primary" disabled>保存到本机</button></div><p id="status" role="status">填好两种文字后可预览和保存。</p></form>
 <section id="conflict" class="conflict" hidden><h2>磁盘已有改动</h2><p>你的草稿还在上方。对照其他窗口保存的内容，再决定是否使用这份草稿。</p><pre id="disk-version"></pre><button type="button" id="resolve">保留草稿，按最新版本预览</button></section>
 </div><section class="log-preview"><h2>日志页预览</h2><label>预览语言<select id="language"><option value="zh">简体中文</option><option value="en">English</option></select></label>
-<iframe title="制作日志本地预览" sandbox="allow-same-origin" id="preview"></iframe><p class="hint">保存之后，可在 GitHub Desktop 中自己检查、提交和推送。</p></section></div></main>
+<iframe title="制作日志本地预览" sandbox="allow-same-origin" id="preview"></iframe><p class="hint">保存后可打开本机的 <a href="/log/feed.xml" target="_blank" rel="noopener">中文订阅</a> 或 <a href="/log/en/feed.xml" target="_blank" rel="noopener">英文订阅</a>。准备发布时，在 GitHub Desktop 检查并推送。</p></section></div></main>
 <script type="application/json" id="config">__CONFIG__</script><script type="module" src="/__studio/log.mjs"></script></body></html>

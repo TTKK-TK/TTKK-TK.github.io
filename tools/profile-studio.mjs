@@ -49,6 +49,7 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
   const images=covers(root),projectOps=['state','check','upload','preview','save'].map(s=>'/__studio/projects/'+s);
   const featureOps=['state','preview','save'].map(op=>'/__studio/featured/'+op);
   const generated=new Map(['/','/en/','/log/','/log/en/','/work/','/en/work/','/find/','/find/en/','/show/','/show/en/'].map(p=>[p,p.slice(1)+'index.html']));
+  for(const path of ['/log/feed.xml','/log/en/feed.xml'])generated.set(path,path.slice(1));
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     const origin='http://'+host;
@@ -56,7 +57,7 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
     const path=new URL(req.url,origin).pathname;
     if(!path.startsWith('/__studio')){
       if((req.method==='GET'||req.method==='HEAD')&&generated.has(path)){
-        try{reply(res,200,'text/html',await readFile(join(root,generated.get(path))));}
+        try{reply(res,200,path.endsWith('.xml')?'application/atom+xml':'text/html',await readFile(join(root,generated.get(path))));}
         catch{reply(res,404,'text/plain','没有找到本机页面。');}
         return;
       }

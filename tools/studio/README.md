@@ -36,16 +36,18 @@
 1. 在 GitHub 仓库打开 **Commits**，点进这一次提交，复制完整网页地址。地址末尾应是 40 位 SHA。
 2. 粘贴地址，点 **从本机核对**。编辑器只读网站所在工作区中、origin 与该地址相符的 Git 仓库。若没有本机副本，可点 **从 GitHub 读取公开提交**，匿名查看该公开版本。
 3. 进入相应目录，选一份源码、测试或说明文件。作者和北京时间取自 Git 提交的作者记录；文件列表来自该提交，工作区中的未提交修改不会进入列表。
-4. 填写中英文标题与短文。切换预览语言检查文字，点 **保存到本机**。数据在 `data/logbook.json`，页面在 `log/index.html` 和 `log/en/index.html`。向公众发布时再使用 GitHub Desktop 提交、推送。
+4. 填写中英文标题与短文。切换预览语言检查文字，点 **保存到本机**。编辑器会一起更新 `data/logbook.json`、两种语言的日志页和两份订阅文件 `log/feed.xml`、`log/en/feed.xml`。保存后，点预览下方的 **中文订阅** 或 **英文订阅** 可以检查本机内容。准备公开时，再在 GitHub Desktop 提交、推送。
 
 要改旧日志，直接在 **要编辑的记录** 里选它。旧条目的提交、日期、作者和依据路径会保留。遇到另一窗口先保存，比较区会显示磁盘上的文字，输入框保留本稿。选 **保留草稿，按最新版本预览** 后，仍须自己点击保存。
+
+Atom 阅读器用日志文字的最后修改时间判断更新；网页仍保留 Git 提交的作者时间。只预览或原样保存，读者看到的更新时间保持原值。旧日志沿用已有的 Git 作者时间，直到正文或标题有实际改动。旧目录缺少订阅文件时，下一次保存会补齐。
 
 本机核对不查询仓库当前是否公开；Git 作者名是提交对象中记录的署名。联网入口只接受 `github.com/TTKK-TK/仓库/commit/完整SHA`，由本机 Node 访问固定的 GitHub REST 公开读取接口，不使用令牌、账号登录或邮箱。编辑页和保存接口只在启动器的随机回环端口上提供。
 
 验证命令：
 
 ```sh
-node --test tests/studio.test.mjs tests/studio-log.test.mjs
+node --test tests/studio.test.mjs tests/studio-log.test.mjs tests/studio-log-feeds.test.mjs
 node tests/studio-log-browser.mjs
 ```
 

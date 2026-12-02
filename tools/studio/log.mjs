@@ -107,7 +107,7 @@ el('draft').addEventListener('submit',async e=>{
   try{
     const saved=await post('save',{revision,draft:submitted});
     entries=saved.entries;revision=saved.revision;editing=target;proof=null;file='';options();meta();
-    dirty=generation!==version;el('status').textContent=dirty?'上一版已保存，当前窗口还有新修改。':'已保存到本机。中英文制作日志都已更新。';
+    dirty=generation!==version;el('status').textContent=dirty?'上一版已保存，当前窗口还有新修改。':'已保存到本机。中英文日志页和订阅文件都已同步。';
   }catch(err){
     if(err.status===409){try{await compareDisk();}catch(e){el('status').textContent=e.message;}}
     else el('status').textContent=err.message;
