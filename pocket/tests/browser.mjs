@@ -308,6 +308,11 @@ try {
   await offline(ctx);
   await tab.reload();
   await status(tab, "1 note");
+  // This text also exists in the online state. Wait for Chromium's real
+  // connectivity change and the corresponding directory repaint separately.
+  await tab.waitForFunction(
+    () => document.body.dataset.pocketConnection === "offline",
+  );
   assert.equal(
     await tab
       .locator('[data-entry="whistle"] .note-card')
@@ -317,7 +322,7 @@ try {
   await tab.locator('[data-entry="reflog"] a').click();
   await tab.waitForURL("**/pocket/en/reflog/");
   await tab.goto(base + "/pocket/en/reflog");
-  assert.match(tab.url(),/\/pocket\/en\/reflog\/$/);
+  assert.match(tab.url(), /\/pocket\/en\/reflog\/$/);
   await tab.locator(".reading-action").click();
   await tab
     .locator(".reading-panel select")

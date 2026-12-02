@@ -16,6 +16,8 @@ let current = null,
   busy = false,
   dirty = false,
   available = false;
+let catalogueReachable = null;
+const networkAvailable = () => navigator.onLine && catalogueReachable !== false;
 const selected = () =>
   picks.filter((el) => el.checked).map((el) => el.dataset.pick);
 const setPicks = (slugs) =>
@@ -35,7 +37,12 @@ function status(msg) {
 }
 function paint() {
   const saved = current?.slugs || [],
-    online = navigator.onLine;
+    online = networkAvailable();
+  document.body.dataset.pocketConnection = !online
+    ? "offline"
+    : catalogueReachable === null
+      ? "checking"
+      : "online";
   if (pageSlug) {
     $("article-state").textContent = saved.includes(pageSlug)
       ? t("这篇已保存在本机。", "This note is saved on this device.")
@@ -122,16 +129,21 @@ function apply(state, allowReset = true) {
   announce();
 }
 async function readEdition() {
-  if (!navigator.onLine) return;
+  if (!navigator.onLine) {
+    catalogueReachable = false;
+    return;
+  }
   try {
     const r = await fetch("/pocket/edition.json", {
       cache: "no-store",
       redirect: "error",
+      signal: AbortSignal.timeout(4500),
     });
-    if (!r.ok) return;
+    if (!r.ok) throw Error("catalogue unavailable");
     edition = await C.validate(await r.json());
+    catalogueReachable = true;
   } catch {
-    /* A previous complete edition carries its manifest for offline previews. */
+    catalogueReachable = false;
   }
 }
 function send(worker, type, extra = {}, progress = () => {}) {
@@ -199,7 +211,7 @@ async function update(type) {
   paint();
   status(t("正在处理…", "Working…"));
   try {
-    const localOnly = !navigator.onLine;
+    const localOnly = !networkAvailable();
     if (type === "save" && !localOnly) registration = await register();
     const result = await send(
       registration.active,
@@ -317,9 +329,6 @@ async function start() {
     }
     $("save").addEventListener("click", () => update("save"));
     $("clear").addEventListener("click", () => update("clear"));
-    document.querySelector(".book-list").addEventListener("click", (e) => {
-      if (e.target.closest('[aria-disabled="true"]')) e.preventDefault();
-    });
     await readEdition();
     paint();
   }
@@ -331,9 +340,23 @@ async function start() {
     await readEdition();
     await refresh();
   });
-  window.addEventListener("offline", paint);
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) refresh();
   });
 }
+// Connectivity can change while the first manifest request is still in flight.
+window.addEventListener("offline", () => {
+  catalogueReachable = false;
+  paint();
+});
+document.querySelector(".book-list")?.addEventListener("click", (e) => {
+  const link = e.target.closest("a.note-card");
+  if (!link) return;
+  const slug = link.closest("[data-entry]").dataset.entry;
+  if (
+    link.getAttribute("aria-disabled") === "true" ||
+    (!networkAvailable() && !current?.slugs.includes(slug))
+  )
+    e.preventDefault();
+});
 start();
