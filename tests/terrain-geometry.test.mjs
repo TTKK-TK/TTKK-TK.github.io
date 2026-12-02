@@ -2,16 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {terrainRelief} from '../assets/personal-terrain.mjs';
 import {renderPlate} from '../prints/plate.mjs';
-import {editions,geometryFingerprint,moduleURL,sha,source,terrainPath} from '../tools/terrain-perf/reference.mjs';
+import {editions,geometryFingerprint,instrumentOnce,moduleURL,sha,source,terrainPath} from '../tools/terrain-perf/reference.mjs';
 
-test('all nested ring coordinates, metadata and three original SVG editions are byte-stable',()=>{
+test('indexed contours exactly match a full mesh walk on the current runtime',async()=>{
   const model=terrainRelief();
   assert.strictEqual(terrainRelief(),model,'ordinary consumers still share a cached geometry object');
-  assert.deepEqual(geometryFingerprint(model),{
-    layers:43,rings:48,vertices:9056,
-    ringSHA256:'3832ec5d878408a674a780b6f302aa5aa928865b29ea2ebeb194678494c9bd1e',
-    modelSHA256:'e5b7b00f6b35fb57a7983b6366a6e106f6d3e046cba1438c02cc23b7874230f3',
-  });
+  // Engine math libraries may differ in the last binary digits of exp/pow.
+  // Use the same runtime for both constructions and compare every raw coordinate.
+  const fullWalk=instrumentOnce(source(terrainPath),'indexTriangles(points, triangles, levels);',
+    'levels.map(level => triangles.filter(triangle => triangle.some(i => points[i][2] < level) && triangle.some(i => points[i][2] >= level)));');
+  const reference=await import(moduleURL(fullWalk));
+  const observed=geometryFingerprint(model);
+  assert.deepEqual(observed,geometryFingerprint(reference.terrainRelief()));
+  assert.deepEqual([observed.layers,observed.rings,observed.vertices],[43,48,9056]);
+  // Also catch changes shared by both paths, down to a billionth of a model unit.
+  const portable=JSON.stringify(model,(_,value)=>typeof value==='number'?Math.round(value*1e9):value);
+  assert.equal(sha(portable),'2491d79f1d35aa3bae1e272e10e9a10e2358b93c48e1fe5806dc6437e6c04c8a');
+});
+test('the three published SVG print editions retain their original bytes',()=>{
   const historical=[
     [164155,'a4d14cda1391b190138688927eb15e3ba45d6abf2cec413520c922720260ed9e'],
     [120524,'1ae138f023413bad17ad59c8cda242a48139c8919a3957269ee98e0e8ced0ae8'],
