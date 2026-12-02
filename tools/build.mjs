@@ -3,6 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { projects, categories } from '../data/projects.mjs';
 import { ownerProjectViews } from './owner-projects.mjs';
+import { journalEntries } from './journal-index.mjs';
 import { renderFind } from './find.mjs';
 import { sitemap } from './sitemap.mjs';
 import { renderBrief } from './brief.mjs';
@@ -158,7 +159,8 @@ export function render(locale, ownerRecords) {
         source +
         '">' +
         l.source +
-        '</a></div></div></article>'
+        '</a><a class="case-link" href="'+journalEntries.find(note=>note.repo===o.repo)[locale][2]+'">'+
+        (locale==='en'?'Project note':'项目手记')+'</a></div></div></article>'
       );
     })
     .join('\n');
@@ -177,7 +179,7 @@ export function render(locale, ownerRecords) {
         '" href="' +
         github +
         o.repo +
-        '/blob/main/' +
+        '/blob/' + o.revision + '/' +
         o.evidence +
         '">' +
         l.proof +

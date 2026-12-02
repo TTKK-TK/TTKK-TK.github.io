@@ -1,7 +1,7 @@
 // All demonstrations, screenshots and verification links refer to repositories under TTKK-TK.
 export const projects = [
   {
-    repo:'SlotMosaic',category:'model',image:'slot',tech:'C++20 · WebAssembly · HiGHS',path:'',evidence:'docs/SCENARIOS.md',
+    repo:'SlotMosaic',category:'model',image:'slot',tech:'C++20 · WebAssembly · HiGHS',path:'',revision:'8d1b570dbed819f607910326279f6351d3dcd7a8',evidence:'docs/SCENARIOS.md',
     zh:{title:'课表修复台',desc:'临时封闭一间教室，找出最少要挪几场课。可以查看冲突原因并导出日历。',measure:'16 场示例中，维修至少要挪 3 场',alt:'棱镜工坊开放周的修复课表，光学校准室第 2 节关闭，移动的课程以暖色显示。'},
     en:{title:'Timetable repair workbench',desc:'Close a room for one period, prove how few sessions must move, inspect conflicts and export a calendar.',measure:'One room closure requires three moves among 16 sessions',alt:'Repaired timetable for an original workshop scenario, with a closed room period and relocated sessions.'}
   },
@@ -12,6 +12,7 @@ export const projects = [
     tech: 'JavaScript · FFT',
     path: '',
     evidence: 'docs/DSP.md',
+    revision: '9d0df365f895b3e50107141caea7e8a90beb2e61',
     zh: {
       title: '声音频谱编辑台',
       desc: '在声谱上圈住尖响，试听处理前后，再把声音导出为 WAV。',
@@ -32,6 +33,7 @@ export const projects = [
     tech: 'C17 · WebAssembly',
     path: '',
     evidence: 'docs/CONTRAST.md',
+    revision: 'a859e129c8687128ffc8ff86b5e801ce69ca4a3f',
     zh: {
       title: '流域地形台',
       desc: '在高程图上挖低一格，沿水路追到出口，或者把两期地形叠起来比较。',
@@ -52,6 +54,7 @@ export const projects = [
     tech: 'JavaScript · FFmpeg',
     path: '',
     evidence: 'docs/BENCHMARK.md',
+    revision: '07acb2242dfcf43776cca34102e713db591e7650',
     zh: {
       title: '镜头图谱',
       desc: '从一段影片找出切镜，在时间线上复核，再导出分镜表和剪辑时间线。',
@@ -72,6 +75,7 @@ export const projects = [
     tech: 'Go · WebAssembly · SimPy',
     path: '',
     evidence: 'docs/VALIDATION.md',
+    revision: 'bc401e8e96f303095fa7b13b6608f4ac6b8d346c',
     zh: {
       title: '排队实验室',
       desc: '让同一批工单按两种规则排队，观察等待时间和柜台利用率。',
@@ -92,6 +96,7 @@ export const projects = [
     tech: 'Python · OOXML',
     path: 'workbench/',
     evidence: 'docs/FIGURES.md',
+    revision: '98c726362c6baa8f2f445c31173a00e04a6f5c99',
     zh: {
       title: 'Word 文档对照',
       desc: '并排查看两份 Word 稿，定位文字、样式、公式和图片的具体差别。',
@@ -112,6 +117,7 @@ export const projects = [
     tech: 'JavaScript · Git',
     path: 'bisect/index.html',
     evidence: 'tests/bisect.test.mjs',
+    revision: '922c76fec42617bb206ddd397bf03e3fd0cd0c78',
     zh: {
       title: '分支实验台',
       desc: '亲手移动分支，处理冲突。在二分练习里测试候选版本，找出首次出错的提交。',
@@ -132,6 +138,7 @@ export const projects = [
     tech: 'JavaScript · Chrome Trace',
     path: '',
     evidence: 'docs/DEMO.md',
+    revision: '7decf8ad9466566cb815300611354c90c9cf46a7',
     zh: {
       title: '性能轨迹对照台',
       desc: '把两次运行放在同一张时间图上，沿线程找出哪段操作花了更多时间。',

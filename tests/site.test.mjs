@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { render, build } from '../tools/build.mjs';
 import { projects, categories } from '../data/projects.mjs';
 import {loadOwnerProjects} from '../tools/owner-projects.mjs';
+import {journalEntries} from '../tools/journal-index.mjs';
 
 test('both personal homepages, galleries and download pages match their generators', async () =>
   await build(true));
@@ -45,7 +46,9 @@ test('each project has a real screenshot, its own source and method, and both lo
       assert.ok(html.includes(p[locale].title));
       assert.ok(html.includes(p[locale].alt));
       assert.ok(html.includes('https://ttkk-tk.github.io/' + p.repo + '/' + p.path + '"'));
-      assert.ok(html.includes('https://github.com/TTKK-TK/' + p.repo + '/blob/main/' + p.evidence));
+      assert.match(p.revision,/^[a-f0-9]{40}$/);
+      assert.ok(html.includes('https://github.com/TTKK-TK/' + p.repo + '/blob/'+p.revision+'/'+p.evidence));
+      assert.ok(html.includes('class="case-link" href="'+journalEntries.find(note=>note.repo===p.repo)[locale][2]+'"'));
     }
   }
 });

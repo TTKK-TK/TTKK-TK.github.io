@@ -4,12 +4,6 @@ import {labs} from '../data/personal-pages.mjs';
 
 const site='https://ttkk-tk.github.io';
 const owner='https://github.com/TTKK-TK';
-const projectProof={
-  SlotMosaic:'8d1b570dbed819f607910326279f6351d3dcd7a8',ToneWeft:'9d0df365f895b3e50107141caea7e8a90beb2e61',
-  BasinSketch:'a859e129c8687128ffc8ff86b5e801ce69ca4a3f',FrameQuarry:'07acb2242dfcf43776cca34102e713db591e7650',
-  QueueWeave:'bc401e8e96f303095fa7b13b6608f4ac6b8d346c',FolioDelta:'98c726362c6baa8f2f445c31173a00e04a6f5c99',
-  BranchGlass:'922c76fec42617bb206ddd397bf03e3fd0cd0c78',TraceTrellis:'7decf8ad9466566cb815300611354c90c9cf46a7',
-};
 const languages={
   zh:{title:'展示清单',intro:'挑出想给别人看的作品，排好顺序。对方打开分享链接，就能一件件看下去。',home:'个人主页',other:'English',topics:'从一条路线开始',kinds:['算法与地形','声音和影像','开发工具'],choose:'可选作品',order:'展示顺序',start:'开始展示',copy:'复制展示链接',up:'向前移',down:'向后移',remove:'移除',open:'打开作品',proof:'查看依据',edit:'编辑清单',prev:'上一个',next:'下一个',full:'全屏',empty:'先选一件想展示的作品。',plain:'下面三个作品可以直接打开。启用浏览器脚本后还可以自选顺序、生成展示链接。',default:'推荐起点',status:'件已选',copied:'展示链接已复制。',fallback:'选中下方网址即可复制。',step:'展示进度',share:'展示网址',back:'返回',max:'最多可选六件。',skip:'跳到清单'},
   en:{title:'Build a showcase',intro:'Choose the work you want someone to see, set the order and send one link. They can follow it one project at a time.',home:'Homepage',other:'中文',topics:'Start with a route',kinds:['Algorithms & terrain','Sound & film','Developer tools'],choose:'Available work',order:'Your running order',start:'Start presenting',copy:'Copy showcase link',up:'Move earlier',down:'Move later',remove:'Remove',open:'Open the project',proof:'See the evidence',edit:'Edit selection',prev:'Previous',next:'Next',full:'Full screen',empty:'Choose a project to get started.',plain:'Open the three projects below directly. With JavaScript enabled you can choose the order and share your own showcase.',default:'Suggested starting points',status:'selected',copied:'Showcase link copied.',fallback:'Select and copy the address below.',step:'Presentation progress',share:'Showcase address',back:'Back',max:'Choose up to six.',skip:'Skip to the showcase'},
@@ -23,7 +17,7 @@ export function renderShowcase(lang,ownerRecords){
       id:p.id,name:p.title,title:p.tech||p.owner+'/'+p.repo,text:p.desc,evidence:'',
       link:p.url,source:p.verification||p.source,repository:p.source,proofType:p.verification?'verification':'source',image:p.image,alt:p.imageAlt,
     })),
-    ...projects.map(p=>({id:p.repo.toLowerCase(),name:p.repo,title:p[lang].title,text:p[lang].desc,evidence:p[lang].measure,link:site+'/'+p.repo+'/'+p.path,source:owner+'/'+p.repo+'/blob/'+projectProof[p.repo]+'/'+p.evidence,image:'/assets/'+p.image+'.jpg',alt:p[lang].alt})),
+    ...projects.map(p=>({id:p.repo.toLowerCase(),name:p.repo,title:p[lang].title,text:p[lang].desc,evidence:p[lang].measure,link:site+'/'+p.repo+'/'+p.path,source:owner+'/'+p.repo+'/blob/'+p.revision+'/'+p.evidence,image:'/assets/'+p.image+'.jpg',alt:p[lang].alt})),
     ...labs.map(l=>{
       const id=l.page.zh[2].split('/')[1];
       const {revision,path}=l.evidence;

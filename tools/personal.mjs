@@ -93,7 +93,7 @@ function renderCard(repo, index, locale) {
     <a class="project-image ${item.image}" href="${demo}" aria-label="${t.demos} · ${repo}"><img width="760" height="440" loading="lazy" src="${prefix}assets/personal/${repo.toLowerCase()}.webp" alt="${t.imageAlt[index]}"></a>
     <div class="card-copy"><span class="category">${t.category[index]}</span>
       <h3><a href="${demo}">${repo}</a></h3><p>${t.focus[index]}</p>
-      <div class="card-links"><a href="${demo}">${t.demos}</a><a href="${profile}/${repo}/blob/main/${item.evidence}">${t.details}</a></div>
+      <div class="card-links"><a href="${demo}">${t.demos}</a><a href="${profile}/${repo}/blob/${item.revision}/${item.evidence}">${t.details}</a></div>
     </div></article>`;
 }
 

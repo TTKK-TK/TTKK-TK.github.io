@@ -29,7 +29,7 @@ async function checkHome(page, base, path, language) {
     const model = projects.find(project => project.repo === repo);
     const links = await card.locator('a').evaluateAll(items => items.map(link => link.href));
     assert.ok(links.includes(live + '/' + repo + '/' + model.path), repo + ' demo link');
-    assert.ok(links.includes(owner + '/' + repo + '/blob/main/' + model.evidence), repo + ' source link');
+    assert.ok(links.includes(owner + '/' + repo + '/blob/' + model.revision + '/' + model.evidence), repo + ' source link');
   }
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 840 });
