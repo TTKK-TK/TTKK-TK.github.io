@@ -85,7 +85,7 @@ export function renderPersonal(locale) {
   <section class="hero" aria-labelledby="identity"><div class="shell hero-layout">
     <div class="hero-text"><p class="role"><span aria-hidden="true"></span>${t.role}</p>
       <p class="hello">${t.greet}</p><h1 id="identity">TTKK-TK<span>.</span></h1><p class="intro">${t.intro}</p>
-      <div class="actions"><a class="primary" href="#projects">${t.browse}</a><a class="tour" href="${root}tour/"><span class="play" aria-hidden="true"></span>${t.tour}</a></div>
+      <div class="actions"><a class="primary" href="#projects">${t.browse}</a><a class="tour" href="${root}tour/${en ? 'en/' : ''}"><span class="play" aria-hidden="true"></span>${t.tour}</a></div>
     </div>
     <figure class="specimen"><div class="field"><div class="corners" aria-hidden="true"></div>
       <img class="terrain-fallback" src="${root}assets/personal/terrain-poster.webp" width="800" height="520" alt="${t.terrainAlt}">

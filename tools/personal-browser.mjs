@@ -17,7 +17,7 @@ async function checkHome(page, base, path, language) {
   assert.match(response.headers()['content-type'], /image\/svg\+xml/i);
   const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => link.href));
   const localeSuffix = language === 'en' ? 'en/' : '';
-  for (const localPath of [path + 'work/', '/tour/', '/checks/' + localeSuffix, '/download/' + localeSuffix])
+  for (const localPath of [path + 'work/', '/tour/' + localeSuffix, '/checks/' + localeSuffix, '/download/' + localeSuffix])
     assert.ok(hrefs.includes(new URL(localPath, base).href), home + ' missing ' + localPath);
   assert.ok(hrefs.includes(owner));
   for (const repo of ['BasinSketch', 'ToneWeft', 'SlotMosaic']) {

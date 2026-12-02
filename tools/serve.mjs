@@ -34,7 +34,7 @@ const publicPaths = [
   /^\/(?:en\/)?(?:work\/)?index\.html$/,
   /^\/tour\/(?:(?:en\/)?(?:site\/)?index\.html|style\.css|player\.mjs|three-tools\.webm|site\/walk\.webm|(?:site\/)?(?:poster\.jpg|captions(?:\.en)?\.vtt))$/,
   /^\/field\/(?:(?:en\/)?index\.html|style\.css|(?:app|hydrology|map)\.mjs)$/,
-  /^\/notes\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|note\.(?:css|mjs))$/,
+  /^\/notes\/(?:(?:en\/)?(?:(?:saddle|whistle|room|beats|reflog|self-time|figures|shift)\/)?index\.html|note\.(?:css|mjs))$/,
   /^\/notes\/(?:en\/)?feed\.xml$/,
   /^\/notes\/assets\/[\w-]+\.(?:webp|wav|json)$/,
   /^\/(?:checks|download)\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))$/,

@@ -12,7 +12,8 @@ const sitePages = [
   ...labs.map(lab=>lab.page), ...notes,
   {zh:['项目手记','从一次真实改动读懂一个项目。','/notes/'],en:['Project notes','A closer look at three changes in real projects.','/notes/en/']},
   {zh:['作品目录','按用途浏览八个开源工具。','/work/'],en:['Project directory','Browse eight open-source tools by subject.','/en/work/']},
-  {zh:['27 秒实操','看三段真实操作，配中文字幕。','/tour/'],en:['27-second tour','Watch three real workflows with Chinese captions.','/tour/']},
+  {zh:['27 秒实操','看三段真实操作，可切换中英字幕、按镜头重放。','/tour/'],en:['27-second tour','Replay three real workflows by chapter with captions in English and Chinese.','/tour/en/']},
+  {zh:['20 秒逛个人网站','旋转山体，在西坡落雨，再切换维修前后的课表。','/tour/site/'],en:['20-second site walk','Turn the terrain, place a raindrop on the western slope and compare timetables.','/tour/en/site/']},
   {zh:['复核记录','查看项目的源码版本、测试和部署。','/checks/'],en:['Verification records','Inspect source revisions, tests and deployments.','/checks/en/']},
   {zh:['下载离线合集','Windows、Linux 和 Apple 芯片 Mac 的可下载工具。','/download/'],en:['Offline downloads','Download the tools for Windows, Linux or Apple silicon Macs.','/download/en/']},
 ];

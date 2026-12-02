@@ -101,6 +101,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/tour/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/tour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/tour/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/tour/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/tour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/tour/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/tour/site/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/tour/site/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/tour/en/site/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/tour/en/site/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/tour/site/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/tour/en/site/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/notes/saddle/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/saddle/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/saddle/"/>
@@ -130,5 +150,4 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/room/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/room/"/>
   </url>
-  <url><loc>https://ttkk-tk.github.io/tour/</loc></url>
 </urlset>

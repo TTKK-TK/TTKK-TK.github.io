@@ -216,7 +216,7 @@ export function render(locale) {
     '</p><div class="hero-actions"><a class="cta" href="#projects">' +
     l.browse +
     ' ↓</a><a class="offline-link" href="'+p+(locale==='en'?'download/en/':'download/')+'">' +
-    (locale==='en'?'Download the offline kit':'下载离线版') + ' ↗</a><a class="offline-link" href="'+p+'tour/">'+
+    (locale==='en'?'Download the offline kit':'下载离线版') + ' ↗</a><a class="offline-link" href="'+p+'tour/'+(locale==='en'?'en/':'')+'">'+
     (locale==='en'?'Watch the 27-second tour':'看 27 秒实操')+' ▷</a></div></div>' +
     '<figure class="showcase"><div class="stage"><img class="under" src="' +
     p +

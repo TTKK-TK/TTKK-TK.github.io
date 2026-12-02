@@ -4,7 +4,7 @@ const origin = 'https://ttkk-tk.github.io';
 const paired = [
   ['/', '/en/'], ['/work/', '/en/work/'], ['/find/', '/find/en/'], ['/brief/', '/brief/en/'], ['/log/', '/log/en/'],
   ['/checks/', '/checks/en/'], ['/download/', '/download/en/'],
-  ...labs.map(({page})=>[page.zh[2],page.en[2]]), ['/notes/', '/notes/en/'],
+  ...labs.map(({page})=>[page.zh[2],page.en[2]]), ['/notes/', '/notes/en/'], ['/tour/', '/tour/en/'], ['/tour/site/', '/tour/en/site/'],
   ...notes.map(note => [note.zh[2], note.en[2]]),
 ];
 
@@ -14,6 +14,5 @@ export function sitemap() {
       `    <xhtml:link rel="alternate" hreflang="${i ? 'en' : 'zh-CN'}" href="${origin}${path}"/>`).join('\n');
     return pair.map(path => `  <url>\n    <loc>${origin}${path}</loc>\n${alternates}\n  </url>`);
   });
-  entries.push(`  <url><loc>${origin}/tour/</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
 }

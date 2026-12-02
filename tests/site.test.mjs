@@ -17,7 +17,7 @@ test('gallery links resolve at both nesting depths and keep matching languages',
     const page = new URL(path, origin);
     const resolve = (href) => new URL(href, page).href;
     const links = [...html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)].map(match => resolve(match[1]));
-    for (const target of [home, other, download, checks, '/tour/'])
+    for (const target of [home, other, download, checks, locale === 'en' ? '/tour/en/' : '/tour/'])
       assert.ok(links.includes(origin + target), path + ' missing ' + target);
     assert.ok(html.includes('<link rel="canonical" href="' + page.href + '">'));
     for (const [lang, alternate] of [['zh-CN', '/work/'], ['en', '/en/work/']])
