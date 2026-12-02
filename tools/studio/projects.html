@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>添加自己的项目 · 本机网站编辑器</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/__studio/style.css"></head><body>
+<header class="mast"><div class="shell bar"><span class="brand"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</span><a href="/work/" target="_blank" rel="noopener">打开本机作品目录</a></div></header>
+<main class="shell studio"><nav class="workspace-tabs" aria-label="本机编辑器"><a href="/__studio/">个人介绍</a><a href="/__studio/log/">写制作日志</a><a href="/__studio/projects/" aria-current="page">添加自己的项目</a></nav>
+<div class="intro"><h1>添加自己的项目<span>.</span></h1><p>填入一个 GitHub 仓库和两种语言的介绍。一并保存到这台电脑的作品目录、全站搜索和自选展示清单。</p></div>
+<div class="desk project-desk"><div><label for="project-entry">编辑哪一个项目</label><select id="project-entry"><option value="">新增项目</option></select>
+<form id="project-form"><section class="group"><h2>仓库和入口</h2><label>GitHub 仓库地址<input type="url" id="source" autocomplete="off" spellcheck="false" required placeholder="https://github.com/账户/仓库名"></label>
+<button id="inspect" type="button" class="studio-quiet">从 GitHub 核对公开状态（可选）</button><p class="hint" id="remote-status" role="status">可离线填写。点此按钮才会匿名查询所填仓库。</p>
+<label>演示网址（可选）<input type="url" id="demo" placeholder="https://" autocomplete="off"></label>
+<label>公开验证资料（可选）<input type="url" id="verification" placeholder="测试、说明或公开报告的 HTTPS 链接" autocomplete="off"></label></section>
+<section class="group"><h2>简体中文</h2><label>中文项目名<input id="zh-title" required></label><label>中文简介<textarea id="zh-desc" rows="3" required></textarea></label><label>中文标签（可选，用逗号分隔）<input id="zh-tags"></label></section>
+<section class="group"><h2>English</h2><label>英文项目名<input id="en-title" lang="en" required></label><label>英文简介<textarea id="en-desc" lang="en" rows="3" required></textarea></label><label>英文标签（可选，用逗号分隔）<input id="en-tags" lang="en"></label></section>
+<section class="group"><h2>项目封面</h2><label>选择一张自己的图片（可选）<input type="file" id="cover-file" accept="image/png,image/jpeg,image/webp"></label><p class="hint" id="cover-status" role="status">不选图片时使用“Project”文字封面。选择的图片只在本机缩小和预览。</p>
+<div id="cover-options" hidden><button type="button" id="remove-cover" class="studio-quiet">改用文字封面</button><label>中文图片说明（可选）<input id="zh-alt"></label><label>英文图片说明（可选）<input id="en-alt" lang="en"></label></div></section>
+<div class="controls"><button id="project-save" type="submit" class="primary" disabled>保存到本机</button></div><p id="project-status" role="status">中文和英文都填好后，可以预览并保存。</p></form>
+<section class="conflict" id="project-conflict" hidden><h2>磁盘版本有变化</h2><p>你的输入仍在上方。请对照其他窗口保存的版本，再决定是否重试。</p><pre id="disk-project"></pre><button type="button" id="resolve-project">保留草稿，基于最新版本预览</button></section></div>
+<section class="project-preview"><h2>项目卡预览</h2><label>预览语言<select id="project-lang"><option value="zh">简体中文</option><option value="en">English</option></select></label>
+<article id="project-card"><img id="project-image" src="/assets/owner-projects/project-cover.png" alt="文字式项目封面"><div><h3 id="project-title">个人项目</h3><p id="project-desc">填写仓库、项目名和简介后，这里会显示当前语言的作品卡。</p><p id="project-tags"></p><p id="project-links"></p></div></article>
+<p class="hint">保存以后，在 GitHub Desktop 中检查、提交并推送，网站才会对外更新。</p></section></div></main>
+<script type="application/json" id="config">__CONFIG__</script><script type="module" src="/__studio/projects.mjs"></script></body></html>

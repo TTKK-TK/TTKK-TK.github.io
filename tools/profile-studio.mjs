@@ -11,11 +11,14 @@ import {saveProfile,snapshot} from './studio/files.mjs';
 import {logLimits,logState,applyDraft,saveLog} from './studio/log-files.mjs';
 import {proofStore} from './studio/proofs.mjs';
 import {renderLogbook} from './logbook.mjs';
+import {ownerLimits} from './owner-projects.mjs';
+import {ownerState,saveOwner,ownerPreview,covers,maxCoverBytes,inspectPublicRepo} from './studio/project-files.mjs';
 
 const checkout=fileURLToPath(new URL('../',import.meta.url));
 const resources={
   '/__studio/app.mjs':['app.mjs','text/javascript'],
   '/__studio/log.mjs':['log.mjs','text/javascript'],
+  '/__studio/projects.mjs':['projects.mjs','text/javascript'],
   '/__studio/style.css':['style.css','text/css'],
 };
 const maxBytes=64000;
@@ -34,19 +37,31 @@ async function jsonBody(req) {
   try {return JSON.parse(Buffer.concat(parts).toString('utf8'));}
   catch {throw Object.assign(Error('内容格式不正确，请重新读取。'),{status:400});}
 }
+async function coverBody(req){
+  const chunks=[];let size=0;for await(const b of req){size+=b.length;if(size>maxCoverBytes)throw Object.assign(Error('封面转换后超过 3 MiB。'),{status:413});chunks.push(b);}
+  return Buffer.concat(chunks);
+}
 export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
   const key=randomBytes(24).toString('hex');
   const proofs=proofStore(root,fetcher);
   const logOps=['state','inspect-local','inspect-public','list','preview','save'].map(s=>'/__studio/log/'+s);
+  const images=covers(root),projectOps=['state','check','upload','preview','save'].map(s=>'/__studio/projects/'+s);
+  const generated=new Map(['/log/','/log/en/','/work/','/en/work/','/find/','/find/en/','/show/','/show/en/'].map(p=>[p,p.slice(1)+'index.html']));
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     const origin='http://'+host;
     if(req.headers.host!==host){reply(res,403,'text/plain','请使用启动窗口中的本机地址。');return;}
     const path=new URL(req.url,origin).pathname;
     if(!path.startsWith('/__studio')){
-      if(req.method==='GET'&&(path==='/log/'||path==='/log/en/')){
-        try{reply(res,200,'text/html',await readFile(join(root,path==='/log/'?'log/index.html':'log/en/index.html')));}
-        catch{reply(res,404,'text/plain','没有找到本机日志页。');}
+      if((req.method==='GET'||req.method==='HEAD')&&generated.has(path)){
+        try{reply(res,200,'text/html',await readFile(join(root,generated.get(path))));}
+        catch{reply(res,404,'text/plain','没有找到本机页面。');}
+        return;
+      }
+      const cover=/^\/assets\/owner-projects\/((?:project-cover|[a-f0-9]{64})\.png)$/.exec(path);
+      if((req.method==='GET'||req.method==='HEAD')&&cover){
+        try{const bytes=await images.get(cover[1]);res.writeHead(200,{'Content-Type':'image/png','Content-Length':bytes.length,'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:bytes);}
+        catch{reply(res,404,'text/plain','没有找到项目封面。');}
         return;
       }
       await serveSite(req,res);return;
@@ -67,13 +82,27 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
         const value=JSON.stringify({key,...state,limits:logLimits}).replaceAll('<','\\u003c');
         reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
       }
-      if(req.method!=='POST'||!['/__studio/preview','/__studio/save',...logOps].includes(path)){
+      if(req.method==='GET'&&path==='/__studio/projects/'){
+        const state=await ownerState(root),template=await readFile(new URL('./studio/projects.html',import.meta.url),'utf8');
+        const value=JSON.stringify({key,...state,limits:ownerLimits}).replaceAll('<','\\u003c');
+        reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
+      }
+      if(req.method!=='POST'||!['/__studio/preview','/__studio/save',...logOps,...projectOps].includes(path)){
         reply(res,404,'text/plain','没有这个编辑入口。');return;
       }
-      if(req.headers.origin!==origin || req.headers['x-studio-key']!==key || req.headers['content-type']?.split(';')[0] !=='application/json'){
+      const upload=path==='/__studio/projects/upload';
+      if(req.headers.origin!==origin || req.headers['x-studio-key']!==key || req.headers['content-type']?.split(';')[0] !==(upload?'image/png':'application/json')){
         reply(res,403,'application/json',JSON.stringify({message:'请在当前编辑器窗口中保存。'}));return;
       }
+      if(upload){reply(res,200,'application/json',JSON.stringify({cover:images.stage(await coverBody(req))}));return;}
       const payload=await jsonBody(req);
+      if(projectOps.includes(path)){
+        const op=path.split('/').at(-1),send=data=>reply(res,200,'application/json',JSON.stringify(data));
+        if(op==='state'){send(await ownerState(root));return;}
+        if(op==='check'){send(await inspectPublicRepo(payload?.source,fetcher));return;}
+        if(op==='preview'){send(ownerPreview(payload?.record,payload?.locale==='en'?'en':'zh'));return;}
+        send(await saveOwner(root,payload?.draft,payload?.revision,images));return;
+      }
       if(logOps.includes(path)){
         const op=path.split('/').at(-1),send=data=>reply(res,200,'application/json',JSON.stringify(data));
         if(op==='state'){send(await logState(root));return;}

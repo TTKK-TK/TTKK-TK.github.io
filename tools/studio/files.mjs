@@ -41,11 +41,12 @@ async function reserve(root,name) {
 export async function writeSet(root,paths,name,expected,render) {
   const lock=await reserve(root,name);
   const staged=[], replaced=[];
-  let before;
+  let before,undoAttachment;
   try {
     before=await snapshotFiles(root,paths);
     if(expected!==before.revision) throw problem(409,'已有其他修改。请先重新读取，再保存你的文字。');
-    const content=render(before);
+    const rendered=await render(before);
+    const content=Array.isArray(rendered)?rendered:rendered.content;
     for(let i=0;i<paths.length;i++){
       const target=join(root,paths[i]);
       const temp=target+'.'+randomUUID()+'.tmp';
@@ -53,6 +54,7 @@ export async function writeSet(root,paths,name,expected,render) {
       await writeFile(temp,content[i],{flag:'wx'});
     }
     if((await snapshotFiles(root,paths)).revision!==expected)throw problem(409,'文件在保存期间发生变化，本次没有写入。');
+    if(rendered.install)undoAttachment=await rendered.install();
     for(let i=0;i<paths.length;i++){
       await rename(staged[i],join(root,paths[i]));
       replaced.push(i);
@@ -60,6 +62,7 @@ export async function writeSet(root,paths,name,expected,render) {
     return (await snapshotFiles(root,paths)).revision;
   }catch(error){
     for(const i of replaced.reverse()) await writeFile(join(root,paths[i]),before.bytes[i]);
+    if(undoAttachment)await undoAttachment();
     throw error;
   }finally{
     await Promise.all(staged.map(file=>rm(file,{force:true})));
