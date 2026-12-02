@@ -15,6 +15,8 @@ The **Verify and release the portable personal site** workflow has two entry poi
 
 The public assets are `TTKK-Site-Demo-windows-x64.zip`, `TTKK-Site-Demo-linux-x64.zip`, `TTKK-Site-Demo-macos-arm64.zip` and `SHA256SUMS`. Unzip one archive into a fresh folder before running the platform launcher. Browser tests on GitHub-hosted runners do not establish code signing, notarization or compatibility with every workstation.
 
+If GitHub denies the final publication permission after the four upload checks have passed, the Maintainer page printed in the job opens the exact draft by its temporary web URL. A maintainer can confirm the four asset hashes and the existing tag, choose the **None** release label, and publish that draft. The Actions job stays failed if it did not perform the final publication.
+
 ## Reproduce the native test locally
 
 ```sh

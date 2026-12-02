@@ -160,17 +160,15 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
     // The POST reply contains the authoritative release ID. Do not try to rediscover a new
     // draft immediately via the eventually consistent listing or derive its ID from a web URL.
     release = JSON.parse(gh('api','--method','POST',collection,'-f','tag_name='+tag,
-      '-f','target_commitish='+toolsCommit,'-f','name=TTKK-TK personal site '+tag,
+      '-f','name=TTKK-TK personal site '+tag,
       '-f','body='+notes,'-F','draft=true','-f','make_latest=false'));
   }
   assert.ok(Number.isSafeInteger(release.id) && release.id > 0,'A GitHub release ID is required');
   const get = () => JSON.parse(gh('api',collection+'/'+release.id+'?readback='+Date.now()));
   assert.ok(release.body?.includes(sourceMarker),'An existing release is for a different tool, site or tag object.');
-  if (release.tag_name !== tag) {
-    assert.ok(release.draft && /^untagged-[a-z0-9-]+$/i.test(release.tag_name) &&
-      release.name === 'TTKK-TK personal site '+tag,'Unexpected tag on the matching GitHub draft');
-  }
+  assert.equal(release.tag_name,tag,'The draft must already refer to the verified tag');
   console.log('Verified GitHub release ID '+release.id+' for '+tag);
+  console.log('Maintainer page: '+release.html_url);
   function verifyAssets(current,complete) {
     const seen = new Set();
     for (const asset of current.assets) {
@@ -213,8 +211,10 @@ async function publish(dir,proofDir,tag,object,commit,toolsCommit) {
   }
   verifyAssets(current,true);
   checkRemoteTag(tag,object,toolsCommit);
+  // The tag and its commit were independently verified. Supplying these fields
+  // on PATCH can make GitHub require workflow/ref modification permissions.
   const published = JSON.parse(gh('api','--method','PATCH',collection+'/'+release.id,
-    '-f','tag_name='+tag,'-f','target_commitish='+toolsCommit,'-F','draft=false','-f','make_latest=false'));
+    '-F','draft=false','-f','make_latest=false'));
   assert.equal(published.tag_name,tag); assert.equal(published.draft,false); verifyAssets(published,true);
   console.log(published.html_url);
 }
