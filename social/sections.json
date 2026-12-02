@@ -1,0 +1,37 @@
+{
+  "lab": {
+    "path": "/lab/", "art": "Six original experiment covers",
+    "zh": ["互动实验室", "地形、声音与时间", "沿水路走一遍，听一张山脊谱，再读两只时钟。六件原创小实验都能在浏览器里操作。", "六幅实际作品图，分别是落雨、等高线、山脊谱、路由、网络音频和时钟。"],
+    "en": ["Interactive lab", "Terrain, sound and time", "Follow water downhill, play a ridge as music and compare two clocks in six hands-on browser experiments.", "Six actual covers show drainage, contours, the ridge score, routing, packet audio and clocks."]
+  },
+  "atlas": {
+    "path": "/atlas/", "art": "atlas/default-map.svg and atlas/default.json",
+    "zh": ["地形采样卡", "同一格，三种读法", "第 35 列、第 26 行的相对高度为 95.87/100。沿水路找出口，找到它的色带，再听它落在哪个音。", "原始等高线图上标有横向采样线、当前格及其排水路径，所选格的音高为 C6。"],
+    "en": ["Terrain sample card", "One cell, three readings", "Column 35, row 26 sits at 95.87 out of 100. Follow its drainage path, find its print band and hear its note.", "The actual contour map marks the transect, selected cell and drainage path. The selected note is C6."]
+  },
+  "show": {
+    "path": "/show/", "art": "BasinSketch, ToneWeft and SlotMosaic product covers",
+    "zh": ["我的展示清单", "让作品按顺序出场", "选择作品、调整顺序，再把清单带走。二维码打开公开展示，单文件 HTML 内嵌所选作品的缩略图。", "三张真实项目缩略图呈现地形、频谱与课表，是可以放进展示清单的一组作品。"],
+    "en": ["Project showcase", "Choose the running order", "Choose projects, set the order and take the list with you. A QR code opens the public show. The downloadable HTML embeds its thumbnails.", "Three actual project covers feature a terrain model, a spectrogram and a timetable."]
+  },
+  "code": {
+    "path": "/code/", "art": "data/source-walk.mjs and pinned routes/model.mjs excerpt",
+    "zh": ["读一段源码", "同样短的两条路", "五种语言的五个实现都附固定版本和对应测试。路由样例把另一条同长路径的前驱也记录下来。", "固定提交中的 JavaScript 源码摘录，着色一行保留第二个同长前驱。"],
+    "en": ["Inside the code", "Two equally short routes", "Explore five implementation choices with their pinned source and tests. The routing example records both predecessors when path costs tie.", "JavaScript excerpt at a fixed revision, highlighting the line that retains another equal-cost predecessor."]
+  },
+  "brief": {
+    "path": "/brief/", "art": "Original bilingual print layout with three actual project images",
+    "zh": ["作品一页纸", "从一张纸开始", "三个可重做的小例子放在一页：改水路、去尖响、修课表。可打印，也可下载对应语言的单页 PDF。", "真实单页作品介绍，纸面上有地形、音频和课表三个样例。"],
+    "en": ["One-page portfolio", "Three cases on one sheet", "Reroute water, remove a whistle and repair a timetable. Print the three cases or download the one-page PDF.", "Original one-page project sheet with the terrain, audio and timetable case studies."]
+  },
+  "bench": {
+    "path": "/bench/", "art": "Actual 5 × 5 default drainage fixture and independent reference",
+    "zh": ["亲手复算", "这片洼地要填多高？", "默认 5×5 高程样例的中央格从 0 填到 4。可改输入，比较原工具与另一种算法，再导出结果。", "默认 25 格原始高程。中央格高程为 0，溢水高度由产品算法及独立参照共同算得 4。"],
+    "en": ["Reproduction bench", "How high does the basin fill?", "In the default 5×5 terrain, the center fills from 0 to 4. Change an input, compare two calculations and export the results.", "Actual 25-cell input elevation grid, with its central zero highlighted. The product and reference both give a spill level of four."]
+  },
+  "studio": {
+    "path": "/download/studio/", "art": "Original site terrain and SHA-256 bytes from published release records",
+    "zh": ["整站离线演示版", "把个人网站带走", "下载 Windows、Linux 或 macOS 版本，在本机打开个人网站和八个项目工具。下载页可以核对 ZIP 的 SHA-256。", "真实首页地形与三份发行包的 SHA-256 摘要图，分别标有 Windows、Linux 和 macOS。"],
+    "en": ["Offline site edition", "Take the portfolio with you", "Download the site and eight tools for Windows, Linux or macOS. Verify the ZIP locally against its published SHA-256.", "Original homepage terrain above three visual SHA-256 fingerprints for the Windows, Linux and macOS archives."]
+  }
+}

@@ -147,6 +147,41 @@ class PreviewTests(unittest.TestCase):
                 sha256((ROOT / path).read_bytes()).hexdigest(), fingerprint
             )
 
+    def test_seven_section_pairs_are_static_and_have_their_own_jpegs(self):
+        catalog = json.loads((DIR / "sections.json").read_text(encoding="utf8"))
+        manifest = json.loads((DIR / "section-renders.json").read_text(encoding="utf8"))
+        records = {item["file"]: item for item in manifest["files"]}
+        self.assertEqual(len(catalog), 7)
+        self.assertEqual(len(records), 14)
+        self.assertEqual(len({item["sha256"] for item in records.values()}), 14)
+        for key, section in catalog.items():
+            for lang in ("zh", "en"):
+                with self.subTest(key=key, lang=lang):
+                    path = section["path"] + ("en/" if lang == "en" else "")
+                    html = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf8")
+                    doc = Document(html)
+                    title, _, description, alt = section[lang]
+                    name = key + "-" + lang + ".jpg"
+                    picture = ORIGIN + "/social/cards/" + name
+                    self.assertEqual(doc.canonical, ORIGIN + path)
+                    self.assertEqual(doc.meta["og:url"], doc.canonical)
+                    self.assertEqual(doc.meta["og:type"], "website")
+                    self.assertEqual(doc.meta["og:locale"], "en_US" if lang == "en" else "zh_CN")
+                    self.assertEqual(doc.meta["twitter:card"], "summary_large_image")
+                    for tag in ["og:", "twitter:"]:
+                        self.assertEqual(doc.meta[tag+"title"], title + " · TTKK-TK")
+                        self.assertEqual(doc.meta[tag+"description"], description)
+                        self.assertEqual(doc.meta[tag+"image:alt"], alt)
+                        self.assertEqual(doc.meta[tag+"image"], picture)
+                    self.assertEqual(bool(re.search(r"[\u3400-\u9fff]", alt)), lang == "zh")
+                    self.assertNotIn("/social/cards/", html.split("</head>", 1)[1])
+                    self.assertNotRegex(html, r'<link[^>]+href=["\'][^"\']*/social/cards/')
+                    data = (DIR / "cards" / name).read_bytes()
+                    self.assertEqual(jpeg_size(data), (1200, 630))
+                    self.assertEqual(len(data), records[name]["bytes"])
+                    self.assertEqual(sha256(data).hexdigest(), records[name]["sha256"])
+                    self.assertLess(len(data), 150_000)
+
 
 if __name__ == "__main__":
     unittest.main()

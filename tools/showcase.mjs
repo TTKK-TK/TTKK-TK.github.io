@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 import {projects} from '../data/projects.mjs';
 import {ownerProjectViews} from './owner-projects.mjs';
 import {labs} from '../data/personal-pages.mjs';
@@ -28,7 +29,7 @@ export function renderShowcase(lang,ownerRecords){
   const defaults=['field','routes','slotmosaic'];
   const plain=defaults.map(id=>{const record=records.find(r=>r.id===id);return `<li><a href="${record.link}">${html(record.name)}</a> · ${html(record.text)}</li>`}).join('');
   const payload=JSON.stringify({labels:t,records,defaults}).replaceAll('<','\\u003c');
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8">${socialHeadFor('/show/', lang)}<meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${site}/show/${en?'en/':''}"><link rel="alternate" hreflang="zh-CN" href="${site}/show/"><link rel="alternate" hreflang="en" href="${site}/show/en/">
   <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/show/show.css"></head><body>
   <a href="#main" class="skip">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="${home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${home}">${t.home}</a><a class="language" id="other" hreflang="${en?'zh-CN':'en'}" href="${en?'/show/':'/show/en/'}">${t.other}</a></nav></div></header>

@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { specimen, initial, links } from '../atlas/model.mjs';
 import { mapSVG, cardSVG } from '../atlas/card.mjs';
@@ -16,7 +17,7 @@ export function renderAtlas(locale) {
   const options = Object.entries(t.lines)
     .map(([key, name]) => `<option value="${key}">${name}</option>`)
     .join('');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.page} · TTKK-TK</title>
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/atlas/', locale)}<meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.page} · TTKK-TK</title>
     <meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${site}/atlas/${s}"><link rel="alternate" hreflang="zh-CN" href="${site}/atlas/"><link rel="alternate" hreflang="en" href="${site}/atlas/en/"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/atlas/atlas.css"></head>
     <body><a href="#main" class="skip">${en ? 'Skip to the sample' : '跳到样点'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${s}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/lab/${s}">${t.lab}</a><a id="lang" class="language" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/atlas/' : '/atlas/en/'}">${t.other}</a></nav></div></header>
     <main class="shell atlas" id="main"><div class="heading"><h1>${t.page}<span>.</span></h1><p>${t.intro}</p></div>

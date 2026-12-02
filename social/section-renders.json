@@ -1,0 +1,104 @@
+{
+  "width": 1200,
+  "height": 630,
+  "files": [
+    {
+      "file": "lab-zh.jpg",
+      "locale": "zh",
+      "path": "/lab/",
+      "bytes": 82970,
+      "sha256": "35d3903af2598745e418dfa7db536f302ea8c6c886d6cd032eaf80f95c3cdaf0"
+    },
+    {
+      "file": "lab-en.jpg",
+      "locale": "en",
+      "path": "/lab/en/",
+      "bytes": 83221,
+      "sha256": "75d16cf1866912482077023f6225d2363dbeb849fd4d2b7d684b54100077efd5"
+    },
+    {
+      "file": "atlas-zh.jpg",
+      "locale": "zh",
+      "path": "/atlas/",
+      "bytes": 70614,
+      "sha256": "ab31209b4689a74567a7a66e14ed81518005c4559d0a9df0395a9c04a6c99720"
+    },
+    {
+      "file": "atlas-en.jpg",
+      "locale": "en",
+      "path": "/atlas/en/",
+      "bytes": 74580,
+      "sha256": "359ae87d4075c8b7e876c38ae8816aa6758190b63e5c4eb381ef1cbf4cc11c87"
+    },
+    {
+      "file": "show-zh.jpg",
+      "locale": "zh",
+      "path": "/show/",
+      "bytes": 89977,
+      "sha256": "283b4944d45401a41002f8ec45c9d627fac6c383c4d4f772fe92ff47a1dfc705"
+    },
+    {
+      "file": "show-en.jpg",
+      "locale": "en",
+      "path": "/show/en/",
+      "bytes": 89780,
+      "sha256": "b911a9c475d42761dd811f42de881b48bedb67413aabcf1ac7aa54a36e0a648d"
+    },
+    {
+      "file": "code-zh.jpg",
+      "locale": "zh",
+      "path": "/code/",
+      "bytes": 69495,
+      "sha256": "5e2e62c47b11bc6a7fe89046817e18b66b687e2d1ebc87145f0fe35dfc190082"
+    },
+    {
+      "file": "code-en.jpg",
+      "locale": "en",
+      "path": "/code/en/",
+      "bytes": 70959,
+      "sha256": "9551d11f6cbfb7768aa35f0f553f62df7c32096dce049a9625021539c95813ad"
+    },
+    {
+      "file": "brief-zh.jpg",
+      "locale": "zh",
+      "path": "/brief/",
+      "bytes": 80837,
+      "sha256": "48a24e7733d547ba0130da4b524a58cd171382eceea6f40550d7f96bb8562f65"
+    },
+    {
+      "file": "brief-en.jpg",
+      "locale": "en",
+      "path": "/brief/en/",
+      "bytes": 91100,
+      "sha256": "68c8c66f9ac33e60f6a1120ae7ff9e03aca5ea386b96f81e49e7c22b502c7efd"
+    },
+    {
+      "file": "bench-zh.jpg",
+      "locale": "zh",
+      "path": "/bench/",
+      "bytes": 45062,
+      "sha256": "cc4435e59120c8f5dd4c1bc67386561bc83c1357d900706f4d5606ec9ffef765"
+    },
+    {
+      "file": "bench-en.jpg",
+      "locale": "en",
+      "path": "/bench/en/",
+      "bytes": 52701,
+      "sha256": "61e07dcb750f3c965805ce5e7fffd3656a41fcf582ba40bb9a20f13ee962fbdf"
+    },
+    {
+      "file": "studio-zh.jpg",
+      "locale": "zh",
+      "path": "/download/studio/",
+      "bytes": 87846,
+      "sha256": "5800ac6a17c353c4e4037069765d57e758333793a82645a18edac23eb78690c6"
+    },
+    {
+      "file": "studio-en.jpg",
+      "locale": "en",
+      "path": "/download/studio/en/",
+      "bytes": 85630,
+      "sha256": "e86c826455a6c88e6358ca2f0e41deb1e1e2f5706affd440c9571bf73c21e8d7"
+    }
+  ]
+}

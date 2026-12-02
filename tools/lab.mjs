@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 import { labs } from '../data/personal-pages.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
@@ -71,7 +72,7 @@ export function renderLab(lang) {
           .join('\n')}</div></section>`
     )
     .join('\n');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · TTKK-TK</title>
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/lab/', lang)}<meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · TTKK-TK</title>
     <meta name="description" content="${en ? 'Six browser experiments in terrain, sound, printmaking and networks.' : '六个可以在浏览器里操作的实验，关于地形、声音、版画与网络。'}"><link rel="canonical" href="${origin}/lab/${suffix}"><link rel="alternate" hreflang="zh-CN" href="${origin}/lab/"><link rel="alternate" hreflang="en" href="${origin}/lab/en/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/lab/lab.css"></head>
     <body><a class="skip" href="#main">${en ? 'Skip to experiments' : '跳到实验'}</a><header class="mast"><div class="shell bar"><a class="brand" href="${home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${home}">${en ? 'Homepage' : '个人主页'}</a><a class="language" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/lab/' : '/lab/en/'}">${en ? '中文' : 'English'}</a></nav></div></header>
     <main class="shell lab-hub" id="main"><div class="lab-intro"><h1>${title}<span>.</span></h1><p>${en ? 'Each experiment opens with a sample you can change, replay or take apart.' : '每个实验都有一个能改的样例。可以从下面给出的条件开始，也可以自己试。'}</p></div>${cards}

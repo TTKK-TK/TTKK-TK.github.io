@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 const origin = 'https://ttkk-tk.github.io';
 const github = 'https://github.com/TTKK-TK/TTKK-TK.github.io';
 const platforms = [
@@ -85,7 +86,7 @@ export function renderStudioDownload(locale, release) {
       return `<article id="${id}"><h2>${name}</h2><p class="size">${(f.bytes / 1e6).toFixed(2)} MB</p><a class="primary" href="${base}TTKK-Site-Demo-${id}.zip">${t.download}</a><p>${t.launch} <code>${program}</code></p><details><summary>${t.checksum}</summary><p>${f.bytes.toLocaleString(en ? 'en-US' : 'zh-CN')} bytes</p><code class="hash">${f.sha256}</code></details></article>`;
     })
     .join('\n');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/download/studio/', locale)}<meta name="viewport" content="width=device-width,initial-scale=1">
     <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="${origin}/download/studio/${suffix}"><link rel="alternate" hreflang="zh-CN" href="${origin}/download/studio/"><link rel="alternate" hreflang="en" href="${origin}/download/studio/en/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/download/studio/studio.css"></head>
     <body><a href="#main" class="skip">${en ? 'Skip to downloads' : '跳到下载'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${suffix}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/${suffix}">${t.home}</a><a class="language" href="${en ? '/download/studio/' : '/download/studio/en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.other}</a></nav></div></header>
     <main id="main" class="shell release"><div class="release-head"><p class="release-id">v${release.version} · <time datetime="${release.date}">${release.date}</time></p><h1>${t.title}<span>.</span></h1><p>${t.intro}</p></div>

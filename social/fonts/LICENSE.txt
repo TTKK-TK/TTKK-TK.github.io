@@ -1,4 +1,4 @@
-Field Specimen SC is a renamed subset of Noto Sans SC Bold 2.002. Copyright 2014–2020 Adobe (http://www.adobe.com/).
+Field Specimen SC and Portfolio Specimen SC are renamed subsets of Noto Sans SC Bold 2.002. Copyright 2014–2020 Adobe (http://www.adobe.com/).
 Field Specimen Latin is a renamed subset of Bricolage Grotesque. Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

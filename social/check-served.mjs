@@ -4,9 +4,13 @@ import { once } from "node:events";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-const records = JSON.parse(
+const notes = JSON.parse(
   await readFile(new URL("./renders.json", import.meta.url)),
 ).files;
+const sections = JSON.parse(
+  await readFile(new URL("./section-renders.json", import.meta.url)),
+).files;
+const records = [...notes, ...sections];
 const custom = process.argv[2];
 const app = custom
   ? null
@@ -28,7 +32,8 @@ try {
     ).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
   for (const rec of records) {
     const slug = rec.file.slice(0, -7),
-      path = "/notes/" + (rec.locale === "en" ? "en/" : "") + slug + "/";
+      path =
+        rec.path || "/notes/" + (rec.locale === "en" ? "en/" : "") + slug + "/";
     const response = await fetch(new URL(path, base));
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -51,7 +56,9 @@ try {
     );
   }
   console.log(
-    "Verified sixteen raw crawler responses and sixteen first-party JPEG responses.",
+    "Verified " +
+      records.length +
+      " static HTML pages and their first-party JPEG responses.",
   );
 } finally {
   if (app && app.exitCode === null) {

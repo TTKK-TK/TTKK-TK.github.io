@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { renderSocialHead } from "./meta.mjs";
+import { socialHeadFor } from "./sections.mjs";
 const catalog = JSON.parse(
   await readFile(new URL("./catalog.json", import.meta.url)),
 );
@@ -37,4 +38,25 @@ for (const [slug, record] of Object.entries(catalog))
       if (next !== html) throw Error("Regenerate social head: " + path);
     } else if (next !== html) await writeFile(target, next);
   }
-console.log("Verified 16 localised static share heads.");
+// The bench is authored as static HTML. The other six section templates call
+// socialHeadFor directly, including when the local editor regenerates a page.
+for (const lang of ["zh", "en"]) {
+  const target = new URL(
+    "../bench/" + (lang === "en" ? "en/" : "") + "index.html",
+    import.meta.url,
+  );
+  const current = await readFile(target, "utf8");
+  const block =
+    "<!-- bench share preview -->\n" +
+    socialHeadFor("/bench/", lang) +
+    "\n<!-- end bench share preview -->\n";
+  const next = current.replace(
+    /(?:<!-- bench share preview -->[\s\S]*?<!-- end bench share preview -->\n)?<\/head>/,
+    block + "</head>",
+  );
+  if (!next.includes(block)) throw Error("Missing bench head.");
+  if (check && next !== current)
+    throw Error("Regenerate the bench share preview.");
+  if (!check && next !== current) await writeFile(target, next);
+}
+console.log("Verified 16 note heads and both static bench heads.");

@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/TTKK-TK/TTKK-TK.github.io/blob/fa2579ad72eed6c08ec01ab86d36fc5225445eb2/data/personal-release.json",
+  "version": "1.0.0",
+  "files": [
+    {"platform":"windows-x64","sha256":"5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"},
+    {"platform":"linux-x64","sha256":"465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"},
+    {"platform":"macos-arm64","sha256":"d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"}
+  ]
+}

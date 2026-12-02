@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 import { projects } from '../data/projects.mjs';
 import { notes } from '../data/personal-pages.mjs';
 
@@ -69,7 +70,7 @@ export function renderBrief(locale) {
         `<li><a href="${origin}/${p.repo}/${p.path}"><b>${p.repo}</b> <span>${p[locale].title}</span></a></li>`
     )
     .join('\n');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/brief/', locale)}<meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${t.heading} · TTKK-TK</title><meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${origin}${page}">
   <link rel="alternate" hreflang="zh-CN" href="${origin}/brief/"><link rel="alternate" hreflang="en" href="${origin}/brief/en/">
   <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/brief/brief.css"></head><body>

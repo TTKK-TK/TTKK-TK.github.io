@@ -51,3 +51,20 @@ const html = renderSocialHead({
 ```
 
 Insert the returned markup into the static head at build time. The function escapes supplied text, makes canonical site addresses absolute and emits Open Graph, locale and Twitter large-image fields.
+
+## Seven site sections
+
+The lab, terrain sample card, showcase, code walkthrough, one-page portfolio, reproduction bench and offline download page each have a Chinese and an English JPEG. Six page generators call `socialHeadFor(path, lang)` directly. The two hand-authored bench pages use `node social/build-head.mjs`. Ordinary page images and the Pocket cache use their own assets.
+
+The lab and showcase use the original covers. Atlas uses its actual default SVG and coordinates. The brief reproduces the committed one-page PDF in each language. The code card reads the pinned JavaScript excerpt and highlights its equal-cost predecessor. The bench draws all 25 actual input elevations and checks the center against both algorithms. The download card shows the first eight hexadecimal digits of each archive digest and a color bar for each byte. Its three [v1.0.0 fingerprints](https://github.com/TTKK-TK/TTKK-TK.github.io/blob/fa2579ad72eed6c08ec01ab86d36fc5225445eb2/data/personal-release.json) are labelled on the image.
+
+```sh
+node social/render-sections.mjs
+node social/build-head.mjs
+node tools/build.mjs
+python social/test_preview.py
+node --test social/sections.test.mjs
+node social/check-served.mjs
+```
+
+The section renderer uses Playwright Chromium, Pillow and pypdfium2. Set `BROWSER_BIN`, `PLAYWRIGHT_MODULE` or `PYTHON` to use a particular local installation. Rendering is offline. Run `node social/render-sections.mjs --check` in the same rendering environment for a byte comparison. [The manifest](section-renders.json) records the route, language, size and SHA-256 of every JPEG. The new CJK build font is an OFL-licensed subset of Noto Sans SC, with a separate family name. Rebuild it with `python social/fonts/subset.py --sections-only --cjk /path/to/NotoSansSC-Bold.otf` when its character inventory changes.

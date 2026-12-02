@@ -1,3 +1,4 @@
+import { socialHeadFor } from '../social/sections.mjs';
 import { readFileSync } from 'node:fs';
 import { sourceWalk } from '../data/source-walk.mjs';
 
@@ -67,7 +68,7 @@ export function renderSourceWalk(lang) {
     <div class="source-links"><a href="${site}${demo}">${t.demo}</a><a href="https://github.com/TTKK-TK/${item.repo}/commit/${item.revision}">${t.revision} <code>${item.revision.slice(0, 7)}</code></a></div></div></details>`;
     })
     .join('\n');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}">
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/code/', lang)}<meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}">
     <link rel="icon" href="/mark.svg"><link rel="canonical" href="${site}/code/${en ? 'en/' : ''}"><link rel="alternate" hreflang="zh-CN" href="${site}/code/"><link rel="alternate" hreflang="en" href="${site}/code/en/">
     <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/code/code.css"></head><body><a class="skip" href="#cases">${t.skip}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${en ? 'en/' : ''}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/${en ? 'en/' : ''}">${t.home}</a><a class="language" id="other" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/code/' : '/code/en/'}">${t.other}</a></nav></div></header>
     <main class="shell codebook"><h1>${t.title}<span>.</span></h1><p class="lede">${t.intro}</p>

@@ -56,8 +56,14 @@ def main():
         type=Path,
         help="Noto Sans SC Bold, Adobe/Google version 2.002 (OpenType)",
     )
+    parser.add_argument("--sections-only", action="store_true", help="Build the separate section-card CJK subset")
     args = parser.parse_args()
     chars = "".join(chr(c) for c in range(32, 127)) + "−→×·°"
+    if args.sections_only:
+        for path in [ROOT / "social/sections.json", ROOT / "social/render-sections.mjs"]:
+            chars += path.read_text(encoding="utf8")
+        prepare(args.cjk, DEST / "section-sc.otf", "Portfolio Specimen SC", chars)
+        return
     for path in [ROOT / "social/catalog.json", ROOT / "social/render.py"]:
         chars += path.read_text(encoding="utf8")
     prepare(args.cjk, DEST / "specimen-sc.otf", "Field Specimen SC", chars)
