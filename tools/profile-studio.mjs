@@ -5,9 +5,9 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {fieldLimits,validateProfile} from './profile.mjs';
-import {renderPersonal} from './personal.mjs';
+import {renderPersonal,featuredCatalog,resolveFeatured,renderFeatured} from './personal.mjs';
 import {serveSite} from './serve.mjs';
-import {saveProfile,snapshot} from './studio/files.mjs';
+import {saveProfile,snapshot,featuredState,saveFeatured,currentOwners} from './studio/files.mjs';
 import {logLimits,logState,applyDraft,saveLog} from './studio/log-files.mjs';
 import {proofStore} from './studio/proofs.mjs';
 import {renderLogbook} from './logbook.mjs';
@@ -19,6 +19,7 @@ const resources={
   '/__studio/app.mjs':['app.mjs','text/javascript'],
   '/__studio/log.mjs':['log.mjs','text/javascript'],
   '/__studio/projects.mjs':['projects.mjs','text/javascript'],
+  '/__studio/featured.mjs':['featured.mjs','text/javascript'],
   '/__studio/style.css':['style.css','text/css'],
 };
 const maxBytes=64000;
@@ -46,7 +47,8 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
   const proofs=proofStore(root,fetcher);
   const logOps=['state','inspect-local','inspect-public','list','preview','save'].map(s=>'/__studio/log/'+s);
   const images=covers(root),projectOps=['state','check','upload','preview','save'].map(s=>'/__studio/projects/'+s);
-  const generated=new Map(['/log/','/log/en/','/work/','/en/work/','/find/','/find/en/','/show/','/show/en/'].map(p=>[p,p.slice(1)+'index.html']));
+  const featureOps=['state','preview','save'].map(op=>'/__studio/featured/'+op);
+  const generated=new Map(['/','/en/','/log/','/log/en/','/work/','/en/work/','/find/','/find/en/','/show/','/show/en/'].map(p=>[p,p.slice(1)+'index.html']));
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     const origin='http://'+host;
@@ -87,7 +89,12 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
         const value=JSON.stringify({key,...state,limits:ownerLimits}).replaceAll('<','\\u003c');
         reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
       }
-      if(req.method!=='POST'||!['/__studio/preview','/__studio/save',...logOps,...projectOps].includes(path)){
+      if(req.method==='GET'&&path==='/__studio/featured/'){
+        const state=await featuredState(root),template=await readFile(new URL('./studio/featured.html',import.meta.url),'utf8');
+        const value=JSON.stringify({key,...state}).replaceAll('<','\\u003c');
+        reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
+      }
+      if(req.method!=='POST'||!['/__studio/preview','/__studio/save',...logOps,...projectOps,...featureOps].includes(path)){
         reply(res,404,'text/plain','没有这个编辑入口。');return;
       }
       const upload=path==='/__studio/projects/upload';
@@ -96,6 +103,16 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
       }
       if(upload){reply(res,200,'application/json',JSON.stringify({cover:images.stage(await coverBody(req))}));return;}
       const payload=await jsonBody(req);
+      if(featureOps.includes(path)){
+        const op=path.split('/').at(-1),send=data=>reply(res,200,'application/json',JSON.stringify(data));
+        if(op==='state'){send(await featuredState(root));return;}
+        if(op==='save'){send(await saveFeatured(root,payload?.ids,payload?.revision));return;}
+        const records=await currentOwners(root),lang=payload?.locale==='en'?'en':'zh';
+        const chosen=resolveFeatured(payload?.ids,featuredCatalog(records),{strict:true}).ids;
+        const base=origin+(lang==='en'?'/en/':'/');
+        const html='<!doctype html><html lang="'+(lang==='en'?'en':'zh-CN')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+base+'"><link rel="stylesheet" href="/personal.css"><title>首页精选预览</title></head><body><main class="shell work"><div class="cards">'+renderFeatured(lang,chosen,records)+'</div></main></body></html>';
+        reply(res,200,'text/html',html);return;
+      }
       if(projectOps.includes(path)){
         const op=path.split('/').at(-1),send=data=>reply(res,200,'application/json',JSON.stringify(data));
         if(op==='state'){send(await ownerState(root));return;}
@@ -120,7 +137,9 @@ export function createStudio(root=checkout,{fetcher=globalThis.fetch}={}) {
       if(path==='/__studio/preview'){
         const locale=payload.locale==='en'?'en':'zh';
         const base=origin+(locale==='en'?'/en/':'/');
-        const html=renderPersonal(locale,profile).replace('<head>','<head><base href="'+base+'">');
+        const [disk,records]=await Promise.all([snapshot(root),currentOwners(root)]);
+        const saved=JSON.parse(disk.bytes[0]);
+        const html=renderPersonal(locale,{...profile,featured:saved.featured},records).replace('<head>','<head><base href="'+base+'">');
         reply(res,200,'text/html',html);return;
       }
       const revision=await saveProfile(root,profile,payload.revision);

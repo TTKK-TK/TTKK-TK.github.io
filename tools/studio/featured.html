@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页精选 · 本机网站编辑器</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/__studio/style.css"></head>
+<body><header class="mast"><div class="shell bar"><span class="brand"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</span><a href="/#projects" target="_blank" rel="noopener">打开已保存的首页</a></div></header>
+<main class="shell studio"><nav class="workspace-tabs" aria-label="本机编辑器"><a href="/__studio/">个人介绍</a><a href="/__studio/log/">写制作日志</a><a href="/__studio/projects/">添加自己的项目</a><a href="/__studio/featured/" aria-current="page">首页精选</a></nav>
+<div class="intro"><h1>首页精选<span>.</span></h1><p>选一至三件作品，按希望访客看到的顺序排列。中英文首页共用同一份顺序。</p></div>
+<div class="desk"><section><h2>展示顺序</h2><ol id="chosen" class="feature-list"></ol>
+<label for="candidate">可选作品</label><select id="candidate"></select> <button class="studio-quiet" type="button" id="add">加入精选</button>
+<p class="hint">要选新作品，先到“添加自己的项目”保存。满三件时，移除一件就能换入其他作品。</p>
+<div class="controls"><button id="save" class="primary" type="button">保存到本机</button><button id="restore" type="button">恢复原三件</button></div>
+<p role="status" id="status"></p><section id="conflict" class="conflict" hidden><h2>已有其他修改</h2><p id="disk"></p><button id="rebase" type="button">保留草稿，按最新目录预览</button> <button id="use-disk" type="button">采用磁盘上的顺序</button></section></section>
+<section class="feature-preview"><h2>首页作品预览</h2><label>预览语言 <select id="language"><option value="zh">中文</option><option value="en">English</option></select></label>
+<iframe id="preview" sandbox="allow-same-origin" title="当前顺序的首页作品卡"></iframe></section></div></main>
+<script id="config" type="application/json">__CONFIG__</script><script type="module" src="/__studio/featured.mjs"></script></body></html>

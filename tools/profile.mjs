@@ -19,7 +19,8 @@ export function validateProfile(source) {
   return result;
 }
 export function loadProfile(file = profileFile) {
-  return validateProfile(JSON.parse(readFileSync(file, 'utf8')));
+  const saved=JSON.parse(readFileSync(file,'utf8'));
+  return {...validateProfile(saved),...(Object.hasOwn(saved,'featured')?{featured:saved.featured}:{})};
 }
 export function htmlProfile(data, locale) {
   return Object.fromEntries(

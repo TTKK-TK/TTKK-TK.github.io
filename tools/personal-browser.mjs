@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { projects } from '../data/projects.mjs';
+import { loadOwnerProjects, ownerProjectViews } from './owner-projects.mjs';
+import { loadProfile } from './profile.mjs';
+import { featuredCatalog,resolveFeatured } from './personal.mjs';
 
 const live = 'https://ttkk-tk.github.io';
 const owner = 'https://github.com/TTKK-TK';
 
-async function checkHome(page, base, path, language) {
+async function checkHome(page, base, path, language, ids, records) {
   const home = new URL(path, base).href;
   await page.goto(home);
   assert.equal(await page.locator('html').getAttribute('lang'), language);
@@ -20,16 +23,24 @@ async function checkHome(page, base, path, language) {
   for (const localPath of [path + 'work/', '/tour/' + localeSuffix, '/checks/' + localeSuffix, '/download/studio/' + localeSuffix])
     assert.ok(hrefs.includes(new URL(localPath, base).href), home + ' missing ' + localPath);
   assert.ok(hrefs.includes(owner));
-  for (const repo of ['BasinSketch', 'ToneWeft', 'SlotMosaic']) {
-    const card = page.locator('#project-' + repo);
+  assert.deepEqual(await page.locator('#projects .work-card').evaluateAll(cards=>cards.map(card=>card.id)),ids.map(id=>'project-'+id));
+  const custom=new Map(ownerProjectViews(language==='en'?'en':'zh',records).map(p=>[p.id,p]));
+  for (const repo of ids) {
+    const card = page.locator('[id="project-'+repo+'"]');
     const image = card.locator('img');
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(image => image.decode());
     assert.ok((await image.getAttribute('alt')).trim(), repo + ' lacks image description');
     const model = projects.find(project => project.repo === repo);
     const links = await card.locator('a').evaluateAll(items => items.map(link => link.href));
-    assert.ok(links.includes(live + '/' + repo + '/' + model.path), repo + ' demo link');
-    assert.ok(links.includes(owner + '/' + repo + '/blob/' + model.revision + '/' + model.evidence), repo + ' source link');
+    if(model){
+      assert.ok(links.includes(live + '/' + repo + '/' + model.path), repo + ' demo link');
+      assert.ok(links.includes(owner + '/' + repo + '/blob/' + model.revision + '/' + model.evidence), repo + ' source link');
+    }else{
+      const p=custom.get(repo);
+      assert.equal(await card.locator('h3').innerText(),p.title);
+      assert.deepEqual(new Set(links),new Set([p.url,p.source,p.verification].filter(Boolean)));
+    }
   }
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 840 });
@@ -52,20 +63,22 @@ async function checkTerrain(page) {
   await page.waitForFunction(angle => document.querySelector('[data-terrain]').dataset.angle === angle, original);
 }
 
-export async function checkPersonal(page, base) {
-  await checkHome(page, base, '/', 'zh-CN');
+export async function checkPersonal(page, base,{profile=loadProfile(),records=loadOwnerProjects()}={}) {
+  const {ids}=resolveFeatured(profile.featured,featuredCatalog(records));
+  await checkHome(page, base, '/', 'zh-CN',ids,records);
   await checkTerrain(page);
   await page.locator('header a[hreflang="en"]').click();
   await page.waitForURL(new URL('/en/', base).href);
-  await checkHome(page, base, '/en/', 'en');
+  await checkHome(page, base, '/en/', 'en',ids,records);
 
   // Old project bookmarks either land on a featured card or on the full directory.
   for (const languagePath of ['/', '/en/']) {
-    for (const [name, expectedPath] of [['ToneWeft', languagePath], ['FolioDelta', languagePath + 'work/']]) {
+    const inGallery=projects.find(p=>!ids.includes(p.repo)).repo;
+    for (const [name, expectedPath] of [[ids[0],languagePath],[inGallery,languagePath+'work/']]) {
       const hash = '#project-' + name;
       await page.goto(new URL(languagePath + hash, base).href, { waitUntil: 'commit' });
       await page.waitForURL(new URL(expectedPath + hash, base).href);
-      assert.ok(await page.locator(hash).isVisible());
+      assert.ok(await page.locator('[id="'+hash.slice(1)+'"]').isVisible());
     }
     for (const hash of ['#projects', '#verification']) {
       await page.goto(new URL(languagePath + hash, base).href);

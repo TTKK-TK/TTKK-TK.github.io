@@ -1,10 +1,24 @@
 import { projects } from '../data/projects.mjs';
 import { field, labs, notes } from '../data/personal-pages.mjs';
 import { htmlProfile, loadProfile } from './profile.mjs';
+import { loadOwnerProjects,ownerProjectViews } from './owner-projects.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const profile = 'https://github.com/TTKK-TK';
-const featured = ['BasinSketch', 'ToneWeft', 'SlotMosaic'];
+export const defaultFeatured = Object.freeze(['BasinSketch', 'ToneWeft', 'SlotMosaic']);
+
+export function featuredCatalog(records){
+  return [...projects.map(p=>({id:p.repo,zh:p.repo+' · '+p.zh.title,en:p.repo+' · '+p.en.title})),
+    ...ownerProjectViews('zh',records).map((p,i)=>({id:p.id,zh:p.title,en:records[i].en.title}))];
+}
+export function resolveFeatured(saved,catalog,{strict=false}={}){
+  const known=new Set(catalog.map(p=>p.id));
+  const ids=Array.isArray(saved)?[...new Set(saved.filter(id=>known.has(id)))].slice(0,3):[];
+  const valid=Array.isArray(saved)&&ids.length>0&&ids.length===saved.length;
+  if(strict&&!valid)throw Object.assign(Error('请选择一至三件已保存的作品，每件只能出现一次。'),{status:400});
+  return {ids:ids.length?ids:[...defaultFeatured],recovered:saved!==undefined&&!valid};
+}
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const words = {
   zh: {
     lang: 'zh-CN',
@@ -84,7 +98,7 @@ const words = {
   },
 };
 
-function renderCard(repo, index, locale) {
+function renderOriginal(repo, index, locale) {
   const item = projects.find((project) => project.repo === repo);
   const t = words[locale];
   const prefix = locale === 'en' ? '../' : './';
@@ -97,7 +111,32 @@ function renderCard(repo, index, locale) {
     </div></article>`;
 }
 
-export function renderPersonal(locale, profileData = loadProfile()) {
+export function renderFeatured(locale,ids,records){
+  const en=locale==='en',prefix=en?'../':'./',t=words[locale];
+  const owners=new Map(ownerProjectViews(locale,records).map(p=>[p.id,p]));
+  return ids.map(id=>{
+    const index=defaultFeatured.indexOf(id);
+    if(index>=0)return renderOriginal(id,index,locale);
+    const built=projects.find(p=>p.repo===id),owner=owners.get(id);
+    const title=built?built.repo:owner.title,description=built?built[locale].desc:owner.desc;
+    const image=prefix+(built?'assets/'+built.image+'.jpg':owner.image.slice(1));
+    const alt=built?built[locale].alt:owner.imageAlt,category=built?built[locale].title:owner.tech||(en?'Personal project':'个人项目');
+    const url=built?origin+'/'+built.repo+'/'+built.path:owner.url;
+    const links=new Map();
+    links.set(url,built||owner.demo?t.demos:(en?'Source repository':'源码仓库'));
+    if(built)links.set(profile+'/'+id+'/blob/'+built.revision+'/'+built.evidence,t.details);
+    else{
+      if(owner.demo&&owner.source!==url)links.set(owner.source,en?'Source repository':'源码仓库');
+      if(owner.verification&&!links.has(owner.verification))links.set(owner.verification,en?'Verification':'验证资料');
+    }
+    return `<article class="work-card" id="project-${esc(id)}" style="overflow-wrap:anywhere">
+    <a class="project-image" href="${esc(url)}" aria-label="${esc(links.get(url)+' · '+title)}"><img width="760" height="440" loading="lazy" src="${esc(image)}" alt="${esc(alt)}"></a>
+    <div class="card-copy"><span class="category">${esc(category)}</span><h3><a href="${esc(url)}">${esc(title)}</a></h3><p>${esc(description)}</p>
+      <div class="card-links">${[...links].map(([href,label])=>'<a href="'+esc(href)+'">'+esc(label)+'</a>').join('')}</div></div></article>`;
+  }).join('\n');
+}
+export function renderPersonal(locale, profileData = loadProfile(), ownerRecords = loadOwnerProjects()) {
+  const {ids}=resolveFeatured(profileData.featured,featuredCatalog(ownerRecords));
   const t = { ...words[locale], ...htmlProfile(profileData, locale) };
   const en = locale === 'en';
   const root = en ? '../' : './';
@@ -160,7 +199,7 @@ export function renderPersonal(locale, profileData = loadProfile()) {
     <span class="sr" id="terrain-help">${t.drag}</span></figure>
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="${root}show/${en ? 'en/' : ''}">${en ? 'Build a showcase' : '自选展示清单'}</a><a class="all" href="work/">${t.all}</a></div></div>
-  <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
+  <div class="cards">${renderFeatured(locale,ids,ownerRecords)}</div></section>
   <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="/bench/${en ? 'en/' : ''}">${en ? 'Run the checks' : '亲手复算'}</a><a class="all" href="/lab/${en ? 'en/' : ''}">${en ? 'All experiments' : '全部实验'}</a></div></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
     <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Choose notes for offline reading' : '选手记，断网读'}</a></div></div>

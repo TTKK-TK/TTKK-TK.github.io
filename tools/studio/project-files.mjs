@@ -6,10 +6,12 @@ import {render} from '../build.mjs';
 import {renderFind} from '../find.mjs';
 import {renderShowcase} from '../showcase.mjs';
 import {ownerRecord,repositoryURL,validateOwnerProjects,ownerProjectViews,defaultOwnerCover} from '../owner-projects.mjs';
-import {snapshotFiles,writeSet} from './files.mjs';
+import {homeLock,homePaths,snapshotFiles,writeSet} from './files.mjs';
+import {renderPersonal} from '../personal.mjs';
 import {problem} from './proofs.mjs';
 
 export const ownerPaths=['data/owner-projects.json','work/index.html','en/work/index.html','find/index.html','find/en/index.html','show/index.html','show/en/index.html'];
+const editedPaths=[...ownerPaths,...homePaths];
 export const maxCoverBytes=3*1024*1024;
 const pngHead=Buffer.from([137,80,78,71,13,10,26,10]);
 const digest=buffer=>createHash('sha256').update(buffer).digest('hex');
@@ -43,7 +45,7 @@ export function cleanPNG(data){
 }
 function parse(bytes){return validateOwnerProjects(JSON.parse(bytes[0].toString('utf8')));}
 export async function ownerState(root){
-  const state=await snapshotFiles(root,ownerPaths);return stateFor(parse(state.bytes),state.revision);
+  const state=await snapshotFiles(root,editedPaths);return stateFor(parse(state.bytes),state.revision);
 }
 function stateFor(records,revision){
   return {records,revision,ids:Object.fromEntries(records.map(r=>[r.source,repositoryURL(r.source).id]))};
@@ -104,10 +106,16 @@ export function covers(root){
 }
 export async function saveOwner(root,draft,expected,images){
   let records;
-  const revision=await writeSet(root,ownerPaths,'owner-projects',expected,({bytes})=>{
+  const revision=await writeSet(root,editedPaths,homeLock,expected,({bytes})=>{
     records=updateOwner(parse(bytes),draft);
     const record=records.find(r=>repositoryURL(r.source).id===repositoryURL(draft.record.source).id);
-    return {content:[JSON.stringify(records,null,2)+'\n',...renderOwnerPages(records)],install:()=>images.install(record.cover)};
+    let homes=bytes.slice(ownerPaths.length);
+    const profile=JSON.parse(homes[0]),nextId=repositoryURL(record.source).id;
+    if(Array.isArray(profile.featured)&&(profile.featured.includes(nextId)||profile.featured.includes(draft.id))){
+      if(draft.mode==='edit'&&nextId!==draft.id)profile.featured=profile.featured.map(id=>id===draft.id?nextId:id);
+      homes=[JSON.stringify(profile,null,2)+'\n',...['zh','en'].map(lang=>renderPersonal(lang,profile,records))];
+    }
+    return {content:[JSON.stringify(records,null,2)+'\n',...renderOwnerPages(records),...homes],install:()=>images.install(record.cover)};
   });
   return stateFor(records,revision);
 }

@@ -2,9 +2,11 @@ import {createHash,randomUUID} from 'node:crypto';
 import {open,readFile,writeFile,rename,rm,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {validateProfile} from '../profile.mjs';
-import {renderPersonal} from '../personal.mjs';
+import {defaultFeatured,featuredCatalog,resolveFeatured,renderPersonal} from '../personal.mjs';
+import {validateOwnerProjects} from '../owner-projects.mjs';
 
-const files=['data/profile.json','index.html','en/index.html'];
+export const homePaths=['data/profile.json','index.html','en/index.html'];
+export const homeLock='site-home';
 function problem(status,message){return Object.assign(new Error(message),{status});}
 
 export async function snapshotFiles(root,paths) {
@@ -14,8 +16,32 @@ export async function snapshotFiles(root,paths) {
   return {revision:hash.digest('hex'),bytes};
 }
 export async function snapshot(root){
-  const state=await snapshotFiles(root,files);
+  const state=await snapshotFiles(root,homePaths);
   return {...state,profile:validateProfile(JSON.parse(state.bytes[0].toString('utf8')))};
+}
+export async function currentOwners(root){
+  let source;
+  try{source=await readFile(join(root,'data/owner-projects.json'),'utf8');}
+  catch(error){if(error.code==='ENOENT')return [];throw error;}
+  return validateOwnerProjects(JSON.parse(source));
+}
+function catalogRevision(records){return createHash('sha256').update(JSON.stringify(records)).digest('hex');}
+export async function featuredState(root){
+  const [home,records]=await Promise.all([snapshot(root),currentOwners(root)]);
+  const catalog=featuredCatalog(records),saved=JSON.parse(home.bytes[0]).featured;
+  return {...resolveFeatured(saved,catalog),catalog,defaults:defaultFeatured,revision:home.revision+'.'+catalogRevision(records)};
+}
+export async function saveFeatured(root,ids,expected){
+  const [homeRevision,ownersRevision]=String(expected).split('.');
+  await writeSet(root,homePaths,homeLock,homeRevision,async({bytes})=>{
+    const records=await currentOwners(root);
+    if(catalogRevision(records)!==ownersRevision)throw problem(409,'项目目录已更新，请先对照最新作品再保存。');
+    const chosen=resolveFeatured(ids,featuredCatalog(records),{strict:true}).ids;
+    const profile=validateProfile(JSON.parse(bytes[0]));
+    if(chosen.length!==defaultFeatured.length||chosen.some((id,i)=>id!==defaultFeatured[i]))profile.featured=chosen;
+    return [JSON.stringify(profile,null,2)+'\n',...['zh','en'].map(lang=>renderPersonal(lang,profile,records))];
+  });
+  return featuredState(root);
 }
 async function reserve(root,name) {
   const lock=join(root,'data','.'+name+'-editor.lock');
@@ -48,14 +74,16 @@ export async function writeSet(root,paths,name,expected,render) {
     const rendered=await render(before);
     const content=Array.isArray(rendered)?rendered:rendered.content;
     for(let i=0;i<paths.length;i++){
+      if(before.bytes[i].equals(Buffer.from(content[i])))continue;
       const target=join(root,paths[i]);
       const temp=target+'.'+randomUUID()+'.tmp';
-      staged.push(temp);
+      staged[i]=temp;
       await writeFile(temp,content[i],{flag:'wx'});
     }
     if((await snapshotFiles(root,paths)).revision!==expected)throw problem(409,'文件在保存期间发生变化，本次没有写入。');
     if(rendered.install)undoAttachment=await rendered.install();
     for(let i=0;i<paths.length;i++){
+      if(!staged[i])continue;
       await rename(staged[i],join(root,paths[i]));
       replaced.push(i);
     }
@@ -71,5 +99,9 @@ export async function writeSet(root,paths,name,expected,render) {
 }
 export async function saveProfile(root,payload,expected){
   const profile=validateProfile(payload);
-  return writeSet(root,files,'profile',expected,()=>[JSON.stringify(profile,null,2)+'\n',renderPersonal('zh',profile),renderPersonal('en',profile)]);
+  return writeSet(root,homePaths,homeLock,expected,async({bytes})=>{
+    const persisted=JSON.parse(bytes[0]),records=await currentOwners(root);
+    if(Object.hasOwn(persisted,'featured'))profile.featured=persisted.featured;
+    return [JSON.stringify(profile,null,2)+'\n',...['zh','en'].map(lang=>renderPersonal(lang,profile,records))];
+  });
 }
