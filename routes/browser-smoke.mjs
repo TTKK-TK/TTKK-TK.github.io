@@ -47,7 +47,7 @@ try{
   for(const width of [390,320]){
     await p.setViewportSize({width,height:710});
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    assert.equal(await p.locator('#graph').getAttribute('viewBox'),'0 0 330 324');
+    await p.waitForFunction(()=>document.querySelector('#graph').getAttribute('viewBox')==='0 0 330 324');
   }
   if(shots)await p.screenshot({path:join(shots,'routes-en-mobile.png'),fullPage:true});
   if(process.env.ROUTES_AXE_FILE){
