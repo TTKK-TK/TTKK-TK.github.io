@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -42,6 +42,15 @@ const publicPaths = [
   /^\/assets\/personal\/bricolage-LICENSE\.txt$/,
   /^\/assets\/personal\/(?:[\w-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|svg|avif|woff2)$/,
 ];
+const published = path => publicPaths.some(pattern => pattern.test(path));
+
+function byteRange(header, length) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header || '');
+  if (!match || (!match[1] && !match[2])) return null;
+  const start = match[1] ? Number(match[1]) : Math.max(0, length - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(length - 1, Number(match[2])) : length - 1;
+  return {start, end};
+}
 const server = createServer(async (req, res) => {
   try {
     if (!['GET', 'HEAD'].includes(req.method)) {
@@ -49,15 +58,36 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
-    let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const url = new URL(req.url, 'http://localhost');
+    let path = decodeURIComponent(url.pathname);
+    if (!path.endsWith('/') && published(path + '/index.html')) {
+      await access(resolve(root, '.' + path, 'index.html'));
+      res.writeHead(301, {Location: url.pathname + '/' + url.search});
+      res.end();
+      return;
+    }
     if (path.endsWith('/')) path += 'index.html';
-    if (!publicPaths.some((pattern) => pattern.test(path))) throw Error();
+    if (!published(path)) throw Error();
     const content = await readFile(resolve(root, '.' + path));
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': path.endsWith('/feed.xml') ? 'application/atom+xml; charset=utf-8' : types[extname(path)],
       'Content-Length': content.length,
       'X-Content-Type-Options': 'nosniff',
-    });
+      'Accept-Ranges': 'bytes',
+    };
+    const range = req.method === 'GET' && !req.headers['if-range'] && byteRange(req.headers.range, content.length);
+    if (range) {
+      if (range.start > range.end) {
+        res.writeHead(416, {'Content-Range':'bytes */' + content.length});
+        res.end();
+        return;
+      }
+      const bytes = content.subarray(range.start, range.end + 1);
+      res.writeHead(206, {...headers, 'Content-Length':bytes.length, 'Content-Range':`bytes ${range.start}-${range.end}/${content.length}`});
+      res.end(bytes);
+      return;
+    }
+    res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch {
     const page = await readFile(resolve(root, '404.html'));
