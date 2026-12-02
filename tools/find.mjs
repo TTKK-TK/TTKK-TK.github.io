@@ -57,12 +57,12 @@ const sitePages = [
   {
     zh: [
       '整站离线演示版',
-      '下载完整个人网站，断网演示四个实验、八篇手记和八个工具，在本机核对 ZIP 的 SHA-256。',
+      '下载完整个人网站，在本机运行互动实验、手记和工具。用 SHA-256 核对当前或旧版 ZIP。',
       '/download/studio/',
     ],
     en: [
       'The offline site',
-      'Download and verify the portable snapshot of four labs, eight field notes and eight tools.',
+      'Run the site, labs, notes and tools offline. Check current and earlier ZIP downloads by SHA-256.',
       '/download/studio/en/',
     ],
   },

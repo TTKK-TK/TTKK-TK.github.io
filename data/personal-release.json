@@ -1,14 +1,24 @@
 {
-  "version": "1.0.0",
-  "labCount": 4,
-  "fileCount": 445,
-  "previous": [],
+  "version": "1.1.0",
+  "labCount": 6,
+  "fileCount": 524,
+  "previous": [
+    {
+      "version":"1.0.0","labCount":4,"fileCount":445,"date":"2026-12-03",
+      "siteCommit":"774dbd848d4140cfd6a973b3fe7c244a4b0c029b","run":"46940041535",
+      "files":[
+        {"platform":"windows-x64","bytes":22834663,"sha256":"5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"},
+        {"platform":"linux-x64","bytes":22758844,"sha256":"465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"},
+        {"platform":"macos-arm64","bytes":22588763,"sha256":"d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"}
+      ]
+    }
+  ],
   "date": "2026-12-03",
-  "siteCommit": "774dbd848d4140cfd6a973b3fe7c244a4b0c029b",
-  "run": "46940041535",
+  "siteCommit": "234478e2f31d1a0a18fa10020c36da1cef5ea9ab",
+  "run": "46949971448",
   "files": [
-    {"platform":"windows-x64","bytes":22834663,"sha256":"5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"},
-    {"platform":"linux-x64","bytes":22758844,"sha256":"465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"},
-    {"platform":"macos-arm64","bytes":22588763,"sha256":"d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"}
+    {"platform":"windows-x64","bytes":23798472,"sha256":"4ea31e8ece181e725c3d2c16548fcb722533b89dce9e125cf25da9c4d1093e03"},
+    {"platform":"linux-x64","bytes":23722648,"sha256":"df167e1de126d73ab65efcdd536c8777a023983003b199c2912b122414ac49af"},
+    {"platform":"macos-arm64","bytes":23552568,"sha256":"0b757944215fd74de749a6fef062d1def2c2b04b9b2b073bbdd229be9f0f635d"}
   ]
 }
