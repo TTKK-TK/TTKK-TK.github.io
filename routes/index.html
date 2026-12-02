@@ -14,11 +14,13 @@
 <svg id="graph" viewBox="0 0 608 300" role="img" aria-labelledby="graph-name graph-desc"><title id="graph-name">七节点无向拓扑</title><desc id="graph-desc"></desc><g id="lines"></g><g id="weights"></g><g id="vertices"></g></svg>
 <div class="legend"><span><i class="open"></i>可用</span><span><i class="best"></i>选中路线</span><span><i class="off"></i>已关闭</span><span class="unit">链路数值 · 毫秒</span></div></div>
 <section class="switches"><h2>开关链路</h2><p>点链路上的数字或下面的按钮，关闭或恢复这一段。</p><div id="link-buttons"></div></section>
-</div><section class="result" aria-labelledby="result-title"><h2 id="result-title">最终最短延迟</h2>
+</div><section class="result" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">最终最短延迟</h2>
 <div class="metric"><strong id="latency">—</strong><span id="measure">ms</span></div>
 <p id="route-text" class="path">—</p><p id="sum" class="sum"></p>
 <div class="alternates" id="alternates"></div><dl><div><dt>同长最短路</dt><dd id="ties">—</dd></div><div><dt>所选路线跳数</dt><dd id="hops">—</dd></div></dl>
 <div class="sharing"><a id="share" href="./">当前条件链接</a><button id="copy" type="button">复制链接</button></div><span id="copy-status" role="status"></span><input id="manual-share" readonly aria-label="当前条件网址" hidden></section></div>
+<section id="recovery" class="repair-box" aria-labelledby="repair-title" hidden><h2 id="repair-title">最少要恢复几条线？</h2><p id="repair-summary"></p><ul id="repair-plans"></ul></section>
+<details class="forecast"><summary>试改一条链路，看延迟差多少</summary><p>每一行都从眼前这张图单独试一次。点击行末的按钮可以改图，∞ 表示起终点之间没有通路。</p><table><thead><tr><th scope="col">链路</th><th scope="col">改后延迟</th><th scope="col">变化</th><th scope="col">操作</th></tr></thead><tbody id="forecast-body"></tbody></table></details>
 <section class="algorithm" aria-labelledby="method-title"><div class="stepbar"><div><h2 id="method-title">跟着 Dijkstra 走一遍</h2><p id="step-summary"></p></div><div class="step-buttons"><button type="button" id="first">从头看</button><button type="button" id="prev" aria-label="上一步">←</button><span id="step-count"></span><button type="button" id="next" aria-label="下一步">→</button></div></div>
 <div class="trace-grid"><div><h3>各节点当前代价</h3><ol id="distances"></ol><p class="small">“确定”表示最短代价已定；其余有限值仍可能降低。∞ 表示这一步尚未找到路径。</p></div><div><h3>这一步比较了什么</h3><ul id="updates"></ul></div></div></section>
 <p class="sr" aria-live="polite" id="announce"></p></div>

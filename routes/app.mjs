@@ -1,4 +1,5 @@
 import {nodes,nodeIds,links,presets,normalize,readConditions,writeConditions,edgeId,legCosts,solve} from './model.mjs';
+import {renderComparison} from './compare.mjs';
 
 const $=id=>document.getElementById(id), isEnglish=document.documentElement.lang==='en';
 const t=(zh,en)=>isEnglish?en:zh, svgNS='http://www.w3.org/2000/svg';
@@ -111,6 +112,7 @@ function apply(next,store=true){
   $('manual-share').hidden=true;$('copy-status').textContent='';
   if(store)history.replaceState(null,'',local.href);
   render();
+  renderComparison(state,result,apply,isEnglish);
 }
 for(const id of ['from','to']){
   const selector=$(id);

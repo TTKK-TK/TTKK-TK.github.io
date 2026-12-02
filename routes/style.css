@@ -8,4 +8,13 @@ header{border-bottom:1px solid var(--line)}header nav,header nav div,.brand,.set
 @media(max-width:820px){.spread{grid-template-columns: minmax(0,1.5fr) minmax(225px,.9fr);gap:.9rem}#link-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}.legend .unit{margin-left:0}.trace-grid{grid-template-columns:1fr}.shell{width:93vw}}
 @media(max-width:680px){.spread{grid-template-columns:minmax(0,1fr)}.settings{align-items:start}.stepbar{display:block}.step-buttons{margin-top:.6rem}.shell{width:91vw}.presets{gap:.35rem}.presets button{padding:.38rem .56rem}.result dl{margin-top:.7rem}.intro{padding:1.65rem 0 1.2rem}}
 @media(max-width:380px){#distances{grid-template-columns:repeat(4,minmax(0,1fr))}.legend{gap:.35rem .7rem}.boardhead,.legend{padding-inline:.6rem}header nav div{gap:.7rem}}
+.repair-box,.forecast{margin:1.25rem 0;border-block:1px solid var(--line);padding:1rem 0}
+.repair-box h2,.forecast summary{font-size:1.16rem;font-weight:700}
+.repair-box p,.forecast p{margin:.5rem 0;color:var(--muted)}
+.repair-box ul{list-style:none;padding:0}.repair-box li{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.35rem 0}
+.forecast summary{cursor:pointer}.forecast table{width:min(100%,48rem);border-collapse:collapse;text-align:start}
+.forecast th,.forecast td{padding:.4rem .55rem;border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}
+.forecast thead th{font-size:.85rem}.forecast tbody th,.forecast button{white-space:nowrap}
+.forecast button,.repair-box button{border:1px solid #96ac98;border-radius:.27rem;background:#edf5e8;color:var(--ink);font:inherit;font-weight:600;padding:.3rem .6rem;cursor:pointer}
+@media(max-width:430px){.forecast th,.forecast td{padding:.36rem .2rem;font-size:.84rem}.forecast button{padding:.34rem .25rem}}
 .sharing{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.9rem}.sharing a{margin:0}.sharing button{border:1px solid #9bad98;border-radius:.26rem;background:#f3f7ed;padding:.26rem .55rem;font-size:.8rem;font-weight:600}#copy-status{display:block;font-size:.79rem;color:#385442}#manual-share{margin-top:.35rem;width:100%;font:inherit;font-size:.78rem}

@@ -44,7 +44,7 @@ const publicPaths = [
   /^\/brief\/(?:(?:en\/)?(?:index\.html|TTKK-TK-Portfolio\.pdf)|brief\.css|print\.mjs|home-(?:zh|en)\.png)$/,
   /^\/(?:404\.html|sitemap\.xml|robots\.txt|assets\/not-found\.mjs)$/,
   /^\/find\/(?:(?:en\/)?index\.html|search\.(?:css|mjs))$/,
-  /^\/routes\/(?:(?:en\/)?index\.html|style\.css|(?:app|model)\.mjs)$/,
+  /^\/routes\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|compare|recovery)\.mjs)$/,
   /^\/(?:en\/)?(?:work\/)?index\.html$/,
   /^\/tour\/(?:(?:en\/)?(?:site\/)?index\.html|style\.css|player\.mjs|three-tools\.(?:webm|mp4)|site\/walk\.(?:webm|mp4)|(?:site\/)?(?:poster\.jpg|captions(?:\.en)?\.vtt))$/,
   /^\/field\/(?:(?:en\/)?index\.html|style\.css|(?:app|hydrology|map)\.mjs)$/,

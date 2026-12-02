@@ -36,9 +36,26 @@ try{
   await click('prev');assert.match(await val('step-summary'),/A · 0 ms/);
   await p.locator('[data-preset=cut]').click();assert.equal(await val('latency'),'∞');assert.equal(await val('ties'),'0');
   assert.equal(await p.locator('#lines .down').count(),2);
+  assert.match(await val('repair-summary'),/1 条链路.*10 ms/);
+  await p.locator('.forecast summary').click();
+  assert.equal(await p.locator('#forecast-body tr').count(),10);
+  assert.match(await p.locator('[data-edge="FG"]').innerText(),/12 ms/);
+  const repair=p.locator('#repair-plans button');
+  assert.equal(await repair.innerText(),'恢复 E–G');
+  if(shots)await p.locator('#recovery').screenshot({path:join(shots,'repair-zh.png')});
+  await repair.press('Enter');assert.equal(await val('latency'),'10');
+  assert.ok(await p.locator('#result-title').evaluate(el=>el===document.activeElement));
+  const forecast=p.locator('[data-edge="EG"] button');
+  await forecast.press('Enter');assert.equal(await val('latency'),'∞');
+  assert.ok(await forecast.evaluate(el=>el===document.activeElement));
   await click('copy');await p.waitForFunction(()=>document.querySelector('#copy-status').textContent.includes('复制'));
   assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),await p.locator('#share').getAttribute('href'));
   await click('lang');await p.locator('#lab').waitFor();assert.equal(await val('route-text'),'No route available');
+  assert.match(await val('repair-summary'),/at least 1 link reopened.*10 ms/);
+  await p.setViewportSize({width:320,height:710});
+  await p.locator('.forecast summary').click();
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(shots)await p.locator('.forecast').screenshot({path:join(shots,'forecast-en-320.png')});
   assert.match(p.url(),/off=EG%2CFG/);
   await p.locator('#from').selectOption('G');assert.equal(await val('latency'),'0');assert.equal(await val('hops'),'0');
   await p.locator('#to').selectOption('B');assert.equal(await val('ties'),'0');
@@ -59,5 +76,5 @@ try{
   await fallback.goto(base+'/routes/en/');assert.ok(await fallback.locator('noscript .notice').isVisible());
   assert.match(await fallback.locator('noscript .notice').innerText(),/10 milliseconds/);
   assert.deepEqual(errors,[]);await plain.close();
-  console.log('Verified link switching, endpoints, four examples, equal alternatives, Dijkstra steps, clipboard, shared bilingual URL, mobile, keyboard, local-only requests and no-script fallback.');
+  console.log('Verified route previews for ten link changes, minimum repairs, keyboard focus, equal routes, Dijkstra steps, both languages, mobile and script-free fallback.');
 }finally{await browser?.close();server.kill();}

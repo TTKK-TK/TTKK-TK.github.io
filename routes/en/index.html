@@ -14,11 +14,13 @@
 <svg id="graph" viewBox="0 0 608 300" role="img" aria-labelledby="graph-name graph-desc"><title id="graph-name">Seven-node undirected topology</title><desc id="graph-desc"></desc><g id="lines"></g><g id="weights"></g><g id="vertices"></g></svg>
 <div class="legend"><span><i class="open"></i>Open</span><span><i class="best"></i>Selected route</span><span><i class="off"></i>Closed</span><span class="unit">Link values · ms</span></div></div>
 <section class="switches"><h2>Switch links</h2><p>Click a weight on the diagram or a button below to close or restore a link.</p><div id="link-buttons"></div></section>
-</div><section class="result" aria-labelledby="result-title"><h2 id="result-title">Final shortest delay</h2>
+</div><section class="result" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">Final shortest delay</h2>
 <div class="metric"><strong id="latency">—</strong><span id="measure">ms</span></div>
 <p id="route-text" class="path">—</p><p id="sum" class="sum"></p>
 <div class="alternates" id="alternates"></div><dl><div><dt>Shortest routes</dt><dd id="ties">—</dd></div><div><dt>Selected hops</dt><dd id="hops">—</dd></div></dl>
 <div class="sharing"><a id="share" href="./">Link to these conditions</a><button id="copy" type="button">Copy link</button></div><span id="copy-status" role="status"></span><input id="manual-share" readonly aria-label="Shareable URL" hidden></section></div>
+<section id="recovery" class="repair-box" aria-labelledby="repair-title" hidden><h2 id="repair-title">How many links must reopen?</h2><p id="repair-summary"></p><ul id="repair-plans"></ul></section>
+<details class="forecast"><summary>Preview a single link change</summary><p>Each row tries one change from the current diagram. Use its button to apply it. ∞ means the endpoints are disconnected.</p><table><thead><tr><th scope="col">Link</th><th scope="col">Delay</th><th scope="col">Change</th><th scope="col">Apply</th></tr></thead><tbody id="forecast-body"></tbody></table></details>
 <section class="algorithm" aria-labelledby="method-title"><div class="stepbar"><div><h2 id="method-title">Step through Dijkstra</h2><p id="step-summary"></p></div><div class="step-buttons"><button type="button" id="first">Restart</button><button type="button" id="prev" aria-label="Previous step">←</button><span id="step-count"></span><button type="button" id="next" aria-label="Next step">→</button></div></div>
 <div class="trace-grid"><div><h3>Current node costs</h3><ol id="distances"></ol><p class="small">Settled values are final. Tentative ones can still decrease. ∞ means no route has been found at this step.</p></div><div><h3>Comparisons this step</h3><ul id="updates"></ul></div></div></section>
 <p class="sr" aria-live="polite" id="announce"></p></div>
