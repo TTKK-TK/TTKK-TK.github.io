@@ -1,4 +1,5 @@
-const oldProject = /^#project-(BasinSketch|SlotMosaic|ToneWeft|FrameQuarry|QueueWeave|FolioDelta|BranchGlass|TraceTrellis)$/;
+const oldProject =
+  /^#project-(BasinSketch|SlotMosaic|ToneWeft|FrameQuarry|QueueWeave|FolioDelta|BranchGlass|TraceTrellis)$/;
 function restoreProjectLink() {
   const hash = location.hash;
   if (oldProject.test(hash) && !document.getElementById(hash.slice(1))) {
@@ -8,22 +9,28 @@ function restoreProjectLink() {
 restoreProjectLink();
 window.addEventListener('hashchange', restoreProjectLink);
 const menu = document.querySelector('.compact-menu');
-menu.addEventListener('click', event => {
+menu.addEventListener('click', (event) => {
   const anchor = event.target.closest('a[href^="#"]');
   if (!anchor) return;
   menu.open = false;
   const section = document.getElementById(anchor.hash.slice(1));
   section.tabIndex = -1;
-  section.focus({ preventScroll:true });
+  section.focus({ preventScroll: true });
 });
-menu.addEventListener('keydown', event => {
+menu.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.open) {
     menu.open = false;
     menu.querySelector('summary').focus();
   }
 });
-window.addEventListener('keydown', event => {
-  if (!event.defaultPrevented && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
+window.addEventListener('keydown', (event) => {
+  if (
+    !event.defaultPrevented &&
+    (event.metaKey || event.ctrlKey) &&
+    !event.shiftKey &&
+    !event.altKey &&
+    event.key.toLowerCase() === 'k'
+  ) {
     event.preventDefault();
     location.assign(document.querySelector('[data-find]').href + '?focus=1');
   }
@@ -49,7 +56,10 @@ async function activateTerrain() {
   }
 }
 // Give the static artwork and text a paint before constructing the relief.
-requestAnimationFrame(() => requestAnimationFrame(() => {
-  if ('requestIdleCallback' in window) window.requestIdleCallback(activateTerrain, {timeout:450});
-  else setTimeout(activateTerrain, 0);
-}));
+requestAnimationFrame(() =>
+  requestAnimationFrame(() => {
+    if ('requestIdleCallback' in window)
+      window.requestIdleCallback(activateTerrain, { timeout: 450 });
+    else setTimeout(activateTerrain, 0);
+  })
+);

@@ -7,39 +7,85 @@ const profile = 'https://github.com/TTKK-TK';
 const featured = ['BasinSketch', 'ToneWeft', 'SlotMosaic'];
 const words = {
   zh: {
-    lang: 'zh-CN', title: 'TTKK-TK · 个人网站', skip: '跳到正文',
-    work: '作品', about: '关于我', language: 'English', home: '个人主页',
+    lang: 'zh-CN',
+    title: 'TTKK-TK · 个人网站',
+    skip: '跳到正文',
+    work: '作品',
+    about: '关于我',
+    language: 'English',
+    home: '个人主页',
     greet: '你好，我是',
-    browse: '看我的作品', tour: '看 27 秒演示', selected: '精选作品', all: '工具目录（8）',
-    specimen: '地形习作', rotate: '旋转', reset: '复位', drag: '拖动可旋转，键盘可用左右键。',
+    browse: '看我的作品',
+    tour: '看 27 秒演示',
+    selected: '精选作品',
+    all: '工具目录（8）',
+    specimen: '地形习作',
+    rotate: '旋转',
+    reset: '复位',
+    drag: '拖动可旋转，键盘可用左右键。',
     terrainAlt: '一块有山脊、河谷和岩层的合成地形',
     bioHead: '关于我',
-    github: '去 GitHub 看源码', checks: '查看验证记录', offline: '整站离线版', top: '回到顶部',
+    github: '去 GitHub 看源码',
+    checks: '查看验证记录',
+    offline: '整站离线版',
+    top: '回到顶部',
     note: '这些作品使用 AI 辅助开发。',
-    focus: ['改一格高程，看水流改道。', '圈出一声尖响，听听前后的差别。', '关闭一间教室，算出最少要挪几场课。'],
+    focus: [
+      '改一格高程，看水流改道。',
+      '圈出一声尖响，听听前后的差别。',
+      '关闭一间教室，算出最少要挪几场课。',
+    ],
     category: ['地形与水文', '声音与信号', '排程与优化'],
-    imageAlt: ['近处沟谷伸向山脊，左侧的洼地四周被高地围住。', '《铜阶》的频谱，框内的细亮线是第 2 到第 5 秒的 1500 Hz 尖响。', '周一教室维修后的彩色课表，橙框标出改期的课程。'],
-    demos: '打开演示', details: '样例与方法',
+    imageAlt: [
+      '近处沟谷伸向山脊，左侧的洼地四周被高地围住。',
+      '《铜阶》的频谱，框内的细亮线是第 2 到第 5 秒的 1500 Hz 尖响。',
+      '周一教室维修后的彩色课表，橙框标出改期的课程。',
+    ],
+    demos: '打开演示',
+    details: '样例与方法',
   },
   en: {
-    lang: 'en', title: 'TTKK-TK · Personal website', skip: 'Skip to content',
-    work: 'Work', about: 'About', language: '中文', home: 'Homepage',
+    lang: 'en',
+    title: 'TTKK-TK · Personal website',
+    skip: 'Skip to content',
+    work: 'Work',
+    about: 'About',
+    language: '中文',
+    home: 'Homepage',
     greet: 'Hello, I’m',
-    browse: 'Explore my work', tour: 'Watch the 27s tour', selected: 'Selected work', all: 'Tool directory (8)',
-    specimen: 'Terrain study', rotate: 'Rotate', reset: 'Reset', drag: 'Drag to rotate, or use the left and right arrow keys.',
+    browse: 'Explore my work',
+    tour: 'Watch the 27s tour',
+    selected: 'Selected work',
+    all: 'Tool directory (8)',
+    specimen: 'Terrain study',
+    rotate: 'Rotate',
+    reset: 'Reset',
+    drag: 'Drag to rotate, or use the left and right arrow keys.',
     terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
     bioHead: 'About me',
-    github: 'Find me on GitHub', checks: 'Verification records', offline: 'Download the offline site', top: 'Back to top',
+    github: 'Find me on GitHub',
+    checks: 'Verification records',
+    offline: 'Download the offline site',
+    top: 'Back to top',
     note: 'These projects were developed with AI assistance.',
-    focus: ['Change one elevation and follow the water.', 'Select a whistle, then listen to the difference.', 'Close a classroom and find the fewest sessions to move.'],
+    focus: [
+      'Change one elevation and follow the water.',
+      'Select a whistle, then listen to the difference.',
+      'Close a classroom and find the fewest sessions to move.',
+    ],
     category: ['Terrain & water', 'Sound & signal', 'Scheduling'],
-    imageAlt: ['A relief view of a closed depression to the left of a ridge, with gullies on the near slope.', 'A spectrogram of Copper Steps with the 1,500 Hz whistle selected between seconds two and five.', 'A repaired Monday timetable with rescheduled classes outlined in orange.'],
-    demos: 'Try it', details: 'Sample & method',
+    imageAlt: [
+      'A relief view of a closed depression to the left of a ridge, with gullies on the near slope.',
+      'A spectrogram of Copper Steps with the 1,500 Hz whistle selected between seconds two and five.',
+      'A repaired Monday timetable with rescheduled classes outlined in orange.',
+    ],
+    demos: 'Try it',
+    details: 'Sample & method',
   },
 };
 
 function renderCard(repo, index, locale) {
-  const item = projects.find(project => project.repo === repo);
+  const item = projects.find((project) => project.repo === repo);
   const t = words[locale];
   const prefix = locale === 'en' ? '../' : './';
   const demo = origin + '/' + repo + '/' + item.path;
@@ -51,8 +97,8 @@ function renderCard(repo, index, locale) {
     </div></article>`;
 }
 
-export function renderPersonal(locale, profileData=loadProfile()) {
-  const t = {...words[locale], ...htmlProfile(profileData,locale)};
+export function renderPersonal(locale, profileData = loadProfile()) {
+  const t = { ...words[locale], ...htmlProfile(profileData, locale) };
   const en = locale === 'en';
   const root = en ? '../' : './';
   const page = origin + (en ? '/en/' : '/');
@@ -60,12 +106,34 @@ export function renderPersonal(locale, profileData=loadProfile()) {
   const journal = en ? 'Project notes' : '项目手记';
   const experiment = en ? 'Experiments' : '互动实验';
   const menu = en ? 'Menu' : '导航';
-  const sections = [['projects',t.work],['experiments',en?'Lab':'实验'],['notes',en?'Notes':'手记'],['about',t.about]];
-  const sectionLinks = sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
-  const highlightedLabPaths = ['/routes/','/prints/','/jitter/','/score/'];
-  const labRows = labs.filter(lab => highlightedLabPaths.includes(lab.page.zh[2])).map(({page,tag,image,alt})=>`<a class="lab-card" href="${page[locale][2]}"><div class="lab-image"><img loading="lazy" src="${root}assets/personal/${image}" alt="${alt[locale]}"></div><div class="lab-copy"><span>${tag[locale]}</span><h3>${page[locale][0]}</h3><p>${page[locale][1]}</p></div></a>`).join('\n');
-  const person = {'@context':'https://schema.org','@type':'Person',name:'TTKK-TK',url:origin+'/',sameAs:[profile]};
-  const noteRows = notes.map(note => `<li><a href="${note[locale][2]}"><span class="note-name">${note.repo}</span><strong>${note[locale][0]}</strong><span class="note-value">${note.metric} <small>${note.unit[locale]}</small></span></a></li>`).join('\n');
+  const sections = [
+    ['projects', t.work],
+    ['experiments', en ? 'Lab' : '实验'],
+    ['notes', en ? 'Notes' : '手记'],
+    ['about', t.about],
+  ];
+  const sectionLinks = sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
+  const highlightedLabPaths = ['/routes/', '/prints/', '/jitter/', '/score/'];
+  const labRows = labs
+    .filter((lab) => highlightedLabPaths.includes(lab.page.zh[2]))
+    .map(
+      ({ page, tag, image, alt }) =>
+        `<a class="lab-card" href="${page[locale][2]}"><div class="lab-image"><img loading="lazy" src="${root}assets/personal/${image}" alt="${alt[locale]}"></div><div class="lab-copy"><span>${tag[locale]}</span><h3>${page[locale][0]}</h3><p>${page[locale][1]}</p></div></a>`
+    )
+    .join('\n');
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'TTKK-TK',
+    url: origin + '/',
+    sameAs: [profile],
+  };
+  const noteRows = notes
+    .map(
+      (note) =>
+        `<li><a href="${note[locale][2]}"><span class="note-name">${note.repo}</span><strong>${note[locale][0]}</strong><span class="note-value">${note.metric} <small>${note.unit[locale]}</small></span></a></li>`
+    )
+    .join('\n');
   return `<!doctype html>
 <html lang="${t.lang}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -93,7 +161,7 @@ export function renderPersonal(locale, profileData=loadProfile()) {
   </div></section>
   <section class="shell work" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title">${t.selected}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="${root}show/${en ? 'en/' : ''}">${en ? 'Build a showcase' : '自选展示清单'}</a><a class="all" href="work/">${t.all}</a></div></div>
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
-  <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="/bench/${en?'en/':''}">${en?'Run the checks':'亲手复算'}</a><a class="all" href="/lab/${en?'en/':''}">${en?'All experiments':'全部实验'}</a></div></div><div class="lab-list">${labRows}</div></div></section>
+  <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2><div class="work-jumps"><a class="all" href="/bench/${en ? 'en/' : ''}">${en ? 'Run the checks' : '亲手复算'}</a><a class="all" href="/lab/${en ? 'en/' : ''}">${en ? 'All experiments' : '全部实验'}</a></div></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
     <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Choose notes for offline reading' : '选手记，断网读'}</a></div></div>
     <ul>${noteRows}</ul></div></section>

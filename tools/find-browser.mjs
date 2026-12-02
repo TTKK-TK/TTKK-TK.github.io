@@ -5,7 +5,7 @@ export async function checkFind(page, base) {
   await page.keyboard.press('Control+k');
   await page.waitForURL('**/find/?focus=1');
   const input = page.locator('#term');
-  assert.ok(await input.evaluate(el => el === document.activeElement));
+  assert.ok(await input.evaluate((el) => el === document.activeElement));
   await input.fill('ＷＡＶ');
   const visible = page.locator('[data-result]:visible');
   await page.locator('[data-scope="projects"]').click();
@@ -28,10 +28,10 @@ export async function checkFind(page, base) {
   assert.match(await visible.innerText(), /SlotMosaic/);
   await page.locator('#clear').click();
   await input.fill('53.428');
-  const paragraph=page.locator('a[href*="/self-time/#reading-"]');
-  assert.equal(await paragraph.count(),1);
-  assert.match(await paragraph.locator('mark').first().innerText(),/53\.428/);
+  const paragraph = page.locator('a[href*="/self-time/#reading-"]');
+  assert.equal(await paragraph.count(), 1);
+  assert.match(await paragraph.locator('mark').first().innerText(), /53\.428/);
   await paragraph.click();
-  const fragment=new URL(page.url()).hash;
+  const fragment = new URL(page.url()).hash;
   assert.ok(await page.locator(fragment).isVisible());
 }

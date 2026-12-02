@@ -1,16 +1,131 @@
-.release{max-width:1150px;padding-block:clamp(2.5rem,5vw,5rem);}.release-head{max-width:57rem;}
-.release-id,.snapshot{font-size:.9rem;color:var(--muted);}
-.release h1{font-size:clamp(2.5rem,5.3vw,5rem);white-space:normal;margin:.28em 0 .22em;letter-spacing:-.055em;line-height:1.13;}
-.release-head>p:last-child,.instructions,.verification>p{line-height:1.65;color:#425645;}
-.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:2rem;}
-.packages article{border:1px solid var(--line);border-top:3px solid #547454;border-radius:.3rem;padding:1.2rem;min-width:0;}
-.packages article:first-child{background:#e9efdf;}.packages h2{font-size:clamp(1.2rem,2.2vw,1.7rem);letter-spacing:-.04em;}
-.packages p{margin:.55rem 0;line-height:1.5;}.packages .size{color:var(--muted);font-variant-numeric:tabular-nums;}
-.packages .primary{display:inline-block;margin:.3rem 0 .65rem;}.packages details,.verification details{font-size:.9rem;}.release summary{cursor:pointer;}
-.hash,#file-status{overflow-wrap:anywhere;}.packages code,.verification code{font-family:Consolas,monospace;font-size:.91em;}
-.instructions{margin:1rem 0;}.verification{border:1px solid var(--line);background:#edf1e6;padding:clamp(1.2rem,2.5vw,2rem);margin:2rem 0;}
-.verification h2{font-size:clamp(1.55rem,3vw,2.45rem);}.verification h2 span{color:#748c3f;}.verification p{margin:.7rem 0;}
-#pick{display:block;font-weight:620;margin:.85rem 0;}#archive-file{display:block;font:inherit;margin-top:.35rem;max-width:100%;}
-.verification dt{font-weight:650;margin-top:.6rem;}.verification dd{margin:0;overflow-wrap:anywhere;}
-.release-links{display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;}.release-links a,.snapshot a{text-decoration:underline;text-underline-offset:.23em;}.snapshot{margin-top:1rem;}
-@media(max-width:720px){.packages{grid-template-columns:1fr;}.packages article{padding:1rem;}}
+.release {
+  max-width: 1150px;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.release-head {
+  max-width: 57rem;
+}
+.release-id,
+.snapshot {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.release h1 {
+  font-size: clamp(2.5rem, 5.3vw, 5rem);
+  white-space: normal;
+  margin: 0.28em 0 0.22em;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+.release-head > p:last-child,
+.instructions,
+.verification > p {
+  line-height: 1.65;
+  color: #425645;
+}
+.packages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+.packages article {
+  border: 1px solid var(--line);
+  border-top: 3px solid #547454;
+  border-radius: 0.3rem;
+  padding: 1.2rem;
+  min-width: 0;
+}
+.packages article:first-child {
+  background: #e9efdf;
+}
+.packages h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.04em;
+}
+.packages p {
+  margin: 0.55rem 0;
+  line-height: 1.5;
+}
+.packages .size {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.packages .primary {
+  display: inline-block;
+  margin: 0.3rem 0 0.65rem;
+}
+.packages details,
+.verification details {
+  font-size: 0.9rem;
+}
+.release summary {
+  cursor: pointer;
+}
+.hash,
+#file-status {
+  overflow-wrap: anywhere;
+}
+.packages code,
+.verification code {
+  font-family: Consolas, monospace;
+  font-size: 0.91em;
+}
+.instructions {
+  margin: 1rem 0;
+}
+.verification {
+  border: 1px solid var(--line);
+  background: #edf1e6;
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+  margin: 2rem 0;
+}
+.verification h2 {
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+}
+.verification h2 span {
+  color: #748c3f;
+}
+.verification p {
+  margin: 0.7rem 0;
+}
+#pick {
+  display: block;
+  font-weight: 620;
+  margin: 0.85rem 0;
+}
+#archive-file {
+  display: block;
+  font: inherit;
+  margin-top: 0.35rem;
+  max-width: 100%;
+}
+.verification dt {
+  font-weight: 650;
+  margin-top: 0.6rem;
+}
+.verification dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.release-links {
+  display: flex;
+  gap: 0.6rem 1.5rem;
+  flex-wrap: wrap;
+}
+.release-links a,
+.snapshot a {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.snapshot {
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .packages {
+    grid-template-columns: 1fr;
+  }
+  .packages article {
+    padding: 1rem;
+  }
+}

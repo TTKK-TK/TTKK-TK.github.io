@@ -1,19 +1,24 @@
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
-import {specimen,initial,links} from '../atlas/model.mjs';
-import {mapSVG,cardSVG} from '../atlas/card.mjs';
-import {copy} from '../atlas/copy.mjs';
-import {compose,scales,ppq} from '../score/model.mjs';
-import {renderPCM,wav} from '../score/sound.mjs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { specimen, initial, links } from '../atlas/model.mjs';
+import { mapSVG, cardSVG } from '../atlas/card.mjs';
+import { copy } from '../atlas/copy.mjs';
+import { compose, scales, ppq } from '../score/model.mjs';
+import { renderPCM, wav } from '../score/sound.mjs';
 
-const base=new URL('../atlas/',import.meta.url);
-const site='https://ttkk-tk.github.io';
-const sample=specimen(initial);
-export function renderAtlas(locale){
-  const en=locale==='en',s=en?'en/':'',t=copy[locale], l=links(sample,en);
-  const options=Object.entries(t.lines).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
-  return `<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.page} · TTKK-TK</title>
+const base = new URL('../atlas/', import.meta.url);
+const site = 'https://ttkk-tk.github.io';
+const sample = specimen(initial);
+export function renderAtlas(locale) {
+  const en = locale === 'en',
+    s = en ? 'en/' : '',
+    t = copy[locale],
+    l = links(sample, en);
+  const options = Object.entries(t.lines)
+    .map(([key, name]) => `<option value="${key}">${name}</option>`)
+    .join('');
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.page} · TTKK-TK</title>
     <meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${site}/atlas/${s}"><link rel="alternate" hreflang="zh-CN" href="${site}/atlas/"><link rel="alternate" hreflang="en" href="${site}/atlas/en/"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/atlas/atlas.css"></head>
-    <body><a href="#main" class="skip">${en?'Skip to the sample':'跳到样点'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${s}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/lab/${s}">${t.lab}</a><a id="lang" class="language" hreflang="${en?'zh-CN':'en'}" href="${en?'/atlas/':'/atlas/en/'}">${t.other}</a></nav></div></header>
+    <body><a href="#main" class="skip">${en ? 'Skip to the sample' : '跳到样点'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${s}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/lab/${s}">${t.lab}</a><a id="lang" class="language" hreflang="${en ? 'zh-CN' : 'en'}" href="${en ? '/atlas/' : '/atlas/en/'}">${t.other}</a></nav></div></header>
     <main class="shell atlas" id="main"><div class="heading"><h1>${t.page}<span>.</span></h1><p>${t.intro}</p></div>
     <div class="sample-controls" id="controls" hidden><label>${t.line}<select id="line">${options}</select></label>
     <label class="range">${t.note} <output id="number" for="point">10 / 16</output><input type="range" id="point" min="1" max="16" value="10"></label>
@@ -29,22 +34,30 @@ export function renderAtlas(locale){
     <section class="meaning"><h2>${t.details}</h2><p>${t.method}</p><p>${t.example} <a href="?line=ridge&amp;note=10">${t.origin}</a></p></section></main><script type="module" src="/atlas/atlas.mjs"></script></body></html>`;
 }
 
-export async function buildAtlasAssets(check=false){
-  async function put(name,data){
-    const path=new URL(name,base);
-    const expected=Buffer.from(data);
-    if(check){
-      if(!(await readFile(path)).equals(expected)) throw Error('Regenerate atlas/'+name);
-    }else await writeFile(path,expected);
+export async function buildAtlasAssets(check = false) {
+  async function put(name, data) {
+    const path = new URL(name, base);
+    const expected = Buffer.from(data);
+    if (check) {
+      if (!(await readFile(path)).equals(expected)) throw Error('Regenerate atlas/' + name);
+    } else await writeFile(path, expected);
   }
-  if(!check) await mkdir(new URL('audio/',base),{recursive:true});
-  await put('default-map.svg',mapSVG(sample));
-  for(const lang of ['zh','en'])await put('default-'+lang+'.svg',cardSVG(sample,lang==='en'));
-  await put('default.json',JSON.stringify(sample,null,2)+'\n');
-  const melody=compose();
-  for(const pitch of scales.major){
-    const event={...melody.events[0],pitch,tick:0,ticks:ppq/2,gateTicks:Math.round(ppq*.44),velocity:80};
-    const tone={...melody,events:[event]};
-    await put('audio/'+pitch+'.wav',wav(renderPCM(tone,0)));
+  if (!check) await mkdir(new URL('audio/', base), { recursive: true });
+  await put('default-map.svg', mapSVG(sample));
+  for (const lang of ['zh', 'en'])
+    await put('default-' + lang + '.svg', cardSVG(sample, lang === 'en'));
+  await put('default.json', JSON.stringify(sample, null, 2) + '\n');
+  const melody = compose();
+  for (const pitch of scales.major) {
+    const event = {
+      ...melody.events[0],
+      pitch,
+      tick: 0,
+      ticks: ppq / 2,
+      gateTicks: Math.round(ppq * 0.44),
+      velocity: 80,
+    };
+    const tone = { ...melody, events: [event] };
+    await put('audio/' + pitch + '.wav', wav(renderPCM(tone, 0)));
   }
 }
