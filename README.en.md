@@ -10,7 +10,7 @@ One 57 × 57 height field becomes a watershed, a printable relief and a four-bar
 
 - **Share a selection.** Choose projects and put them in order in the [showcase editor](https://ttkk-tk.github.io/show/en/), or download an [illustrated one-page PDF](https://ttkk-tk.github.io/brief/en/) with working links.
 - **Follow the evidence.** The [directory](https://ttkk-tk.github.io/en/work/) links to eight working tools. The [project notes](https://ttkk-tk.github.io/notes/en/) let you replay a specific change in each one. The [build log](https://ttkk-tk.github.io/log/en/) points to the exact source revisions.
-- **Present offline.** Extract the [Windows x64 site bundle (23.80 MB)](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/download/personal-v1.1.0/TTKK-Site-Demo-windows-x64.zip) and open `Portfolio.exe`. Version 1.1 includes six labs, two captioned films, eight notes, eight tools and a portable showcase booklet. [All platforms and checksums](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.1.0) · [Native verification on three operating systems](https://github.com/TTKK-TK/TTKK-TK.github.io/actions/runs/46949971448)
+- **Present offline.** Extract the [Windows x64 site bundle (26.84 MB)](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/download/personal-v1.2.0/TTKK-Site-Demo-windows-x64.zip) and open `Portfolio.exe`. Version 1.2 includes six labs, two captioned films, eight notes, eight tools plus experiment records, PNG posters and portable showcase booklets. [All platforms and checksums](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v1.2.0) · [Native verification on three operating systems](https://github.com/TTKK-TK/TTKK-TK.github.io/actions/runs/46962073507)
 
 ## Work on the site
 

@@ -1,24 +1,81 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "labCount": 6,
-  "fileCount": 524,
-  "previous": [
+  "fileCount": 534,
+  "date": "2026-12-03",
+  "siteCommit": "f07e0803280a75ff7e015d45b600b9ecbe5bcfab",
+  "run": "46962073507",
+  "summary": {
+    "zh": "复算台可导出带 33 项对照的实验记录。自选作品可生成 PNG 海报和 A4 展示册，两部录像另附 MP4。",
+    "en": "Export a record of 33 side-by-side checks, make a PNG poster or A4 booklet of selected projects, and play both films as MP4."
+  },
+  "files": [
     {
-      "version":"1.0.0","labCount":4,"fileCount":445,"date":"2026-12-03",
-      "siteCommit":"774dbd848d4140cfd6a973b3fe7c244a4b0c029b","run":"46940041535",
-      "files":[
-        {"platform":"windows-x64","bytes":22834663,"sha256":"5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"},
-        {"platform":"linux-x64","bytes":22758844,"sha256":"465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"},
-        {"platform":"macos-arm64","bytes":22588763,"sha256":"d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"}
-      ]
+      "platform": "windows-x64",
+      "bytes": 26844818,
+      "sha256": "e16e0bae19eb233b81da5b179430dfdc5a4db1b833102c82acaea09371636122"
+    },
+    {
+      "platform": "linux-x64",
+      "bytes": 26768996,
+      "sha256": "7b2eb328ca029a92995c8877f135c1e6bd32dee7fd585ccf869f19affa86a7ee"
+    },
+    {
+      "platform": "macos-arm64",
+      "bytes": 26598917,
+      "sha256": "9cdeee145af6548829fbf31c63b1a276bd8b3cfa22e44a0604482a486ab6bb50"
     }
   ],
-  "date": "2026-12-03",
-  "siteCommit": "234478e2f31d1a0a18fa10020c36da1cef5ea9ab",
-  "run": "46949971448",
-  "files": [
-    {"platform":"windows-x64","bytes":23798472,"sha256":"4ea31e8ece181e725c3d2c16548fcb722533b89dce9e125cf25da9c4d1093e03"},
-    {"platform":"linux-x64","bytes":23722648,"sha256":"df167e1de126d73ab65efcdd536c8777a023983003b199c2912b122414ac49af"},
-    {"platform":"macos-arm64","bytes":23552568,"sha256":"0b757944215fd74de749a6fef062d1def2c2b04b9b2b073bbdd229be9f0f635d"}
+  "previous": [
+    {
+      "version": "1.1.0",
+      "labCount": 6,
+      "fileCount": 524,
+      "date": "2026-12-03",
+      "siteCommit": "234478e2f31d1a0a18fa10020c36da1cef5ea9ab",
+      "run": "46949971448",
+      "files": [
+        {
+          "platform": "windows-x64",
+          "bytes": 23798472,
+          "sha256": "4ea31e8ece181e725c3d2c16548fcb722533b89dce9e125cf25da9c4d1093e03"
+        },
+        {
+          "platform": "linux-x64",
+          "bytes": 23722648,
+          "sha256": "df167e1de126d73ab65efcdd536c8777a023983003b199c2912b122414ac49af"
+        },
+        {
+          "platform": "macos-arm64",
+          "bytes": 23552568,
+          "sha256": "0b757944215fd74de749a6fef062d1def2c2b04b9b2b073bbdd229be9f0f635d"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "labCount": 4,
+      "fileCount": 445,
+      "date": "2026-12-03",
+      "siteCommit": "774dbd848d4140cfd6a973b3fe7c244a4b0c029b",
+      "run": "46940041535",
+      "files": [
+        {
+          "platform": "windows-x64",
+          "bytes": 22834663,
+          "sha256": "5f597712478f1777ff320d144faaa80fe853759eebb86c58d78e4cf6a6d5cfe1"
+        },
+        {
+          "platform": "linux-x64",
+          "bytes": 22758844,
+          "sha256": "465be5885850b271c15a3c633aecf7f205807d73c0318d6ff1ca385f2acfa119"
+        },
+        {
+          "platform": "macos-arm64",
+          "bytes": 22588763,
+          "sha256": "d2f698d9c6d0f33b44673969dbbecee0273fbe55f4eadf912d0f0f3fa66b3df1"
+        }
+      ]
+    }
   ]
 }

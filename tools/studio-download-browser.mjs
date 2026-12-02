@@ -65,6 +65,8 @@ try {
           { kind, version: 'v' + entry.version, platform: file.platform },
         );
         checked++;
+        assert.equal(await page.locator('#matched-release').getAttribute('href'),
+          'https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v'+entry.version);
       }
     await input.setInputFiles({
       name: 'wrong.zip',
@@ -74,6 +76,7 @@ try {
     await page.waitForFunction(
       () => document.getElementById('file-status').dataset.result === 'size',
     );
+    assert.ok(await page.locator('#matched-release').isHidden());
     const first = release.files[0];
     await input.setInputFiles({
       name: 'same-size.zip',

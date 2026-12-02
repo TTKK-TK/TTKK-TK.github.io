@@ -76,6 +76,8 @@
 .instructions {
   margin: 1rem 0;
 }
+.kit-choice a,#matched-release{text-decoration:underline;text-underline-offset:.22em;color:#2b5134}
+.changes{margin:.8rem 0}.changes summary{width:fit-content;font-weight:650}.changes p{max-width:65ch;line-height:1.6;margin:.45rem 0}
 .verification {
   border: 1px solid var(--line);
   background: #edf1e6;

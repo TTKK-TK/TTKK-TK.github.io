@@ -1,12 +1,15 @@
 import { socialHeadFor } from '../social/sections.mjs';
 const origin = 'https://ttkk-tk.github.io';
 const github = 'https://github.com/TTKK-TK/TTKK-TK.github.io';
+const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const platforms = [
   ['windows-x64', 'Windows x64', 'Portfolio.exe'],
   ['linux-x64', 'Linux x64', './Portfolio'],
   ['macos-arm64', 'macOS · Apple silicon', './Portfolio'],
 ];
 function validateEntry(release) {
+  if(release.summary!==undefined&&!['zh','en'].every(lang=>typeof release.summary?.[lang]==='string'&&release.summary[lang].trim()&&release.summary[lang].length<=400))
+    throw Error('Invalid release summary');
   if (
     !/^\d+\.\d+\.\d+$/.test(release.version) ||
     !/^\d+$/.test(release.run) ||
@@ -106,9 +109,11 @@ export function renderStudioDownload(locale, release) {
     <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="${origin}/download/studio/${suffix}"><link rel="alternate" hreflang="zh-CN" href="${origin}/download/studio/"><link rel="alternate" hreflang="en" href="${origin}/download/studio/en/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/download/studio/studio.css"></head>
     <body><a href="#main" class="skip">${en ? 'Skip to downloads' : '跳到下载'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${suffix}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/${suffix}">${t.home}</a><a class="language" href="${en ? '/download/studio/' : '/download/studio/en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.other}</a></nav></div></header>
     <main id="main" class="shell release"><div class="release-head"><p class="release-id">v${release.version} · <time datetime="${release.date}">${release.date}</time></p><h1>${t.title}<span>.</span></h1><p>${t.intro}</p></div>
-    <div class="packages">${cards}</div><p class="instructions">${t.instructions}</p>
-    <section class="verification"><h2>${t.verify}<span>.</span></h2><p>${t.explain}</p><label id="pick" hidden>${t.pick}<input id="archive-file" type="file" accept=".zip,application/zip"></label><p id="file-status" role="status" aria-label="${t.report}"></p>
+    <div class="packages">${cards}</div><p class="instructions">${t.instructions} ${en?'The bundled site and tools run offline. GitHub source pages and public QR links need a connection.':'包内网站和工具可以断网使用。浏览 GitHub 原文件、扫码打开公开网址时需要联网。'}</p>
+    ${release.summary?`<details class="changes"><summary>${en?'What’s in version ':'这个版本收录了什么 · v'}${release.version}</summary><p>${escapeText(release.summary[locale])}</p></details>`:''}
+    <p class="kit-choice"><a href="/download/${suffix}">${en?'Only need the eight tools? Get the smaller tools-only kit.':'只想运行八个工具？下载较小的工具合集。'}</a></p>
+    <section class="verification"><h2>${t.verify}<span>.</span></h2><p>${t.explain}</p><label id="pick" hidden>${t.pick}<input id="archive-file" type="file" accept=".zip,application/zip"></label><p id="file-status" role="status" aria-label="${t.report}"></p><a id="matched-release" hidden></a>
     <details><summary>${t.manual}</summary><dl><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\u005cTTKK-Site-Demo-windows-x64.zip -Algorithm SHA256</code></dd><dt>Linux</dt><dd><code>sha256sum TTKK-Site-Demo-linux-x64.zip</code></dd><dt>macOS</dt><dd><code>shasum -a 256 TTKK-Site-Demo-macos-arm64.zip</code></dd></dl></details></section>
     <p class="release-links"><a href="${releaseURL}">${t.release}</a><a href="${base}SHA256SUMS">${t.files}</a><a href="${github}/actions/runs/${release.run}">${t.checks}</a></p><p class="snapshot">${t.sample} <a href="${github}/commit/${release.siteCommit}">${t.code} ${release.siteCommit.slice(0, 7)}</a></p>
-    ${archive}</main><script type="application/json" id="release-files">${JSON.stringify(knownFiles)}</script><script type="module" src="/download/studio/check-file.mjs"></script></body></html>`;
+    ${archive}<p class="snapshot">${en?'More from the live site':'网页版还可以'} · <a href="/log/terrain/${suffix}">${en?'Run the terrain performance study':'复跑山体性能实测'}</a> · <a href="/pocket/${suffix}#books">${en?'Download the field notes as an EPUB':'单独下载手记电子书'}</a></p></main><script type="application/json" id="release-files">${JSON.stringify(knownFiles)}</script><script type="module" src="/download/studio/check-file.mjs"></script></body></html>`;
 }

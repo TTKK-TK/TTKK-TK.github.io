@@ -20,13 +20,15 @@ if (typeof document !== 'undefined' && globalThis.crypto?.subtle) {
   const files = JSON.parse(document.querySelector('#release-files').textContent);
   const pick = document.querySelector('#pick'),
     input = document.querySelector('#archive-file'),
-    status = document.querySelector('#file-status');
+    status = document.querySelector('#file-status'),
+    releaseLink=document.querySelector('#matched-release');
   pick.hidden = false;
   let generation = 0;
   input.addEventListener('change', async () => {
     const id = ++generation,
       file = input.files[0];
     delete status.dataset.result;
+    if(releaseLink){releaseLink.hidden=true;releaseLink.removeAttribute('href');}
     if (!file) {
       status.textContent = '';
       return;
@@ -43,6 +45,11 @@ if (typeof document !== 'undefined' && globalThis.crypto?.subtle) {
         status.textContent = en
           ? `${label} · ${version}${result.platform} · ${size}. The SHA-256 matches the release.`
           : `${label} · ${version}${result.platform} · ${size}。SHA-256 与发行版一致。`;
+        if(releaseLink&&/^\d+\.\d+\.\d+$/.test(result.version)){
+          releaseLink.href='https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/personal-v'+result.version;
+          releaseLink.textContent=en?'Open the release record for v'+result.version:'查看 v'+result.version+' 的正式发行记录';
+          releaseLink.hidden=false;
+        }
       } else if (result.state === 'size')
         status.textContent = en
           ? `Size differs · ${size}. This size does not match a listed site ZIP.`
