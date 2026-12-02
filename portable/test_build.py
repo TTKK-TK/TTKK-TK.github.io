@@ -13,6 +13,10 @@ SPEC.loader.exec_module(builder)
 
 
 class BundleTests(unittest.TestCase):
+    def test_dynamic_presentation_destinations_are_local(self):
+        text = '<script id="deck" type="application/json">{"link":"https://ttkk-tk.github.io/SlotMosaic/"}</script>'
+        self.assertIn('{"link":"/SlotMosaic/"}', builder.local_html(text))
+
     def test_online_identity_and_pinned_source_links(self):
         pin = "a" * 40
         text = (

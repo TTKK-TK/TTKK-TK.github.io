@@ -76,8 +76,6 @@ def read_site(revision):
         if name + "/index.html" in listed:
             features.append(name)
             names.update(group)
-    if "jitter" in features:
-        names.update(listed.intersection(rules["optionalSamples"]))
     absent = names - listed
     if absent:
         raise ValueError(
@@ -162,10 +160,17 @@ def local_html(text):
             flags=re.I,
         )
 
-    return re.sub(
+    markup = re.sub(
         r"<(?:a|link|script|source|track|img|video|audio|iframe|form|object|meta)\b[^>]*>",
         tag,
         text,
+        flags=re.I | re.S,
+    )
+    # The presentation builder reads its live destinations from inline JSON.
+    return re.sub(
+        r'(<script\b[^>]*\btype=["\']application/json["\'][^>]*>)(.*?)(</script\s*>)',
+        lambda m: m[1] + m[2].replace("https://ttkk-tk.github.io/", "/") + m[3],
+        markup,
         flags=re.I | re.S,
     )
 

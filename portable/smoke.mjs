@@ -21,9 +21,17 @@ const server = spawn(executable, ["--no-browser"], {
   stdio: ["ignore", "pipe", "pipe"],
 });
 const denied = createServer((_req, res) => res.writeHead(403).end());
-denied.on("connect", (_req, socket) =>
-  socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n"),
-);
+function handleDisconnect(error) {
+  if (!["ECONNRESET", "EPIPE"].includes(error.code)) throw error;
+}
+denied.on("clientError", (error, socket) => {
+  socket.destroy();
+  handleDisconnect(error);
+});
+denied.on("connect", (_req, socket) => {
+  socket.on("error", handleDisconnect);
+  socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
+});
 let browser,
   active = "/";
 try {
@@ -104,7 +112,8 @@ try {
   await open("/prints/");
   await text("caption", "315°");
   await p.locator("#settings").waitFor();
-  await open("/show/");
+  await open("/show/?pick=slotmosaic&step=1");
+  assert.equal(await p.locator("#demo").getAttribute("href"), "/SlotMosaic/");
   await open("/find/");
   await open("/checks/");
   assert.equal(await p.locator("[data-refresh]:visible").count(), 0);
@@ -151,6 +160,32 @@ try {
   assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
   for (const name of source.personal_site.optional_features)
     await open("/" + name + "/");
+  if (source.personal_site.optional_features.includes("jitter")) {
+    await open("/jitter/");
+    await p.locator("#profile").selectOption("steady");
+    await text("late-a", "0");
+    await p.locator("#play-a").click();
+    await p.waitForFunction(
+      () => parseFloat(document.querySelector("#clock").textContent) > 0.15,
+    );
+    await p.locator("#stop").click();
+    const manifest = JSON.parse(
+      await readFile(join(site, "..", "CONTENTS.json"), "utf8"),
+    );
+    const audio = manifest.website_files.filter(
+      (f) => f.path.startsWith("jitter/samples/") && f.path.endsWith(".wav"),
+    );
+    assert.equal(audio.length, 26);
+    for (const entry of audio) {
+      const res = await c.request.get(new URL("/" + entry.path, url).href, {
+        headers: { Range: "bytes=0-11" },
+      });
+      assert.equal(res.status(), 206);
+      const header = await res.body();
+      assert.equal(header.toString("ascii", 0, 4), "RIFF");
+      assert.equal(header.toString("ascii", 8, 12), "WAVE");
+    }
+  }
   await open("/SlotMosaic/");
   await text("moveCount", "3 场");
   await open("/ToneWeft/");

@@ -158,6 +158,7 @@
   ],
   "features": {
     "jitter": [
+      "assets/personal/lab-jitter.webp",
       "jitter/app.mjs",
       "jitter/en/index.html",
       "jitter/index.html",
@@ -165,16 +166,32 @@
       "jitter/samples/default-a.wav",
       "jitter/samples/default-b.wav",
       "jitter/samples/default.csv",
+      "jitter/samples/pulse-105.wav",
+      "jitter/samples/pulse-110.wav",
+      "jitter/samples/pulse-115.wav",
+      "jitter/samples/pulse-120.wav",
+      "jitter/samples/pulse-15.wav",
+      "jitter/samples/pulse-150.wav",
+      "jitter/samples/pulse-20.wav",
+      "jitter/samples/pulse-25.wav",
+      "jitter/samples/pulse-30.wav",
+      "jitter/samples/pulse-40.wav",
+      "jitter/samples/pulse-45.wav",
+      "jitter/samples/pulse-50.wav",
+      "jitter/samples/pulse-55.wav",
+      "jitter/samples/pulse-60.wav",
+      "jitter/samples/pulse-65.wav",
+      "jitter/samples/pulse-70.wav",
+      "jitter/samples/pulse-75.wav",
+      "jitter/samples/pulse-80.wav",
+      "jitter/samples/pulse-85.wav",
+      "jitter/samples/pulse-90.wav",
+      "jitter/samples/steady-15.wav",
+      "jitter/samples/steady-150.wav",
+      "jitter/samples/steady-20.wav",
+      "jitter/samples/steady-25.wav",
       "jitter/style.css",
       "jitter/transport.mjs"
     ]
-  },
-  "optionalSamples": [
-    "jitter/samples/pulse-65.wav",
-    "jitter/samples/pulse-135.wav",
-    "jitter/samples/steady-35.wav",
-    "jitter/samples/steady-65.wav",
-    "jitter/samples/steady-95.wav",
-    "jitter/samples/steady-135.wav"
-  ]
+  }
 }
