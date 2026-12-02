@@ -7,7 +7,7 @@ const fields = {
   audio: { profile: 'profile', buffer: 'buffer', packet: 'packet' },
   print: { angle: 'angle', gap: 'gap', ink: 'ink' },
   score: { line: 'line', scale: 'scale', bpm: 'bpm' },
-  clocks: { mode: 'mode', count: 'rounds', offset: 'offset' },
+  clocks: { mode: 'mode', count: 'rounds', offset: 'offset', forward: 'forward', reverse: 'reverse', work: 'work' },
 };
 
 export function readSharedCase(query) {
@@ -37,6 +37,7 @@ export function caseURL(lang, id, input) {
     url = new URL(lang === 'en' ? '/bench/en/' : '/bench/', origin);
   url.searchParams.set('case', id);
   for (const [key, name] of Object.entries(fields[id])) {
+    if(id==='clocks'&&((values.mode==='zero'&&key==='forward')||(['zero','sym'].includes(values.mode)&&key==='reverse')))continue;
     const value = values[key],
       baseline = defaults[id][key];
     if (JSON.stringify(value) !== JSON.stringify(baseline))

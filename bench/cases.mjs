@@ -1,6 +1,9 @@
+import {defaults as clockDefaults,settings as clockSettings} from '../clocks/model.mjs';
+
 const originalIds=['water','routes','audio','print'];
 export const ids=[...originalIds,'score','clocks'];
-export const defaults={water:{gate:4},routes:{from:'A',to:'G',closed:['DE']},audio:{profile:'pulse',buffer:35,packet:3},print:{angle:315,gap:2,ink:'moss'},score:{line:'ridge',scale:'major',bpm:96},clocks:{mode:'asym',count:4,offset:12}};
+const {mode,count,offset,forward,reverse,work}=clockDefaults;
+export const defaults={water:{gate:4},routes:{from:'A',to:'G',closed:['DE']},audio:{profile:'pulse',buffer:35,packet:3},print:{angle:315,gap:2,ink:'moss'},score:{line:'ridge',scale:'major',bpm:96},clocks:{mode,count,offset,forward,reverse,work}};
 export const sources={
   water:['field/hydrology.mjs','bench/reference.mjs'],routes:['routes/model.mjs','bench/reference.mjs'],
   audio:['jitter/model.mjs','bench/reference.mjs'],print:['prints/plate.mjs','assets/personal-terrain.mjs','bench/reference.mjs'],
@@ -23,8 +26,15 @@ export function cleanInput(id,x){
     return {angle:x.angle,gap:x.gap,ink:x.ink};
   if(id==='score'&&['ridge','meridian','ascent','descent'].includes(x.line)&&['major','minor'].includes(x.scale)&&int(x.bpm,60,144))
     return {line:x.line,scale:x.scale,bpm:x.bpm};
-  if(id==='clocks'&&['asym','sym','zero','fault'].includes(x.mode)&&int(x.count,1,4)&&int(x.offset,-60,60))
-    return {mode:x.mode,count:x.count,offset:x.offset};
+  if(id==='clocks'&&['asym','sym','zero','fault'].includes(x.mode)&&int(x.count,1,4)&&int(x.offset,-60,60)){
+    // The first version-2 files had only mode/count/offset; their original link and
+    // processing times come from the original clock model when these fields are absent.
+    const values={...defaults.clocks,...x};
+    if(int(values.forward,0,80)&&int(values.reverse,0,80)&&int(values.work,0,24)){
+      const {mode,count,offset,forward,reverse,work}=clockSettings(values);
+      return {mode,count,offset,forward,reverse,work};
+    }
+  }
   throw Error('Invalid case conditions');
 }
 export function exportRecord(inputs,finished){

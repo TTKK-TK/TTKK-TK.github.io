@@ -8,7 +8,7 @@ import {renderBenchReport} from './report.mjs';
 
 const extreme={water:{gate:9},routes:{from:'G',to:'A',closed:['AB','AC','BD','BE','CD','CF','DE','DF','EG','FG']},
   audio:{profile:'steady',buffer:150,packet:120},print:{angle:345,gap:1,ink:'clay'},
-  score:{line:'descent',scale:'minor',bpm:144},clocks:{mode:'fault',count:4,offset:-60}};
+  score:{line:'descent',scale:'minor',bpm:144},clocks:{mode:'fault',count:4,offset:-60,forward:0,reverse:80,work:24}};
 const when='2030-01-02T03:04:05.000Z';
 test('six boundary inputs preserve all 33 computed pairs, artifact hashes and high-density details',async()=>{
   const saved=Object.fromEntries(await Promise.all(ids.map(async id=>[id,await runCase(id,extreme[id])])));

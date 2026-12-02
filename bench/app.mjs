@@ -10,10 +10,17 @@ const fields=$('fields'),saved={},inputs=structuredClone(defaults),status=Object
 let selected='water',ready=false,busy=false,token=0,job=[],phase='',active=null,lastURL='';
 const linked=readSharedCase(location.search);
 if(linked){selected=linked.id;inputs[selected]=linked.input;}
+function independentDelays(c){
+  return {forward:c.mode==='zero'?defaults.clocks.forward:c.forward,
+    reverse:['zero','sym'].includes(c.mode)?defaults.clocks.reverse:c.reverse};
+}
+let clockDelays=independentDelays(inputs.clocks);
 const make=(tag,content,klass)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;if(klass)el.className=klass;return el;};
 function configure(key,value){
-  try{inputs[selected]=cleanInput(selected,{...inputs[selected],[key]:value});}
+  const restoreDelays=selected==='clocks'&&key==='mode'?clockDelays:{};
+  try{inputs[selected]=cleanInput(selected,{...inputs[selected],...restoreDelays,[key]:value});}
   catch{return;}
+  if(selected==='clocks'&&['forward','reverse'].includes(key))clockDelays[key]=value;
   delete saved[selected];status[selected]='idle';$('file-status').textContent='';
   $('activity').textContent=t('条件已变，可以重新运行。','Inputs changed. Ready to rerun.');preview();refresh();
 }
@@ -61,6 +68,9 @@ function conditionFields(){
     select('mode',t('链路条件','Link conditions'),[['asym',t('往返不同速','Asymmetric')],['sym',t('往返同速','Symmetric')],['zero',t('零延迟','Zero delay')],['fault',t('第 4 轮时间戳偏移','Shifted fourth exchange')]]);
     range('count',t('交换轮数','Exchanges'),1,4,1);
     range('offset',t('模拟钟差','Simulated offset'),-60,60,1,' ms');
+    range('forward',t('首轮去程 A → B','First outbound trip A → B'),0,80,1,' ms');
+    range('reverse',t('首轮回程 B → A','First return trip B → A'),0,80,1,' ms');
+    range('work',t('首轮 B 处理','First peer turnaround'),0,24,1,' ms');
   }
   const links=$('source-links');links.replaceChildren(...sources[id].map(path=>{const a=make('a',path);a.href=new URL(path,base).href;return a;}));
   preview();
@@ -76,10 +86,16 @@ function preview(){
   $('share-status').textContent='';
   $('case-copy-fallback').hidden=true;
   if(id==='routes')dest.search=new URLSearchParams({from:c.from,to:c.to,off:c.closed.join(',')});
-  if(id==='audio')dest.search=new URLSearchParams({net:c.profile,a:c.buffer});
+  if(id==='audio')dest.search=new URLSearchParams({net:c.profile,a:c.buffer,p:c.packet});
   if(id==='print')dest.search=new URLSearchParams({a:c.angle,gap:c.gap,ink:c.ink});
   if(id==='score')dest.search=new URLSearchParams({line:c.line,scale:c.scale,bpm:c.bpm});
-  if(id==='clocks')dest.search=new URLSearchParams({mode:c.mode,n:c.count,z:c.offset});
+  if(id==='clocks'){
+    dest.search=new URLSearchParams({mode:c.mode,f:c.forward,r:c.reverse,p:c.work,n:c.count,z:c.offset});
+    for(const key of ['forward','reverse']){
+      const control=$('input-'+key);control.value=c[key];$('value-'+key).textContent=c[key]+' ms';
+      control.disabled=c.mode==='zero'||(key==='reverse'&&c.mode==='sym');
+    }
+  }
   $('original').href=dest.href;
   const area=$('preview');area.replaceChildren();if(selected!=='water')return;
   const grid=terrainFixture(inputs.water.gate);
@@ -202,6 +218,7 @@ function restore(contents){
   if(new TextEncoder().encode(contents).length>512*1024)throw Error('Record too large');
   const loaded=importInputs(JSON.parse(contents));if(busy)return;
   for(const id of ids){inputs[id]=loaded[id];status[id]='idle';delete saved[id];}
+  clockDelays=independentDelays(inputs.clocks);
   conditionFields();refresh();$('activity').textContent=idleSummary();$('file-status').textContent=t('条件已载入，等待重新运行。','Inputs loaded. Run again to compute fresh results.');
 }
 $('restore').addEventListener('click',()=>{

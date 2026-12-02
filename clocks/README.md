@@ -4,6 +4,8 @@
 
 Observe one to four deterministic timestamp exchanges. Choose symmetric, asymmetric, zero-delay or deliberately conflicting records. Adjust the first outbound, return and peer turnaround times. Reveal the simulated offset to compare it with a single-exchange or joint midpoint. The horizontal timeline places events by the numeric readings of each clock. Clocks with different offsets can give an arrow a negative horizontal displacement.
 
+“Check these conditions independently” opens the local Reproduction Bench with the same scenario, outward and return delays, peer processing time, exchange count and simulated offset. The selected display row and the truth overlay affect presentation only. Opening the original clock experiment from the bench reproduces the same four timestamps for every exchange. With JavaScript disabled, the link opens the original default case.
+
 ## Model
 
 Define θ as peer time B minus local time A at the same instant. Clocks advance at equal rates, θ is constant, processing and both link delays are nonnegative, and timestamps identify send and receive events. Times are integer milliseconds in this simulation. From A’s viewpoint, causal event order requires:

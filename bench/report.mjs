@@ -9,7 +9,8 @@ const inputNames={
   profile:['到达轨迹','Arrival trace'],buffer:['缓冲 / ms','Playout buffer / ms'],packet:['包号','Packet number'],
   angle:['方位角 / °','Azimuth / °'],gap:['等高线层间隔','Contour layer interval'],ink:['印色','Ink'],
   line:['取样剖面','Transect'],scale:['音阶','Scale'],bpm:['速度 / BPM','Tempo / BPM'],
-  mode:['往返条件','Exchange mode'],count:['交换轮数','Exchanges'],offset:['模拟钟差 / ms','Simulated offset / ms']
+  mode:['往返条件','Exchange mode'],count:['交换轮数','Exchanges'],offset:['模拟钟差 / ms','Simulated offset / ms'],
+  forward:['首轮去程 / ms','First outbound trip / ms'],reverse:['首轮回程 / ms','First return trip / ms'],work:['首轮对端处理 / ms','First peer turnaround / ms']
 };
 const css=`
 *{box-sizing:border-box}html{color:#1f342b;background:#eaf0e8;font:16px/1.54 system-ui,"Microsoft YaHei",sans-serif}

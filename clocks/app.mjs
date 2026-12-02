@@ -1,4 +1,5 @@
 import {defaults,fromQuery,toQuery,experiment,asRecord,asCSV} from './model.mjs';
+import {caseURL} from '../bench/share.mjs';
 
 const $=id=>document.getElementById(id),en=document.documentElement.lang==='en',t=(zh,english)=>en?english:zh;
 const NS='http://www.w3.org/2000/svg',small=matchMedia('(max-width:600px)'),lime='#d8e898',aqua='#a1dae1';
@@ -111,6 +112,8 @@ function exportLinks(){
 }
 function apply(raw,store=true){
   run=experiment(raw);syncControls();timeline();drawBounds();details();exportLinks();
+  const check=caseURL(en?'en':'zh','clocks',run.config);
+  $('recheck').setAttribute('href',(en?'../../bench/en/':'../bench/')+check.search);
   const q=toQuery(run.config).toString(),local=new URL(location.href),other=new URL($('lang').href);
   local.search=q;other.search=q;$('lang').href=other.href;
   const fixed=new URL(en?'https://ttkk-tk.github.io/clocks/en/':'https://ttkk-tk.github.io/clocks/');fixed.search=q;$('share').href=fixed.href;

@@ -18,6 +18,27 @@ function feasible(rows){
   }
   return hits;
 }
+async function roundTrip(p,base,locale,query){
+  const suffix=locale==='en'?'en/':'';
+  await p.goto(base+'/clocks/'+suffix+'?'+query);await p.locator('#lab').waitFor();
+  const original=JSON.parse(await fileFor(p,'json')),cfg=original.settings;
+  const target=await p.locator('#recheck').evaluate(a=>a.href);
+  assert.equal(new URL(target).origin,base);assert.equal(new URL(target).pathname,'/bench/'+suffix);
+  await p.locator('#recheck').click();await p.waitForFunction(()=>!document.querySelector('#one').disabled);
+  for(const k of ['mode','count','offset','forward','reverse','work'])assert.equal(await p.locator('#input-'+k).inputValue(),String(cfg[k]));
+  assert.equal(await p.locator('#input-forward').isDisabled(),cfg.mode==='zero');
+  assert.equal(await p.locator('#input-reverse').isDisabled(),['zero','sym'].includes(cfg.mode));
+  await p.locator('#one').click();await p.waitForFunction(()=>!document.querySelector('#one').disabled);
+  const record=JSON.parse(await fileFor(p,'download')),report=record.cases[0];
+  assert.equal(record.completed,1);assert.equal(report.status,'pass');
+  assert.deepEqual(report.evidence.observations,original.observations.map(({t1,t2,t3,t4})=>({t1,t2,t3,t4})));
+  const candidates=feasible(original.observations);
+  assert.deepEqual(report.comparisons.find(row=>row.key==='clockJoint').expected,candidates.length?[candidates[0]/2,candidates.at(-1)/2]:null);
+  const back=new URL(await p.locator('#original').getAttribute('href'));
+  assert.equal(back.origin,base);assert.deepEqual(Object.fromEntries(back.searchParams),{mode:cfg.mode,f:String(cfg.forward),r:String(cfg.reverse),p:String(cfg.work),n:String(cfg.count),z:String(cfg.offset)});
+  await p.locator('#original').click();await p.locator('#lab').waitFor();
+  assert.deepEqual(JSON.parse(await fileFor(p,'json')).observations,original.observations);
+}
 try{
   if(shots)await mkdir(shots,{recursive:true});
   browser=await engines[engine].launch({headless:true,executablePath:process.env.BROWSER_BIN||undefined});
@@ -52,5 +73,20 @@ try{
   if(shots)await p.screenshot({path:join(shots,'clocks-en-mobile.png'),fullPage:true});
   if(process.env.CLOCKS_AXE_FILE){await p.addScriptTag({path:process.env.CLOCKS_AXE_FILE});const issues=await p.evaluate(async()=>(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));assert.deepEqual(issues,[]);}
   const plain=await browser.newContext({javaScriptEnabled:false}),fallback=await plain.newPage();await fallback.goto(base+'/clocks/en/');assert.ok(await fallback.locator('noscript h2').isVisible());assert.match(await fallback.locator('noscript').innerText(),/1042 ms/);
-  await plain.close();assert.deepEqual(errors,[]);console.log(engine+' verified four hand-derived readings, offline controls and downloads, half-ms enumeration from CSV/JSON, turnarounds, hidden truth, contradictions, sharing, keyboard and 320px.');
+  for(const lang of ['zh','en']){
+    const path=lang==='en'?'en/':'';
+    await fallback.goto(base+'/clocks/'+path);
+    assert.equal(await fallback.locator('#recheck').evaluate(a=>a.href),base+'/bench/'+path+'?case=clocks');
+    assert.equal(await fallback.locator('.experiment-links a').last().evaluate(a=>a.href),base+'/lab/'+path);
+    for(const q of ['mode=asym&f=0&r=80&p=24&n=4&z=-60','mode=sym&f=73&p=19&n=3&z=11','mode=zero&p=0&n=1&z=60','mode=fault&f=80&r=0&p=24&n=4&z=-60'])await roundTrip(p,base,lang,q);
+  }
+  await p.goto(base+'/bench/en/?case=clocks');await p.waitForFunction(()=>!document.querySelector('#one').disabled);
+  await p.locator('#input-forward').press('End');await p.locator('#input-reverse').press('Home');await p.locator('#input-work').press('End');
+  await p.locator('#input-mode').selectOption('sym');assert.equal(await p.locator('#input-reverse').inputValue(),'80');
+  await p.locator('#input-mode').selectOption('zero');assert.equal(await p.locator('#input-forward').inputValue(),'0');
+  await p.locator('#input-mode').selectOption('asym');assert.deepEqual(await Promise.all(['forward','reverse','work'].map(k=>p.locator('#input-'+k).inputValue())),['80','0','24']);
+  await p.locator('#original').click();await p.locator('#lab').waitFor();assert.deepEqual(await p.locator('.events strong').allInnerTexts(),['1000 ms','1092 ms','1116 ms','1104 ms']);
+  await p.goto(base+'/bench/en/?case=audio&profile=steady&buffer=150&packet=120');await p.locator('#original').click();
+  await p.waitForFunction(()=>document.querySelector('#packet')?.value==='120');
+  await plain.close();assert.deepEqual(errors,[]);console.log(engine+' verified hand-derived clock readings, downloadable conditions, eight bilingual clock/bench round trips, zero and symmetric controls, old links, and the selected audio packet.');
 }finally{await browser?.close();server.close();}

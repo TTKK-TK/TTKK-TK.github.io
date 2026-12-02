@@ -10,7 +10,7 @@ test('all six share links round-trip defaults and changes in either language', (
     audio: { profile: 'steady', buffer: 150, packet: 120 },
     print: { angle: 345, gap: 3, ink: 'clay' },
     score: { line: 'ascent', scale: 'minor', bpm: 144 },
-    clocks: { mode: 'fault', count: 3, offset: -60 },
+    clocks: { mode: 'fault', count: 3, offset: -60, forward:0,reverse:80,work:24 },
   };
   for (const lang of ['zh', 'en'])
     for (const [id, options] of Object.entries(changes))

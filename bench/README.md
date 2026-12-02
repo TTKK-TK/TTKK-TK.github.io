@@ -21,6 +21,8 @@ A version-2 `ttkk-reproduction-bench` file stores the six inputs, completed case
 
 Each case also has a public link to its current inputs. For example, [try the shifted fourth clock exchange](https://ttkk-tk.github.io/bench/en/?case=clocks&mode=fault). Opening a shared URL or switching languages restores the selected case and its settings. The visitor can then run a fresh comparison.
 
+The clock case also carries the first outbound and return delays (0–80 ms) and peer processing time (0–24 ms). Older version-2 records and links without these fields still start from 30, 10 and 5 ms. Symmetric mode sets the return delay equal to the outbound delay, and zero-delay mode sets both to zero. The clock experiment and bench link to one another on the same origin, including the offline launcher. For audio, the return link preserves the selected packet number.
+
 Loading a JSON file or pasting its contents restores only validated inputs; the bench ignores previously claimed passes and differences and requires a new calculation. The paste option also works on browser ports whose network-offline mode disables file reads. Each case is bounded. Cancellation is cooperative at phase boundaries; the page remains interactive while the worker runs.
 
 ## Checks

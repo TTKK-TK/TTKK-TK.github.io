@@ -13,7 +13,7 @@ const engines=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'pla
 const engine=process.env.BENCH_ENGINE||'chromium';
 const root=process.env.BENCH_REPORT_DIR||await mkdtemp(join(tmpdir(),'bench-report-'));await mkdir(root,{recursive:true});
 const settings={water:{gate:9},routes:{from:'G',to:'A',closed:edgeIds},audio:{profile:'steady',buffer:150,packet:120},
-  print:{angle:345,gap:1,ink:'clay'},score:{line:'descent',scale:'minor',bpm:144},clocks:{mode:'fault',count:4,offset:-60}};
+  print:{angle:345,gap:1,ink:'clay'},score:{line:'descent',scale:'minor',bpm:144},clocks:{mode:'fault',count:4,offset:-60,forward:0,reverse:80,work:24}};
 let browser;const servers=[];
 async function origin(altered=false){
   const changed=new Map();
