@@ -214,8 +214,9 @@ h2 {
 .chapter-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 12px;
+  gap: 6px 12px;
 }
+.chapter-links a { display: inline-flex; align-items: center; min-height: 32px; }
 .chapter-links a,
 .foot a,
 .other {
