@@ -3,10 +3,23 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {ownerFixture,fixtureProject} from './fixtures/owner-studio.mjs';
-import {defaultFeatured,featuredCatalog,renderFeatured,resolveFeatured} from '../tools/personal.mjs';
+import {defaultFeatured,featuredCatalog,renderFeatured,resolveFeatured,renderPersonal} from '../tools/personal.mjs';
 import {loadProfile} from '../tools/profile.mjs';
 
 const request=(f,op,body={})=>fetch(f.origin+'/__studio/'+op,{method:'POST',headers:f.headers,body:JSON.stringify(body)});
+test('the presentation link follows the current homepage selection, including owner works',()=>{
+  const records=[fixtureProject],ids=featuredCatalog(records);
+  for(const selection of [defaultFeatured,['ToneWeft'],[ids.at(-1).id,'SlotMosaic','BasinSketch']]){
+    for(const lang of ['zh','en']){
+      const html=renderPersonal(lang,{...loadProfile(),featured:[...selection]},records);
+      const href=html.match(/data-featured-sequence href="([^"]+)"/)[1].replaceAll('&amp;','&');
+      const url=new URL(href,'https://ttkk-tk.github.io/'+(lang==='en'?'en/':''));
+      assert.equal(url.pathname,lang==='en'?'/show/en/':'/show/');
+      assert.equal(url.searchParams.get('pick'),selection.map(id=>id.toLowerCase()).join(','));
+      assert.equal(url.searchParams.get('step'),'1');
+    }
+  }
+});
 async function json(f,op,body){
   const result=await request(f,op,body);assert.equal(result.status,200);return result.json();
 }

@@ -482,6 +482,7 @@ h3 {
 .card-links a:first-child {
   font-weight: 650;
 }
+.feature-sequence {margin:.8rem 0 0}
 .about-section {
   color: #f5f8ed;
   background: #20382a;

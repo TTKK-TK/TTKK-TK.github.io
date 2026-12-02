@@ -2,6 +2,17 @@ import assert from 'node:assert/strict';
 
 export async function checkShowcase(page, base) {
   await page.setViewportSize({width:320,height:780});
+  for(const lang of ['zh','en']){
+    await page.goto(new URL(lang==='en'?'/en/':'/',base).href);
+    const featured=await page.locator('#projects .work-card h3').allTextContents();
+    await page.locator('[data-featured-sequence]').click();
+    await page.locator('#current-title:not(:empty)').waitFor();
+    assert.equal(new URL(page.url()).pathname,lang==='en'?'/show/en/':'/show/');
+    for(const [i,name] of featured.entries()){
+      if(i)await page.locator('#next').click();
+      assert.equal(await page.locator('#current-title').innerText(),name);
+    }
+  }
   await page.goto(new URL('/show/',base).href);
   const order=page.locator('#order li strong');
   await order.first().waitFor();
