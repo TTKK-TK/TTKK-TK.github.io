@@ -1,0 +1,64 @@
+name: Verify showcase exports
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/showcase-export.yml'
+      - 'show/**'
+      - 'data/projects.mjs'
+      - 'data/owner-projects.json'
+      - 'data/personal-pages.mjs'
+      - 'social/sections.mjs'
+      - 'assets/**'
+      - 'tools/showcase*.mjs'
+      - 'tools/owner-projects.mjs'
+      - 'tools/serve.mjs'
+      - 'package*.json'
+
+permissions:
+  contents: read
+
+jobs:
+  exports:
+    name: Read QR codes from PNG posters and printed A4 pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the locked browser and QR decoder
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Install PDF rendering and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y poppler-utils fonts-noto-cjk
+          pdfinfo -v
+          fc-match 'Noto Sans CJK SC' --format='%{family}\n'
+      - name: Generate bilingual posters and books and decode their printed pages
+        env:
+          SHOWCASE_EXPORT_DIR: ${{ runner.temp }}/showcase-exports
+        run: node tools/showcase-export-browser.mjs
+      - name: Keep example previews when an export fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: showcase-previews-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/showcase-exports/long-*-mobile.png
+            ${{ runner.temp }}/showcase-exports/long-*-preview.png
+            ${{ runner.temp }}/showcase-exports/long-*-poster.png
+            ${{ runner.temp }}/showcase-exports/long-*-book.pdf
+            ${{ runner.temp }}/showcase-exports/zh-*-raster-*.png
+            ${{ runner.temp }}/showcase-exports/en-*-raster-*.png
+          if-no-files-found: ignore
+          retention-days: 3
