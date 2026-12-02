@@ -24,6 +24,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/bench\/(?:(?:en\/)?index\.html|style\.css|(?:app|worker|checks|reference)\.mjs)$/,
   /^\/show\/(?:(?:en\/)?index\.html|show\.(?:css|mjs))$/,
   /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/(?:default(?:-[ab]\.wav|\.csv)|(?:pulse|steady)-(?:15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100|105|110|115|120|125|130|135|140|145|150)\.wav))$/,
   /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,

@@ -13,6 +13,10 @@ export const labs = [
     zh:['等高线版画','选印色、转山体，把等高线印成一张 A4 版画。','/prints/'],
     en:['Contour Press','Turn the relief and choose an ink to make an A4 contour print.','/prints/en/'],
   },image:'lab-prints.webp',alt:{zh:'靛蓝色印墨描出倾斜的山体等高线',en:'Indigo contour lines describe the slopes of a relief block'},tag:{zh:'几何 · 版画',en:'Geometry · Printmaking'}},
+  {page:{
+    zh:['迟到的音符','给同一段旋律多留 60 毫秒，听听有多少音符赶得上。','/jitter/'],
+    en:['Jitter Studio','Give the same melody 60 more milliseconds of buffer and hear which notes arrive in time.','/jitter/en/'],
+  },image:'lab-jitter.webp',alt:{zh:'120 个音频分组的到达延迟，以及两条播放截止线',en:'Arrival delays of 120 audio packets against two playout deadlines'},tag:{zh:'声音 · 网络',en:'Sound · Networks'}},
 ];
 
 export const notes = [

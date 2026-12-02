@@ -121,6 +121,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/prints/en/"/>
   </url>
   <url>
+    <loc>https://ttkk-tk.github.io/jitter/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/jitter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/jitter/en/"/>
+  </url>
+  <url>
+    <loc>https://ttkk-tk.github.io/jitter/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/jitter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/jitter/en/"/>
+  </url>
+  <url>
     <loc>https://ttkk-tk.github.io/notes/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/notes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/notes/en/"/>

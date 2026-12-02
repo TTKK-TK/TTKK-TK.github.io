@@ -113,7 +113,8 @@ h3 { margin-top: .25rem; font-size: clamp(1.65rem,2.5vw,2.5rem); line-height: 1.
 .journal { border-top:1px solid var(--line); background:#edf0e6; }
 .experiments {background:#193329;color:#f4f7eb;padding-block:clamp(2.8rem,5vw,5rem);}
 .experiments h2 b {color:#c0de7d;}
-.lab-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:clamp(1rem,2.2vw,2rem);}
+.lab-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.2vw,2rem);}
+@media(max-width:700px){.lab-list{grid-template-columns:1fr;}}
 .lab-card {display:grid;grid-template-columns:36% 1fr;align-items:stretch;min-height:155px;border:1px solid #526d5b;border-radius:.35rem;overflow:hidden;}
 .lab-card:hover {background:#274a37;}
 .lab-image {display:grid;place-items:center;background:#e6eee2;overflow:hidden;}

@@ -24,4 +24,5 @@ jobs:
       - run: node tour/tests/browser.mjs
       - run: node pocket/tests/browser.mjs
       - run: node prints/browser-smoke.mjs
+      - run: node jitter/browser-smoke.mjs
       - run: node tools/accessibility-browser.mjs

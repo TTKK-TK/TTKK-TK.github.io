@@ -11,7 +11,7 @@ const languages={
 export function renderShowcase(lang){
   const en=lang==='en', t=languages[lang], locale=en?'en':'zh-CN', home=en?'/en/':'/';
   const html=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const labSources={field:'field/hydrology.test.mjs',routes:'routes/model.test.mjs',prints:'prints/plate.test.mjs'};
+  const labSources={field:'field/hydrology.test.mjs',routes:'routes/model.test.mjs',prints:'prints/plate.test.mjs',jitter:'jitter/model.test.mjs'};
   const records=[
     ...projects.map(p=>({id:p.repo.toLowerCase(),name:p.repo,title:p[lang].title,text:p[lang].desc,evidence:p[lang].measure,link:site+'/'+p.repo+'/'+p.path,source:owner+'/'+p.repo+'/blob/main/'+p.evidence,image:'/assets/'+p.image+'.jpg',alt:p[lang].alt})),
     ...labs.map(l=>{
