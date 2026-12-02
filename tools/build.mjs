@@ -304,9 +304,11 @@ export function render(locale, ownerRecords) {
     '</h2><a class="offline-link" href="'+p+(locale==='en'?'checks/en/':'checks/')+'">'+
     (locale==='en'?'Build and deployment records':'查看提交、测试与部署记录')+' ↗</a></div><p class="explain">' +
     l.howText +
-    '</p><table><tbody>' +
+    '</p><div class="evidence-table" role="region" tabindex="0" aria-label="' +
+    (locale === 'en' ? 'Project verification table' : '作品验证方法表') +
+    '"><table><tbody>' +
     methods +
-    '</tbody></table></section>' +
+    '</tbody></table></div></section>' +
     '<footer><div><strong>TTKK-TK</strong><p>' +
     l.note +
     '</p></div><a href="#top">' +

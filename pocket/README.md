@@ -12,9 +12,9 @@ The [resource graph](plan.js) associates each article with both language pages a
 
 | Selection in this edition | Distinct verified files | Response-body bytes |
 | --- | ---: | ---: |
-| Git recovery only | 12 | 118,205 |
-| Original three notes | 22 | 626,594 |
-| All eight notes | 35 | 747,982 |
+| Git recovery only | 12 | 118,319 |
+| Original three notes | 22 | 626,708 |
+| All eight notes | 35 | 748,096 |
 
 The totals exclude browser storage indexes, the update manifest and service-worker overhead. The interface computes counts from the current manifest. Online originals, full tool demos and source links still require a connection. Without JavaScript, all eight static articles can be read online in both languages.
 

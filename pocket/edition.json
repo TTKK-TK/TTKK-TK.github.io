@@ -1,7 +1,7 @@
 {
   "format": 2,
-  "version": "e11b32d0ea1ef1a62a755509f29dd11cb3997316c789a20e43b8cef8e9addf7e",
-  "bytes": 747982,
+  "version": "0c1235a51d889f789389be92211284a047e441905e9339eaf180b3e660ccda24",
+  "bytes": 748096,
   "files": [
     {
       "path": "assets/bricolage-LICENSE.txt",
@@ -120,8 +120,8 @@
     },
     {
       "path": "note.css",
-      "bytes": 22693,
-      "sha256": "81e22e1e69f6474df62b5323208c089967ada568eb0d9f37f6ecf15cbcc30565"
+      "bytes": 22807,
+      "sha256": "22f66abdb4c3982a476ce6a376e9d75117378b56c3efe311eb61b987881e8c47"
     },
     {
       "path": "note.mjs",

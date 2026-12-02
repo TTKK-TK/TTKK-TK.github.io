@@ -703,7 +703,7 @@ footer p {
     display: block;
   }
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.8rem;
     padding-block: 2.35rem 1.4rem;
   }
@@ -755,6 +755,28 @@ footer p {
   }
 }
 @media (max-width: 490px) {
+  .bar,
+  .bar nav,
+  .section-head,
+  .work-jumps,
+  .specimen figcaption {
+    flex-wrap: wrap;
+  }
+  .bar {
+    padding-block: 0.4rem;
+    row-gap: 0.3rem;
+  }
+  .hero-text,
+  .section-head > *,
+  .lab-copy {
+    min-width: 0;
+  }
+  .hero h1,
+  .section-head h2,
+  .lab-copy {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .work-card {
     display: block;
   }

@@ -317,8 +317,13 @@ details .lines {
 }
 @media (max-width: 590px) {
   .mast .shell {
-    height: 58px;
+    height: auto;
+    min-height: 58px;
+    padding-block: 0.35rem;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
   }
+  h1 { overflow-wrap: anywhere; }
   .brand {
     font-size: 18px;
   }
@@ -327,6 +332,7 @@ details .lines {
     height: 25px;
   }
   .mast nav {
+    flex-wrap: wrap;
     font-size: 12px;
     gap: 9px;
   }

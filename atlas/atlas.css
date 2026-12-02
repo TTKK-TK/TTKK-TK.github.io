@@ -153,6 +153,15 @@ dt,
   letter-spacing: -0.03em;
 }
 @media (max-width: 730px) {
+  .sample-controls label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sample-controls select {
+    display: block;
+    margin: 0.2rem 0 0;
+    max-width: 100%;
+  }
   .sample-layout {
     grid-template-columns: 1fr;
   }

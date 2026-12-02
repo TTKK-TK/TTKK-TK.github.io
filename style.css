@@ -399,6 +399,14 @@ table {
   border-collapse: collapse;
   font-size: 14px;
 }
+.evidence-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.evidence-table:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 th,
 td {
   text-align: left;
@@ -524,6 +532,12 @@ footer > a {
   }
 }
 @media (max-width: 460px) {
+  .nav,
+  .nav nav,
+  .cardhead,
+  footer {
+    flex-wrap: wrap;
+  }
   .grid {
     grid-template-columns: 1fr;
   }

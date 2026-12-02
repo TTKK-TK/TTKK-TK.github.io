@@ -666,7 +666,11 @@ input[type="range"] {
 }
 @media (max-width: 550px) {
   .mast .shell {
-    height: 58px;
+    height: auto;
+    min-height: 58px;
+    padding-block: 0.35rem;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
   }
   .brand {
     font-size: 17px;
@@ -677,6 +681,7 @@ input[type="range"] {
     height: 25px;
   }
   .mast nav {
+    flex-wrap: wrap;
     gap: 10px;
     font-size: 12px;
   }
