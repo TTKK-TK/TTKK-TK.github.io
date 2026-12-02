@@ -7,6 +7,7 @@ const labels = {
   en: {title:'Search the site', home:'Homepage', other:'中文', projects:'Tools', pages:'Site pages', search:'Search', all:'All', clear:'Clear filters', zero:'No matches. Try a tool name or a technology.', placeholder:'Try sound, WAV, or timetables', count:'results', hint:'Look up a name, question or technology.', skip:'Skip to results'},
 };
 const sitePages = [
+  {zh:['随身阅读册','保存三篇双语项目手记、插图和音频，断网也能打开。','/pocket/'],en:['Pocket reader','Save three bilingual field notes, diagrams and audio for offline reading.','/pocket/en/']},
   {zh:['制作日志','从公开提交查找作品的实现细节和历史版本。','/log/'],en:['Build log','Trace the implementation through public commits and original tests.','/log/en/']},
   {zh:['作品一页纸','浏览、打印或下载单页项目介绍 PDF。','/brief/'],en:['One-page portfolio','Read, print or download the illustrated project brief as a PDF.','/brief/en/']},
   ...labs.map(lab=>lab.page), ...notes,

@@ -125,6 +125,7 @@ h3 { margin-top: .25rem; font-size: clamp(1.65rem,2.5vw,2.5rem); line-height: 1.
 .journal-layout { display:grid; grid-template-columns:.76fr 1.24fr; gap:6%; padding-block:clamp(2.8rem,5.4vw,5.7rem); }
 .journal-layout p { color:var(--muted); line-height:1.6; margin-top:.9rem; }
 .journal-layout .all { margin-top:.75rem; }
+.journal-links {display:flex;flex-wrap:wrap;gap:0 1rem;}
 .journal ul { list-style:none; padding:0; margin:0; border-top:1px solid #adbba7; }
 .journal li { border-bottom:1px solid #adbba7; }
 .journal li a { display:grid; grid-template-columns:1fr auto; align-items:center; padding:1.05rem 0; gap:.25rem .65rem; }

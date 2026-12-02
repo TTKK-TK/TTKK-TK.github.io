@@ -97,7 +97,7 @@ export function renderPersonal(locale) {
   <div class="cards">${featured.map((repo, i) => renderCard(repo, i, locale)).join('\n')}</div></section>
   <section class="experiments" id="experiments"><div class="shell"><div class="section-head"><h2>${experiment}<b aria-hidden="true">.</b></h2></div><div class="lab-list">${labRows}</div></div></section>
   <section class="journal" id="notes"><div class="shell journal-layout">
-    <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a></div>
+    <div><h2>${journal}<b aria-hidden="true">.</b></h2><p>${en ? 'A single edit, and what changed after it.' : '每篇挑一个改动，看看结果差在哪儿。'}</p><div class="journal-links"><a class="all" href="${journalPath}">${en ? 'Browse the notes' : '浏览手记'}</a><a class="all" href="/pocket/${en ? 'en/' : ''}">${en ? 'Save three to read offline' : '保存三篇，断网阅读'}</a></div></div>
     <ul>${noteRows}</ul></div></section>
   <section class="about-section" id="about"><div class="shell about-layout"><div><h2>${t.bioHead}<b aria-hidden="true">.</b></h2>
     <div class="about-links"><a class="profile" href="${profile}">${t.github}</a><a class="profile" href="/brief/${en ? 'en/' : ''}">${en ? 'One-page portfolio' : '作品一页纸'}</a><a class="profile" href="/log/${en ? 'en/' : ''}">${en ? 'Build log' : '制作日志'}</a></div></div><div class="bio"><p>${t.bio}</p><p>${t.bio2}</p></div></div></section>
