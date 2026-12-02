@@ -22,7 +22,7 @@ const findings = [];
 async function scanPage(page, route, viewport) {
   const violations = await page.evaluate(async () => {
     const result = await window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22a','wcag22aa']},resultTypes:['violations']});
-    return result.violations.map(v => ({rule:v.id,targets:v.nodes.map(n=>n.target.join(' '))}));
+    return result.violations.map(v => ({rule:v.id,nodes:v.nodes.map(n=>({target:n.target.join(' '),details:n.failureSummary}))}));
   });
   if (violations.length) findings.push({route,viewport,violations});
 }
