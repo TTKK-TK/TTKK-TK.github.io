@@ -1,0 +1,223 @@
+{
+  "baseline": "e23c46f259d7385f63b22c30158b40e7f269994a",
+  "moduleBytesSHA256": {
+    "baseline": "f9c0dd7372b0cfae45a8913ffed299b74d85fd4a7e57ab1b3c0a6f1241af043a",
+    "optimized": "1a0a906e7ff0aacdfdda413f6a7a4ecc83a745aa6461fc25b25a7ccd952c97bf"
+  },
+  "node": "v24.19.0",
+  "platform": "win32",
+  "architecture": "x64",
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "size": {
+    "grid": "57 x 57",
+    "points": 3249,
+    "triangles": 6272,
+    "waterlines": 39,
+    "borderEdges": 224
+  },
+  "counts": {
+    "baseline": {
+      "indexTriangles": 0,
+      "indexVertices": 0,
+      "vertexComparisons": 0,
+      "clipVisits": 244608,
+      "borderVisits": 8736,
+      "crossings": 7659
+    },
+    "optimized": {
+      "indexTriangles": 6272,
+      "indexVertices": 3249,
+      "vertexComparisons": 17678,
+      "clipVisits": 7659,
+      "borderVisits": 8736,
+      "crossings": 7659
+    }
+  },
+  "stageMs": {
+    "baseline": {
+      "mesh": 1.379,
+      "prepareLevels": 0.149,
+      "contours": 6.726
+    },
+    "optimized": {
+      "mesh": 1.408,
+      "prepareLevels": 0.704,
+      "contours": 1.905
+    }
+  },
+  "warmed": {
+    "warmupPerSide": 10,
+    "measuredPairs": 40,
+    "ms": {
+      "baseline": {
+        "p10": 5.46,
+        "median": 6.124,
+        "p90": 7.162
+      },
+      "optimized": {
+        "p10": 3.311,
+        "median": 4.006,
+        "p90": 5.586
+      }
+    }
+  },
+  "firstBuild": {
+    "singleBuildProcessesPerSide": 7,
+    "ms": {
+      "baseline": {
+        "p10": 37.661,
+        "median": 39.266,
+        "p90": 40.542
+      },
+      "optimized": {
+        "p10": 17.756,
+        "median": 18.389,
+        "p90": 19.311
+      }
+    }
+  },
+  "rawMs": {
+    "warmed": [
+      [
+        5.738,
+        6.421,
+        6.586,
+        7.463,
+        6.112,
+        5.659,
+        6.403,
+        5.83,
+        6.277,
+        7.643,
+        5.589,
+        6.172,
+        5.369,
+        5.463,
+        5.434,
+        6.291,
+        7.08,
+        9.004,
+        5.796,
+        6.027,
+        5.615,
+        6.328,
+        6.644,
+        6.365,
+        6.136,
+        6.947,
+        5.62,
+        7.084,
+        5.649,
+        5.541,
+        6.581,
+        11.437,
+        5.768,
+        5.644,
+        5.37,
+        5.564,
+        6.261,
+        5.371,
+        7.129,
+        5.498
+      ],
+      [
+        5.553,
+        4.987,
+        4.753,
+        5.852,
+        6.213,
+        3.981,
+        4.706,
+        3.914,
+        3.811,
+        4.5,
+        3.458,
+        4.379,
+        4.423,
+        4.03,
+        4.928,
+        3.395,
+        3.908,
+        5.585,
+        3.697,
+        4.605,
+        6.261,
+        3.31,
+        3.332,
+        3.31,
+        3.801,
+        3.406,
+        3.46,
+        4.235,
+        4.403,
+        3.748,
+        4.531,
+        3.311,
+        5.537,
+        4.54,
+        5.6,
+        3.403,
+        3.673,
+        3.26,
+        3.319,
+        3.203
+      ]
+    ],
+    "first": [
+      [
+        39.266,
+        39.68,
+        40.312,
+        38.881,
+        37.553,
+        40.886,
+        37.733
+      ],
+      [
+        19.514,
+        17.808,
+        17.678,
+        18.804,
+        19.175,
+        18.047,
+        18.389
+      ]
+    ]
+  },
+  "geometry": {
+    "layers": 43,
+    "rings": 48,
+    "vertices": 9056,
+    "ringSHA256": "3832ec5d878408a674a780b6f302aa5aa928865b29ea2ebeb194678494c9bd1e",
+    "modelSHA256": "e5b7b00f6b35fb57a7983b6366a6e106f6d3e046cba1438c02cc23b7874230f3"
+  },
+  "svg": [
+    {
+      "input": {
+        "angle": 315,
+        "gap": 2,
+        "ink": "moss"
+      },
+      "bytes": 164155,
+      "sha256": "a4d14cda1391b190138688927eb15e3ba45d6abf2cec413520c922720260ed9e"
+    },
+    {
+      "input": {
+        "angle": 330,
+        "gap": 3,
+        "ink": "indigo"
+      },
+      "bytes": 120524,
+      "sha256": "1ae138f023413bad17ad59c8cda242a48139c8919a3957269ee98e0e8ced0ae8"
+    },
+    {
+      "input": {
+        "angle": 45,
+        "gap": 1,
+        "ink": "clay"
+      },
+      "bytes": 319200,
+      "sha256": "948cbe58db7c639c104930d3c775e7d7604bf18c5d803821a40df7741c806436"
+    }
+  ]
+}

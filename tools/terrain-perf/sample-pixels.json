@@ -1,0 +1,236 @@
+{
+  "baseline": "e23c46f259d7385f63b22c30158b40e7f269994a",
+  "optimizedModuleSHA256": "1a0a906e7ff0aacdfdda413f6a7a4ecc83a745aa6461fc25b25a7ccd952c97bf",
+  "angles": [
+    0,
+    -20,
+    -40,
+    0,
+    20,
+    40
+  ],
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "158.0.8127.88",
+      "experiments": [
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": false,
+          "workerObserved": true,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "2ce170c9f2be1f537824505413c66a57feca2242c8201ae9ca9ce6bbc3c6414e",
+            "000d7151d45a72bca08f8d1b3a053a3b0e967b9048bde5dd2819fffbe37dc463",
+            "72a6ae19dc8bf5866d51da1d1be23cf4852a3cba515f14ac0da753bf3684e9e7",
+            "c4f9ea75ba230a453b37d733cf02b5c0dbda88622c527dc5ec6f2283e5a96132",
+            "564dcd670fc7ea50a972e5ae1fe4813e8a6172ec1d91c72e4aa741285e271ff0",
+            "e5b0351f8f720e5dd30a84580aa829a00a9fbed4f5f0ef009639a8687857f2c3"
+          ]
+        },
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "2ce170c9f2be1f537824505413c66a57feca2242c8201ae9ca9ce6bbc3c6414e",
+            "000d7151d45a72bca08f8d1b3a053a3b0e967b9048bde5dd2819fffbe37dc463",
+            "eb2103a57a1bb36cbcb9825271d5e28c9f37bbffb46b38af47fa15fe488449ea",
+            "1aa6e5e36186b6e5944b2b5b3111a0e14ce6a66359cdb35b2f0c9d67bfbe6fc8",
+            "50ac213b69a73087d671a2e731890d8e366c92ffcd49485653cbb5db371ce76b",
+            "fbd78cd9fe19cd799b87cab9261c7cbc2d296fa257438e7817e0e8b93f7eb27e"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": false,
+          "workerObserved": true,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "cce9e27704ad2396dec9fb21e371830ecb617f56c62ad708583a428e7a88b292",
+            "1fc0d486c7a46dd55ead0c8e3890ec8f3d79001758c77811fce3b6a83020a979",
+            "f082ed911569c88e22f292d038a76b1d01f998250694cbc0540676006dc25543",
+            "176917bda5d4d99339595c6a4abdc8584348ae3ba3c6c146e56ffffa120c0209",
+            "a5f1bc6be5831e5e2079e8f6bc1e88edfe8b925af1769b4b7f1f8afe8dff3633",
+            "8e036d4886fffe04ae84730696844fe408ab85fa8e07b0f7c845d283f08b0ffd"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "cce9e27704ad2396dec9fb21e371830ecb617f56c62ad708583a428e7a88b292",
+            "1fc0d486c7a46dd55ead0c8e3890ec8f3d79001758c77811fce3b6a83020a979",
+            "6408116c5f300ffffc41c7a6eb712a7f05fe52356ea7f96edbb93dd166dcba9e",
+            "f2cf36d6d870ec9cf8259fd225f3e61d30702496eb09c4568375ce79d1198a80",
+            "e77e185e15d19e532865a9cbde172c308516af87ecce3a6a47541061928510be",
+            "65f65933f0f313085692c8c2f18885d661de57adfddc0e4562a541be7ae8dd90"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "experiments": [
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": false,
+          "workerObserved": true,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "b28275d488541d227f5759ad1b1821289cef97398027ff3e4bb7b361f8208fbf",
+            "ffcf85f8f04f8b92c5d9c458042180aee8bbc8f4e53fa1986e6e95d037a3a73f",
+            "964aa9ba9666b4b7f5e4804635853f6b0e4480b80a9752bb5d08dc95a1ec6e41",
+            "b28275d488541d227f5759ad1b1821289cef97398027ff3e4bb7b361f8208fbf",
+            "250ee0a3f511237bb945b5f4ab7955d5259083c390228d1cabfb439bd6b8b00a",
+            "bc68633df71f7251ab2dcd404cf03c8123b60417c68284fb92f24668e53ca2f3"
+          ]
+        },
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "b28275d488541d227f5759ad1b1821289cef97398027ff3e4bb7b361f8208fbf",
+            "ffcf85f8f04f8b92c5d9c458042180aee8bbc8f4e53fa1986e6e95d037a3a73f",
+            "964aa9ba9666b4b7f5e4804635853f6b0e4480b80a9752bb5d08dc95a1ec6e41",
+            "b28275d488541d227f5759ad1b1821289cef97398027ff3e4bb7b361f8208fbf",
+            "250ee0a3f511237bb945b5f4ab7955d5259083c390228d1cabfb439bd6b8b00a",
+            "bc68633df71f7251ab2dcd404cf03c8123b60417c68284fb92f24668e53ca2f3"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": false,
+          "workerObserved": true,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "b16eff44fe1f496bc34381d1b10e79671039b3b26db3d864bc4ea123a621e088",
+            "71437823e12deeed64907a6393f84190f3a7172a6c3f7fae168932298047fd57",
+            "8920fb8b2495ec838a5816aee97da48e98a77ac55281507691f86ced4f10ade6",
+            "b16eff44fe1f496bc34381d1b10e79671039b3b26db3d864bc4ea123a621e088",
+            "a571c0bcd76f8141927cefb77808bc4bc3786467f798f34238cf67e9860a1e2d",
+            "f0ba974edb1797b5ecdf13cf9fc4d5da1a807890fd7ac63956ed17d64d418935"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "b16eff44fe1f496bc34381d1b10e79671039b3b26db3d864bc4ea123a621e088",
+            "71437823e12deeed64907a6393f84190f3a7172a6c3f7fae168932298047fd57",
+            "8920fb8b2495ec838a5816aee97da48e98a77ac55281507691f86ced4f10ade6",
+            "b16eff44fe1f496bc34381d1b10e79671039b3b26db3d864bc4ea123a621e088",
+            "a571c0bcd76f8141927cefb77808bc4bc3786467f798f34238cf67e9860a1e2d",
+            "f0ba974edb1797b5ecdf13cf9fc4d5da1a807890fd7ac63956ed17d64d418935"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "experiments": [
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": false,
+          "workerObserved": false,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "b6c5c67f2b99ee4d867cb45949e0867dcba73180cf814945e4268e3de05a4a6e",
+            "ff9baa2b4f0432d6680749b880064a4374f5299fe937c53c4e2392e87ed420dd",
+            "686c411e570dae28f60af174b03aa1f5b42eed1195f300fb20a1f51a68c64172",
+            "b6c5c67f2b99ee4d867cb45949e0867dcba73180cf814945e4268e3de05a4a6e",
+            "e5fd0ab40395e798dbfde6c23cc3b2fb1cb941c21c75db5dd1f24c3863cc4234",
+            "5c47398ccaf6e82091c73c3d4d67da7fb0c79e8228735c7ad70dda7d2144e9ae"
+          ]
+        },
+        {
+          "viewportWidth": 1200,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            532,
+            345
+          ],
+          "rgbaSHA256": [
+            "b6c5c67f2b99ee4d867cb45949e0867dcba73180cf814945e4268e3de05a4a6e",
+            "ff9baa2b4f0432d6680749b880064a4374f5299fe937c53c4e2392e87ed420dd",
+            "686c411e570dae28f60af174b03aa1f5b42eed1195f300fb20a1f51a68c64172",
+            "b6c5c67f2b99ee4d867cb45949e0867dcba73180cf814945e4268e3de05a4a6e",
+            "e5fd0ab40395e798dbfde6c23cc3b2fb1cb941c21c75db5dd1f24c3863cc4234",
+            "5c47398ccaf6e82091c73c3d4d67da7fb0c79e8228735c7ad70dda7d2144e9ae"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": false,
+          "workerObserved": false,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "a0960697a726d94ef213f580e2fc400f0c9491346588bc2af445e7d136dbb28d",
+            "cabf2ee17dbbc1c1128fd37cc722214b1a1c9314c0714b6ecea20e5eb716a573",
+            "56289732efde63adae750876c1648f607d09725adff574301f8c7a4e18ed9476",
+            "a0960697a726d94ef213f580e2fc400f0c9491346588bc2af445e7d136dbb28d",
+            "7ff20ec974053e4bfe7e3d30f30eb4cebb2f7adaa4327e2f5a8f43654c0de180",
+            "ec9d8bcda416bd7a71c91393b3f040db982277139482fbf656cb12cc5940d27a"
+          ]
+        },
+        {
+          "viewportWidth": 390,
+          "forceMainThread": true,
+          "workerObserved": false,
+          "canvas": [
+            351,
+            226
+          ],
+          "rgbaSHA256": [
+            "a0960697a726d94ef213f580e2fc400f0c9491346588bc2af445e7d136dbb28d",
+            "cabf2ee17dbbc1c1128fd37cc722214b1a1c9314c0714b6ecea20e5eb716a573",
+            "56289732efde63adae750876c1648f607d09725adff574301f8c7a4e18ed9476",
+            "a0960697a726d94ef213f580e2fc400f0c9491346588bc2af445e7d136dbb28d",
+            "7ff20ec974053e4bfe7e3d30f30eb4cebb2f7adaa4327e2f5a8f43654c0de180",
+            "ec9d8bcda416bd7a71c91393b3f040db982277139482fbf656cb12cc5940d27a"
+          ]
+        }
+      ]
+    }
+  ]
+}

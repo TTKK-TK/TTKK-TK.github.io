@@ -60,7 +60,31 @@ function heightAt(x, y) {
     + 0.18 * Math.min(primary, shoulder + spur) + rough);
 }
 
-// Clip each triangle against one waterline. Adjacent triangles share edge IDs,
+// A triangle crosses level z exactly when its minimum height is < z and its
+// maximum is >= z. Find the last occupied level at each vertex once, then
+// append triangles to just those layers in their original mesh order.
+function indexTriangles(points, triangles, levels) {
+  const bins = levels.map(() => []);
+  const lastLevel = Int32Array.from(points, point => {
+    const height = point[2];
+    let lo = 0, hi = levels.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (levels[mid] <= height) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo - 1;
+  });
+  for (const triangle of triangles) {
+    const [a, b, c] = triangle;
+    const low = Math.min(lastLevel[a], lastLevel[b], lastLevel[c]);
+    const high = Math.max(lastLevel[a], lastLevel[b], lastLevel[c]);
+    for (let i = low + 1; i <= high; i++) bins[i].push(triangle);
+  }
+  return bins;
+}
+
+// Clip each crossing triangle against one waterline. Adjacent triangles share edge IDs,
 // so their intersections join exactly, including along the square cut boundary.
 function contour(points, triangles, border, level) {
   const n = points.length, vertices = new Map(), next = new Map();
@@ -79,7 +103,6 @@ function contour(points, triangles, border, level) {
   }
   for (const [i, j, k] of triangles) {
     const a = points[i][2] >= level, b = points[j][2] >= level, c = points[k][2] >= level;
-    if (a === b && b === c) continue;
     let entry, exit;
     if (a !== b) { if (a) exit = crossing(i, j); else entry = crossing(i, j); }
     if (b !== c) { if (b) exit = crossing(j, k); else entry = crossing(j, k); }
@@ -132,9 +155,11 @@ function makeRelief() {
   ];
   const peak = Math.max(...points.map(p => p[2]));
   const spacing = peak / (LEVELS + 0.45);
+  const levels = Array.from({length: LEVELS + 1}, (_, i) => i * spacing);
+  const bins = indexTriangles(points, triangles, levels);
   for (let i = 0; i <= LEVELS; i++) {
-    const lo = i * spacing, hi = lo + spacing;
-    layers.push({lo, hi, rings: contour(points, triangles, border, lo), rgb: colorAt(i / LEVELS)});
+    const lo = levels[i], hi = lo + spacing;
+    layers.push({lo, hi, rings: contour(points, bins[i], border, lo), rgb: colorAt(i / LEVELS)});
   }
   relief = {layers, peak};
   return relief;
