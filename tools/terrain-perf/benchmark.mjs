@@ -28,7 +28,8 @@ function stageCopy(s){
   s=instrumentOnce(s,'const n = RESOLUTION, points = [], triangles = [], border = [];','const start = performance.now(); const n = RESOLUTION, points = [], triangles = [], border = [];');
   s=instrumentOnce(s,'const peak = Math.max(...points.map(p => p[2]));','const meshDone = performance.now(); const peak = Math.max(...points.map(p => p[2]));');
   s=instrumentOnce(s,'for (let i = 0; i <= LEVELS; i++) {','const clipStart = performance.now(); for (let i = 0; i <= LEVELS; i++) {');
-  s=instrumentOnce(s,'relief = {layers, peak};','stages.push([meshDone-start,clipStart-meshDone,performance.now()-clipStart]); relief = {layers, peak};');
+  const end=s.includes('return {layers, peak};')?'return {layers, peak};':'relief = {layers, peak};';
+  s=instrumentOnce(s,end,'stages.push([meshDone-start,clipStart-meshDone,performance.now()-clipStart]); '+end);
   return s+'\nexport const stages=[]; export function resetBenchCache(){relief=undefined;}';
 }
 if(process.argv[2]==='--first'){

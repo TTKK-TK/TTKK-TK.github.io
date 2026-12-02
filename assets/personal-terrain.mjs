@@ -130,7 +130,9 @@ function contour(points, triangles, border, level) {
 
 let relief;
 function makeRelief() {
-  if (relief) return relief;
+  return relief ??= buildTerrainRelief();
+}
+export function buildTerrainRelief() {
   const n = RESOLUTION, points = [], triangles = [], border = [];
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
@@ -161,8 +163,7 @@ function makeRelief() {
     const lo = levels[i], hi = lo + spacing;
     layers.push({lo, hi, rings: contour(points, bins[i], border, lo), rgb: colorAt(i / LEVELS)});
   }
-  relief = {layers, peak};
-  return relief;
+  return {layers, peak};
 }
 
 function draw(ctx, width, height, angle, model) {
