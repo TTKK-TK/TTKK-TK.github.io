@@ -1,6 +1,6 @@
 {
-  "version": "4de850c0a765a0d0c44d383a2aaf455034f945dac75f64a417637bd272c42b49",
-  "bytes": 644071,
+  "version": "c49489dd33869c66edad461e9df83e35c70026fef895fe9da0500abe3ccb1c1d",
+  "bytes": 651183,
   "files": [
     {
       "path": "app.mjs",
@@ -74,8 +74,8 @@
     },
     {
       "path": "note.css",
-      "bytes": 12871,
-      "sha256": "2450d22c9907d518812dfb7b5feddb7fe64207825674a46b3c1bc1d7800caec6"
+      "bytes": 19983,
+      "sha256": "9bffc1e25911b2ac71ab040ffb86cd6fdfdd5b391afe539f119abaaf16d9b5bc"
     },
     {
       "path": "note.mjs",

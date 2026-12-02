@@ -62,6 +62,7 @@ for (const locale of ['zh', 'en']) {
       });
       if (included.size !== notes.length) throw Error('Cannot locate the three original note cards in ' + path);
       main = main.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + t.title + '<em>.</em></h1>');
+      main = main.replace(/^[ \t]+\r?\n/gm, '');
     }
     main = main.replace(/"(\/notes\/(?:en\/)?(?:(?:saddle|whistle|room)\/)?)"/g,
       (_, href) => '"' + href.replace('/notes/', '/pocket/') + '"')
