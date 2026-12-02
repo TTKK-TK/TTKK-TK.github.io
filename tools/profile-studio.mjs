@@ -1,0 +1,87 @@
+import {createServer} from 'node:http';
+import {randomBytes} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {fieldLimits,validateProfile} from './profile.mjs';
+import {renderPersonal} from './personal.mjs';
+import {serveSite} from './serve.mjs';
+import {saveProfile,snapshot} from './studio/files.mjs';
+
+const checkout=fileURLToPath(new URL('../',import.meta.url));
+const resources={
+  '/__studio/app.mjs':['app.mjs','text/javascript'],
+  '/__studio/style.css':['style.css','text/css'],
+};
+const maxBytes=64000;
+function reply(res,status,type,body) {
+  res.writeHead(status,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'});
+  res.end(body);
+}
+async function jsonBody(req) {
+  let size=0;
+  const parts=[];
+  for await(const part of req){
+    size+=part.length;
+    if(size>maxBytes) throw Object.assign(Error('文字太长，暂时无法保存。'),{status:413});
+    parts.push(part);
+  }
+  try {return JSON.parse(Buffer.concat(parts).toString('utf8'));}
+  catch {throw Object.assign(Error('内容格式不正确，请重新读取。'),{status:400});}
+}
+export function createStudio(root=checkout) {
+  const key=randomBytes(24).toString('hex');
+  const server=createServer(async(req,res)=>{
+    const host='127.0.0.1:'+server.address().port;
+    const origin='http://'+host;
+    if(req.headers.host!==host){reply(res,403,'text/plain','请使用启动窗口中的本机地址。');return;}
+    const path=new URL(req.url,origin).pathname;
+    if(!path.startsWith('/__studio')){await serveSite(req,res);return;}
+    try{
+      if(req.method==='GET' && path==='/__studio/'){
+        const {profile,revision}=await snapshot(root);
+        const template=await readFile(new URL('./studio/index.html',import.meta.url),'utf8');
+        const value=JSON.stringify({key,profile,revision,limits:fieldLimits}).replaceAll('<','\\u003c');
+        reply(res,200,'text/html',template.replace('__CONFIG__',()=>value));return;
+      }
+      if(req.method==='GET' && Object.hasOwn(resources,path)){
+        const [file,type]=resources[path];
+        reply(res,200,type,await readFile(new URL('./studio/'+file,import.meta.url)));return;
+      }
+      if(req.method!=='POST'||!['/__studio/preview','/__studio/save'].includes(path)){
+        reply(res,404,'text/plain','没有这个编辑入口。');return;
+      }
+      if(req.headers.origin!==origin || req.headers['x-studio-key']!==key || req.headers['content-type']?.split(';')[0] !=='application/json'){
+        reply(res,403,'application/json',JSON.stringify({message:'请在当前编辑器窗口中保存。'}));return;
+      }
+      const payload=await jsonBody(req);
+      let profile;
+      try{profile=validateProfile(payload?.profile);}catch(e){throw Object.assign(e,{status:400});}
+      if(path==='/__studio/preview'){
+        const locale=payload.locale==='en'?'en':'zh';
+        const base=origin+(locale==='en'?'/en/':'/');
+        const html=renderPersonal(locale,profile).replace('<head>','<head><base href="'+base+'">');
+        reply(res,200,'text/html',html);return;
+      }
+      const revision=await saveProfile(root,profile,payload.revision);
+      reply(res,200,'application/json',JSON.stringify({revision}));
+    }catch(error){
+      const status=error.status||500;
+      reply(res,status,'application/json',JSON.stringify({message:status===500?'本机文件暂时无法读取或保存。':error.message}));
+    }
+  });
+  return server;
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const server=createStudio();
+  server.listen(0,'127.0.0.1',()=>{
+    const url='http://127.0.0.1:'+server.address().port+'/__studio/';
+    console.log('编辑我的个人网站  '+url+'\n关闭这个窗口即可结束本地编辑。');
+    if(!process.argv.includes('--open')) return;
+    const command=process.platform==='win32'?'rundll32.exe':process.platform==='darwin'?'open':'xdg-open';
+    const args=process.platform==='win32'?['url.dll,FileProtocolHandler',url]:[url];
+    const opener=spawn(command,args,{stdio:'ignore',windowsHide:true});
+    opener.on('error',()=>console.log('请在浏览器中打开上方本机地址。'));
+    opener.unref();
+  });
+}

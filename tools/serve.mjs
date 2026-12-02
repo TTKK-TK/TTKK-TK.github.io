@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { access, readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve, extname } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const types = {
@@ -25,7 +25,7 @@ const types = {
 };
 const publicPaths = [
   /^\/show\/(?:(?:en\/)?index\.html|show\.(?:css|mjs))$/,
-  /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/(?:default(?:-[ab]\.wav|\.csv)|pulse-(?:65|135)\.wav|steady-(?:35|65|95|135)\.wav))$/,
+  /^\/jitter\/(?:(?:en\/)?index\.html|style\.css|(?:app|model|transport)\.mjs|samples\/(?:default(?:-[ab]\.wav|\.csv)|(?:pulse|steady)-(?:15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100|105|110|115|120|125|130|135|140|145|150)\.wav))$/,
   /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,
   /^\/pocket\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|(?:app|note)\.mjs|sw\.js|(?:note|style)\.css|edition\.json)$/,
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp))$/,
@@ -56,7 +56,7 @@ function byteRange(header, length) {
   const end = match[1] && match[2] ? Math.min(length - 1, Number(match[2])) : length - 1;
   return {start, end};
 }
-const server = createServer(async (req, res) => {
+export async function serveSite(req, res) {
   try {
     if (!['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(405, { Allow: 'GET, HEAD' });
@@ -99,7 +99,10 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, {'Content-Type':'text/html; charset=utf-8','Content-Length':page.length});
     res.end(req.method === 'HEAD' ? undefined : page);
   }
-});
-server.listen(Number(process.env.PORT || 4179), '127.0.0.1', () =>
-  console.log('Portfolio: http://127.0.0.1:' + server.address().port)
-);
+}
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const server = createServer(serveSite);
+  server.listen(Number(process.env.PORT || 4179), '127.0.0.1', () =>
+    console.log('Portfolio: http://127.0.0.1:' + server.address().port)
+  );
+}

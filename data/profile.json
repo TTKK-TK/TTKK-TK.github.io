@@ -1,0 +1,14 @@
+{
+  "zh": {
+    "role": "创意编程 / 开源工具",
+    "intro": "我把声音、地形和日常难题做成可以动手试的小工具。",
+    "bio": "在 GitHub 上，你可以叫我 TTKK-TK。我喜欢追着一个小问题写程序。把山口挖低一点，雨水会换个出口吗？一间教室突然关门，哪几节课得挪？",
+    "bio2": "我把样例、源码和复核方法放在一起。你可以拿同一组数据重跑，也可以换一组，看看结论还成不成立。"
+  },
+  "en": {
+    "role": "Creative coding / Open source",
+    "intro": "I build hands-on tools for exploring sound, terrain and everyday puzzles.",
+    "bio": "I go by TTKK-TK on GitHub. A small question is usually where I start. If I lower a saddle, will rain find a different outlet? If a classroom closes, which lessons have to move?",
+    "bio2": "I publish the samples, source and checks together. Run the same inputs, then change one and see whether the result holds."
+  }
+}

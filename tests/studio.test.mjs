@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {mkdtemp,mkdir,copyFile,readFile,rm} from 'node:fs/promises';
+import {once} from 'node:events';
+import {createStudio} from '../tools/profile-studio.mjs';
+
+test('profile studio previews plain text, saves both languages, and preserves concurrent edits',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'ttkk-profile-'));
+  await Promise.all(['data','en'].map(name=>mkdir(join(root,name))));
+  for(const file of ['data/profile.json','index.html','en/index.html']) await copyFile(new URL('../'+file,import.meta.url),join(root,file));
+  const server=createStudio(root);
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true});});
+  const origin='http://127.0.0.1:'+server.address().port;
+  const html=await (await fetch(origin+'/__studio/')).text();
+  const state=JSON.parse(html.match(/<script id="config" type="application\/json">([^<]+)<\/script>/)[1]);
+  const headers={Origin:origin,'X-Studio-Key':state.key,'Content-Type':'application/json'};
+  const post=(operation,body,h=headers)=>fetch(origin+'/__studio/'+operation,{method:'POST',headers:h,body:JSON.stringify(body)});
+  const data=structuredClone(state.profile);
+  data.zh.intro='测量 <3 米 & 取样';data.en.intro='Measure <3 metres & sample';
+  const preview=await post('preview',{locale:'zh',profile:data});
+  assert.equal(preview.status,200);
+  assert.match(await preview.text(),/测量 &lt;3 米 &amp; 取样/);
+  assert.deepEqual(JSON.parse(await readFile(join(root,'data/profile.json'),'utf8')),state.profile);
+  const saved=await post('save',{profile:data,revision:state.revision});
+  assert.equal(saved.status,200);
+  assert.notEqual((await saved.json()).revision,state.revision);
+  assert.match(await readFile(join(root,'en/index.html'),'utf8'),/Measure &lt;3 metres &amp; sample/);
+  assert.equal((await post('save',{profile:state.profile,revision:state.revision})).status,409);
+  assert.equal((await post('save',{profile:data,revision:state.revision},{...headers,Origin:'null'})).status,403);
+  assert.deepEqual(JSON.parse(await readFile(join(root,'data/profile.json'),'utf8')),data);
+});

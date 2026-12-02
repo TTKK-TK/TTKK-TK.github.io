@@ -1,5 +1,6 @@
 import { projects } from '../data/projects.mjs';
 import { field, labs, notes } from '../data/personal-pages.mjs';
+import { htmlProfile, loadProfile } from './profile.mjs';
 
 const origin = 'https://ttkk-tk.github.io';
 const profile = 'https://github.com/TTKK-TK';
@@ -8,13 +9,11 @@ const words = {
   zh: {
     lang: 'zh-CN', title: 'TTKK-TK · 个人网站', skip: '跳到正文',
     work: '作品', about: '关于我', language: 'English', home: '个人主页',
-    greet: '你好，我是', role: '创意编程 / 开源工具',
-    intro: '我把声音、地形和日常难题做成可以动手试的小工具。',
+    greet: '你好，我是',
     browse: '看我的作品', tour: '看 27 秒演示', selected: '精选作品', all: '工具目录（8）',
     specimen: '地形习作', rotate: '旋转', reset: '复位', drag: '拖动可旋转，键盘可用左右键。',
     terrainAlt: '一块有山脊、河谷和岩层的合成地形',
-    bioHead: '关于我', bio: '在 GitHub 上，你可以叫我 TTKK-TK。我喜欢追着一个小问题写程序。把山口挖低一点，雨水会换个出口吗？一间教室突然关门，哪几节课得挪？',
-    bio2: '我把样例、源码和复核方法放在一起。你可以拿同一组数据重跑，也可以换一组，看看结论还成不成立。',
+    bioHead: '关于我',
     github: '去 GitHub 看源码', checks: '查看验证记录', offline: '下载离线合集', top: '回到顶部',
     note: '这些开源作品使用 AI 辅助开发。',
     focus: ['改一格高程，看水流改道。', '圈出一声尖响，听听前后的差别。', '关闭一间教室，算出最少要挪几场课。'],
@@ -25,13 +24,11 @@ const words = {
   en: {
     lang: 'en', title: 'TTKK-TK · Personal website', skip: 'Skip to content',
     work: 'Work', about: 'About', language: '中文', home: 'Homepage',
-    greet: 'Hello, I’m', role: 'Creative coding / Open source',
-    intro: 'I build hands-on tools for exploring sound, terrain and everyday puzzles.',
+    greet: 'Hello, I’m',
     browse: 'Explore my work', tour: 'Watch the 27s tour', selected: 'Selected work', all: 'Tool directory (8)',
     specimen: 'Terrain study', rotate: 'Rotate', reset: 'Reset', drag: 'Drag to rotate, or use the left and right arrow keys.',
     terrainAlt: 'A synthetic terrain block with ridges, valleys and layered rock',
-    bioHead: 'About me', bio: 'I go by TTKK-TK on GitHub. A small question is usually where I start. If I lower a saddle, will rain find a different outlet? If a classroom closes, which lessons have to move?',
-    bio2: 'I publish the samples, source and checks together. Run the same inputs, then change one and see whether the result holds.',
+    bioHead: 'About me',
     github: 'Find me on GitHub', checks: 'Verification records', offline: 'Download the offline kit', top: 'Back to top',
     note: 'These open-source projects were developed with AI assistance.',
     focus: ['Change one elevation and follow the water.', 'Select a whistle, then listen to the difference.', 'Close a classroom and find the fewest sessions to move.'],
@@ -54,8 +51,8 @@ function renderCard(repo, index, locale) {
     </div></article>`;
 }
 
-export function renderPersonal(locale) {
-  const t = words[locale];
+export function renderPersonal(locale, profileData=loadProfile()) {
+  const t = {...words[locale], ...htmlProfile(profileData,locale)};
   const en = locale === 'en';
   const root = en ? '../' : './';
   const page = origin + (en ? '/en/' : '/');
