@@ -33,6 +33,7 @@ export function renderDownload(lang,r=record){
       '<button class="copy" hidden data-value="'+f.sha256+'">'+x.copy+'</button></details></article>';
   }).join('\n');
   return '<!doctype html><html lang="'+(lang==='en'?'en':'zh-CN')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<link rel="canonical" href="https://ttkk-tk.github.io/download/'+(lang==='en'?'en/':'')+'"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/download/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/download/en/">'+
     '<meta name="theme-color" content="#f6f5ee"><title>'+x.title+' · TTKK-TK</title><link rel="icon" href="'+root+'mark.svg"><link rel="stylesheet" href="'+root+'style.css"><link rel="stylesheet" href="'+root+'download/style.css"></head>'+
     '<body><header><div class="inner nav"><a class="brand" href="'+gallery+'"><img src="'+root+'mark.svg" alt="">TTKK-TK</a><nav><a href="'+x.otherPath+'">'+x.other+'</a><a href="'+site+'">'+x.source+'</a></nav></div></header>'+
     '<main class="inner" data-copied="'+chars(x.copied)+'" data-failed="'+chars(x.failed)+'"><section class="download-intro"><h1>'+x.title+'</h1><p>'+x.intro(r.projectCount)+'</p><span>v'+r.version+'</span></section>'+

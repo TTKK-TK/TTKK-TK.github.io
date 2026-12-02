@@ -69,6 +69,7 @@ for (const locale of ['zh', 'en']) {
   const html = `<!doctype html>
 <html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f5ee"><meta name="description" content="${escapeHTML(t.intro)}">
+<link rel="canonical" href="https://ttkk-tk.github.io/checks/${t.lang==='en'?'en/':''}"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/checks/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/checks/en/">
 <title>${t.title} · TTKK-TK</title><link rel="stylesheet" href="${t.css}style.css">
 <script type="module" src="${t.css}app.mjs"></script></head>
 <body><a class="skip" href="#records">${t.skip}</a><header class="mast" id="top"><div class="wrap">
