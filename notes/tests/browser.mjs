@@ -62,17 +62,40 @@ async function checkPage(page, url, feed, lang) {
     .locator("img")
     .evaluateAll((items) => Promise.all(items.map((im) => im.decode())));
 }
+const extraCases = ["beats", "reflog"];
+async function checkChoices(page, base, feed, lang) {
+  for (const key of extraCases) {
+    await checkPage(page, base + key + "/", feed, lang);
+    const choices = page.locator(".variant-input");
+    for (let n = 0; n < (await choices.count()); n++) {
+      await choices.nth(n).check();
+      assert.equal(await page.locator(".variant:visible").count(), 1);
+      assert.ok((await page.locator(".v" + n).innerText()).trim().length > 20);
+    }
+    await choices.last().focus();
+    await page.keyboard.press("ArrowLeft");
+    assert.ok(await choices.nth((await choices.count()) - 2).isChecked());
+  }
+}
+
 async function checkInteractive(page, root) {
   for (const dir of ["", "en/"]) {
     const base = root + "/notes/" + dir;
     const feed = "/notes/" + dir + "feed.xml";
     const lang = dir ? "en" : "zh-CN";
     await checkPage(page, base, feed, lang);
-    assert.equal(await page.locator(".note-card").count(), 3);
+    assert.equal(
+      await page.locator(".note-card").count(),
+      3 + extraCases.length,
+    );
     const xml = await page.request.get(root + feed);
     assert.equal(xml.status(), 200);
     const content = await xml.text();
-    assert.equal((content.match(/<entry>/g) || []).length, 3);
+    assert.equal(
+      (content.match(/<entry>/g) || []).length,
+      3 + extraCases.length,
+    );
+    await checkChoices(page, base, feed, lang);
     await checkPage(page, base + "saddle/", feed, lang);
     const slider = page.locator("#gate");
     await page.waitForFunction(() => !document.getElementById("gate").disabled);
@@ -122,6 +145,7 @@ async function checkScriptFree(page, root) {
     const base = root + "/notes/" + dir,
       feed = "/notes/" + dir + "feed.xml",
       lang = dir ? "en" : "zh-CN";
+    await checkChoices(page, base, feed, lang);
     for (const k of ["", "saddle/", "room/", "whistle/"]) {
       await checkPage(page, base + k, feed, lang);
       if (!k) continue;
@@ -176,7 +200,7 @@ try {
   });
   await checkScriptFree(plain, base);
   console.log(
-    "Field notes: all eight routes, both feeds, both audio versions, interactive and script-free views passed.",
+    "Field notes: all article routes, both feeds, both audio versions, interactive and script-free views passed.",
   );
 } finally {
   await browser?.close();

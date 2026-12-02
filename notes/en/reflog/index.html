@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where did yesterday’s commit go? · TTKK-TK</title>
+    <meta
+      name="description"
+      content="After a two-step reset the route loses its shelter stop and the radio file disappears. To recover the two commits, first inspect the positions Git recorded locally."
+    />
+    <meta name="theme-color" content="#f8f9f4" />
+    <link rel="canonical" href="https://ttkk-tk.github.io/notes/en/reflog/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/notes/reflog/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/notes/en/reflog/"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/notes/en/feed.xml"
+      title="Field notes · Atom"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/notes/note.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/en/"
+          ><img src="/mark.svg" alt="" width="30" height="30" />TTKK-TK</a
+        >
+        <nav aria-label="Site navigation">
+          <a href="/en/">Home</a><a href="/notes/en/">Field notes</a
+          ><a class="lang" hreflang="zh-CN" href="/notes/reflog/">中文</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell article">
+      <a class="back" href="/notes/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">
+          BranchGlass <span>/</span> Version control / Git
+        </div>
+        <h1>Where did yesterday’s commit go?</h1>
+        <p class="dek">
+          After a two-step reset the route loses its shelter stop and the radio
+          file disappears. To recover the two commits, first inspect the
+          positions Git recorded locally.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>Inspect the same reference at three moments</h2>
+        <fieldset class="case-lab reflog">
+          <legend>Choose a point in the exercise</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">After reset</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">Branch created</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">Branch checked out</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <ol class="git-chain" aria-label="Four commits in time order">
+                <li>
+                  <code>ce228f8</code><b>Ferry</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>Ridge</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>Shelter</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>Radio</b>
+                  <div></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>main</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>fd5f8be</code></dd>
+                </div>
+                <div>
+                  <dt>Worktree files</dt>
+                  <dd>route.txt</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <ol class="git-chain" aria-label="Four commits in time order">
+                <li>
+                  <code>ce228f8</code><b>Ferry</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>Ridge</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>Shelter</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>Radio</b>
+                  <div><span>rescue-route</span></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>main</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>fd5f8be</code></dd>
+                </div>
+                <div>
+                  <dt>Worktree files</dt>
+                  <dd>route.txt</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <ol class="git-chain" aria-label="Four commits in time order">
+                <li>
+                  <code>ce228f8</code><b>Ferry</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>Ridge</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>Shelter</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>Radio</b>
+                  <div><span>rescue-route</span></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>rescue-route</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>b0a3db2</code></dd>
+                </div>
+                <div>
+                  <dt>Worktree files</dt>
+                  <dd>route.txt, radio.txt</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          The four short IDs were reconstructed in a temporary Git repository.
+          HEAD is the current checkout. HEAD@{1} names the position immediately
+          before it.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>Identify the snapshot first</h2>
+          <p>
+            After the reset, main points at ridge version b0a3db2. At that
+            moment HEAD@{1} identifies radio version fd5f8be. It contains
+            radio.txt, and its parent already records the shelter.
+          </p>
+        </section>
+        <section>
+          <h2>Creating and switching are different steps</h2>
+          <p>
+            Creating rescue-route at fd5f8be makes both commits reachable from a
+            branch. The worktree still contains only route.txt. Switching to
+            that branch brings back radio.txt and changes the previous HEAD
+            position to the ridge version.
+          </p>
+        </section>
+        <section>
+          <h2>What about the unsaved line?</h2>
+          <p>
+            The reminder to change the battery was only a draft. It never
+            entered a commit. Restoring the radio version cannot recover it. A
+            HEAD reflog is local and subject to expiry. Cloning again does not
+            copy the original worktree’s history of movements.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/BranchGlass/recovery/"
+          >Open the recovery exercise ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/BranchGlass/blob/922c76fec42617bb206ddd397bf03e3fd0cd0c78/recovery/model.mjs"
+          >Fixture commits and trees ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/BranchGlass/blob/922c76fec42617bb206ddd397bf03e3fd0cd0c78/tests/recovery.test.mjs"
+          >Native Git verification ↗</a
+        >
+        <div class="repro">
+          <span>Reproduce in the project checkout</span
+          ><code>node --test tests/recovery.test.mjs</code>
+        </div>
+      </section>
+    </main>
+    <footer class="base">
+      <div class="shell">
+        <span>TTKK-TK / Field notes</span>
+        <p>
+          AI assisted with development and editing. The figures come from the
+          linked fixtures.
+        </p>
+        <a href="/en/">Back to home ↗</a
+        ><a href="/notes/en/feed.xml">Subscribe via Atom</a>
+      </div>
+    </footer>
+  </body>
+</html>

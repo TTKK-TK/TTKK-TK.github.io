@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How many frames should a cut move? · TTKK-TK</title>
+    <meta
+      name="description"
+      content="Four Horizons has three cuts. The percussion lands just off each one. Widen the allowed shift from 50 to 160 ms and see which cuts can reach a hit."
+    />
+    <meta name="theme-color" content="#f8f9f4" />
+    <link rel="canonical" href="https://ttkk-tk.github.io/notes/en/beats/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://ttkk-tk.github.io/notes/beats/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ttkk-tk.github.io/notes/en/beats/"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/notes/en/feed.xml"
+      title="Field notes · Atom"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/notes/note.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="shell">
+        <a class="brand" href="/en/"
+          ><img src="/mark.svg" alt="" width="30" height="30" />TTKK-TK</a
+        >
+        <nav aria-label="Site navigation">
+          <a href="/en/">Home</a><a href="/notes/en/">Field notes</a
+          ><a class="lang" hreflang="zh-CN" href="/notes/beats/">中文</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell article">
+      <a class="back" href="/notes/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">
+          FrameQuarry <span>/</span> Editing / Sound and picture
+        </div>
+        <h1>How many frames should a cut move?</h1>
+        <p class="dek">
+          Four Horizons has three cuts. The percussion lands just off each one.
+          Widen the allowed shift from 50 to 160 ms and see which cuts can reach
+          a hit.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>How far may each cut move?</h2>
+        <fieldset class="case-lab beats">
+          <legend>Timing tolerance</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+          /><label class="variant-label" for="pick0">50 ms</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+            checked
+          /><label class="variant-label" for="pick1">100 ms</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">160 ms</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <img
+                class="horizons"
+                src="/notes/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="The ridge, dunes, sea and violet valley in the original film"
+              />
+              <p class="case-number">
+                0 / 3 <small>cuts matched to onsets</small>
+              </p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>Cut</th>
+                    <th>Original frame</th>
+                    <th>Preview frame</th>
+                    <th>Frame shift</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>72</td>
+                    <td>+0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>156</td>
+                    <td>+0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>228</td>
+                    <td>+0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <img
+                class="horizons"
+                src="/notes/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="The ridge, dunes, sea and violet valley in the original film"
+              />
+              <p class="case-number">
+                2 / 3 <small>cuts matched to onsets</small>
+              </p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>Cut</th>
+                    <th>Original frame</th>
+                    <th>Preview frame</th>
+                    <th>Frame shift</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>74</td>
+                    <td>+2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>154</td>
+                    <td>-2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>228</td>
+                    <td>+0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <img
+                class="horizons"
+                src="/notes/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="The ridge, dunes, sea and violet valley in the original film"
+              />
+              <p class="case-number">
+                3 / 3 <small>cuts matched to onsets</small>
+              </p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>Cut</th>
+                    <th>Original frame</th>
+                    <th>Preview frame</th>
+                    <th>Frame shift</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>74</td>
+                    <td>+2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>154</td>
+                    <td>-2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>231</td>
+                    <td>+3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          The four frames are taken at 1, 4, 7 and 11 seconds. Frame numbers
+          start at zero at 24 fps. Every shot keeps at least 0.3 seconds.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2>Look at the second cut first</h2>
+          <p>
+            It starts at 6.500 s, but the hit arrives at 6.415 s. A 100 ms
+            allowance moves the cut two frames earlier. The first cut moves two
+            frames later.
+          </p>
+        </section>
+        <section>
+          <h2>The last cut needs more room</h2>
+          <p>
+            Cut three starts on frame 228. The hit at 9.625 s falls exactly on
+            frame 231, a shift of 125 ms. A 160 ms tolerance admits it. A 100 ms
+            tolerance leaves it in place.
+          </p>
+        </section>
+        <section>
+          <h2>Where the hits came from</h2>
+          <p>
+            The detector reads the WAV samples and finds 19 onsets. The three
+            accents agree with the separately written score. Each onset can pair
+            with just one cut in order. The editor previews the proposed moves
+            before applying them.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/FrameQuarry/cues/"
+          >Open the cue lab ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FrameQuarry/blob/07acb2242dfcf43776cca34102e713db591e7650/assets/horizon-guide.json"
+          >Original score ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FrameQuarry/blob/07acb2242dfcf43776cca34102e713db591e7650/docs/CUES.md"
+          >Reproduce the match ↗</a
+        >
+        <div class="repro">
+          <span>Reproduce in the project checkout</span
+          ><code>node --test tests/cues.test.mjs</code>
+        </div>
+      </section>
+    </main>
+    <footer class="base">
+      <div class="shell">
+        <span>TTKK-TK / Field notes</span>
+        <p>
+          AI assisted with development and editing. The figures come from the
+          linked fixtures.
+        </p>
+        <a href="/en/">Back to home ↗</a
+        ><a href="/notes/en/feed.xml">Subscribe via Atom</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "beats": {
+    "fps": 24,
+    "duration": 13,
+    "raw": [
+      3,
+      6.5,
+      9.5
+    ],
+    "onsets": [
+      0.5,
+      1.165,
+      1.955,
+      2.54,
+      3.08,
+      3.79,
+      4.5,
+      5.205,
+      5.83,
+      6.415,
+      7.08,
+      7.83,
+      8.5,
+      9,
+      9.625,
+      10.290000000000001,
+      11.040000000000001,
+      11.790000000000001,
+      12.540000000000001
+    ],
+    "states": {
+      "50": {
+        "matched": 0,
+        "frames": [
+          72,
+          156,
+          228
+        ],
+        "original": [
+          72,
+          156,
+          228
+        ]
+      },
+      "100": {
+        "matched": 2,
+        "frames": [
+          74,
+          154,
+          228
+        ],
+        "original": [
+          72,
+          156,
+          228
+        ]
+      },
+      "160": {
+        "matched": 3,
+        "frames": [
+          74,
+          154,
+          231
+        ],
+        "original": [
+          72,
+          156,
+          228
+        ]
+      }
+    }
+  },
+  "reflog": {
+    "commits": [
+      {
+        "id": "ce228f8cbcf8186799f675dff432a82f847bc1af",
+        "subject": "确定码头集合时间"
+      },
+      {
+        "id": "b0a3db201560b7a429908e41ee4bc3c2cab9d4cd",
+        "subject": "加入北坡观景台"
+      },
+      {
+        "id": "99f74553b6db57b14471a7e440f92d9256d10543",
+        "subject": "标出松亭避雨点"
+      },
+      {
+        "id": "fd5f8be5b37b5c2425710368d761310299edbe37",
+        "subject": "写下电台频道与呼号"
+      }
+    ],
+    "states": [
+      {
+        "head": "main",
+        "branches": {
+          "main": "b0a3db2"
+        },
+        "seen": [
+          "b0a3db2",
+          "fd5f8be",
+          "99f7455"
+        ],
+        "files": [
+          "route.txt"
+        ],
+        "recovered": 0
+      },
+      {
+        "head": "main",
+        "branches": {
+          "main": "b0a3db2",
+          "rescue-route": "fd5f8be"
+        },
+        "seen": [
+          "b0a3db2",
+          "fd5f8be",
+          "99f7455"
+        ],
+        "files": [
+          "route.txt"
+        ],
+        "recovered": 2
+      },
+      {
+        "head": "rescue-route",
+        "branches": {
+          "main": "b0a3db2",
+          "rescue-route": "fd5f8be"
+        },
+        "seen": [
+          "fd5f8be",
+          "b0a3db2",
+          "fd5f8be"
+        ],
+        "files": [
+          "route.txt",
+          "radio.txt"
+        ],
+        "recovered": 2
+      }
+    ]
+  }
+}

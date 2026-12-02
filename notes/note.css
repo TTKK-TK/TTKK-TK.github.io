@@ -779,3 +779,223 @@ input[type="range"] {
 .fallback audio {
   max-width: 100%;
 }
+.case-lab {
+  min-inline-size: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #eef0e5;
+  padding: clamp(14px, 3vw, 32px);
+}
+.case-lab legend {
+  padding: 0 7px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.variant-input {
+  width: 16px;
+  height: 16px;
+  accent-color: #3d623c;
+  vertical-align: middle;
+  margin: 4px 5px 4px 0;
+}
+.variant-label {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 15px 0 0;
+  padding: 5px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.variant-input:checked + .variant-label {
+  font-weight: 730;
+}
+.variants {
+  margin-top: 14px;
+}
+.variant {
+  display: none;
+}
+#pick0:checked ~ .variants > .v0,
+#pick1:checked ~ .variants > .v1,
+#pick2:checked ~ .variants > .v2 {
+  display: block;
+}
+.case-number {
+  font-weight: 750;
+  font-size: clamp(28px, 4.8vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 15px 0;
+}
+.case-number small {
+  font-size: clamp(13px, 1.6vw, 17px);
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.case-lab .horizons {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.case-table th,
+.case-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #c4cdbb;
+}
+.case-table thead {
+  font-size: 13px;
+  color: #435344;
+}
+.git-chain {
+  padding: 22px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+.git-chain li {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 3px solid #618064;
+  position: relative;
+  padding: 15px 5px 0;
+}
+.git-chain li::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 10px;
+  height: 10px;
+  background: #c4e58b;
+  border: 2px solid #3a5e3a;
+  border-radius: 50%;
+}
+.git-chain code,
+.ref-info code,
+.ref-cover code,
+.repro code {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.git-chain code {
+  font-size: clamp(11px, 1.9vw, 18px);
+}
+.git-chain li span {
+  font:
+    600 12px/1.4 ui-monospace,
+    Consolas,
+    monospace;
+  background: #d0dfb9;
+  border-radius: 3px;
+  padding: 2px 4px;
+  overflow-wrap: anywhere;
+}
+.ref-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 4px 0;
+}
+.ref-info dd {
+  margin: 2px 0;
+  font-weight: 630;
+  overflow-wrap: anywhere;
+}
+.ref-info dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.repro {
+  width: 100%;
+  margin-top: 6px;
+  display: grid;
+  gap: 4px;
+}
+.repro span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.repro code {
+  background: #edf0e5;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.film-cover {
+  background: #171b23;
+  align-content: center;
+}
+.film-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ref-cover {
+  align-content: center;
+  gap: 5px;
+  background: #e8eede;
+}
+.ref-cover > div {
+  width: 68%;
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(
+    transparent 40%,
+    #506f50 40% 60%,
+    transparent 60%
+  );
+}
+.ref-cover i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #aace86;
+  border: 2px solid #506f50;
+}
+.ref-cover code {
+  font-size: clamp(20px, 3vw, 38px);
+  font-weight: 600;
+}
+.ref-cover span {
+  font:
+    14px ui-monospace,
+    Consolas,
+    monospace;
+}
+.case-lab :focus-visible {
+  outline: 3px solid #54713c;
+  outline-offset: 3px;
+}
+@media (max-width: 550px) {
+  .variant-label {
+    font-size: 13px;
+    margin-right: 9px;
+  }
+  .case-table {
+    font-size: 13px;
+  }
+  .case-table th,
+  .case-table td {
+    padding: 6px 3px;
+  }
+  .git-chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .git-chain code {
+    font-size: 13px;
+  }
+  .ref-info {
+    gap: 12px 16px;
+  }
+  .case-number {
+    font-size: 30px;
+  }
+}

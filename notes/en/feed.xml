@@ -2,13 +2,31 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://ttkk-tk.github.io/notes/en/feed.xml</id>
   <title>TTKK-TK · Field notes</title>
-  <updated>2026-12-03T01:00:42+08:00</updated>
+  <updated>2026-12-03T01:24:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/en/feed.xml" />
   <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/" />
   <author>
     <name>TTKK-TK</name>
     <uri>https://ttkk-tk.github.io/en/</uri>
   </author>
+  <entry>
+    <title>Where did yesterday’s commit go?</title>
+    <id>https://ttkk-tk.github.io/notes/en/reflog/</id>
+    <published>2026-12-03T01:24:00+08:00</published>
+    <updated>2026-12-03T01:24:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/reflog/" />
+    <summary>After a two-step reset the route loses its shelter stop and the radio file disappears. To recover the two commits, first inspect the positions Git recorded locally.</summary>
+    <content type="html">&lt;h2&gt;Identify the snapshot first&lt;/h2&gt;&lt;p&gt;After the reset, main points at ridge version b0a3db2. At that moment HEAD@{1} identifies radio version fd5f8be. It contains radio.txt, and its parent already records the shelter.&lt;/p&gt;&lt;h2&gt;Creating and switching are different steps&lt;/h2&gt;&lt;p&gt;Creating rescue-route at fd5f8be makes both commits reachable from a branch. The worktree still contains only route.txt. Switching to that branch brings back radio.txt and changes the previous HEAD position to the ridge version.&lt;/p&gt;&lt;h2&gt;What about the unsaved line?&lt;/h2&gt;&lt;p&gt;The reminder to change the battery was only a draft. It never entered a commit. Restoring the radio version cannot recover it. A HEAD reflog is local and subject to expiry. Cloning again does not copy the original worktree’s history of movements.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/reflog/"&gt;Open the note and fixture&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>How many frames should a cut move?</title>
+    <id>https://ttkk-tk.github.io/notes/en/beats/</id>
+    <published>2026-12-03T01:24:00+08:00</published>
+    <updated>2026-12-03T01:24:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/en/beats/" />
+    <summary>Four Horizons has three cuts. The percussion lands just off each one. Widen the allowed shift from 50 to 160 ms and see which cuts can reach a hit.</summary>
+    <content type="html">&lt;h2&gt;Look at the second cut first&lt;/h2&gt;&lt;p&gt;It starts at 6.500 s, but the hit arrives at 6.415 s. A 100 ms allowance moves the cut two frames earlier. The first cut moves two frames later.&lt;/p&gt;&lt;h2&gt;The last cut needs more room&lt;/h2&gt;&lt;p&gt;Cut three starts on frame 228. The hit at 9.625 s falls exactly on frame 231, a shift of 125 ms. A 160 ms tolerance admits it. A 100 ms tolerance leaves it in place.&lt;/p&gt;&lt;h2&gt;Where the hits came from&lt;/h2&gt;&lt;p&gt;The detector reads the WAV samples and finds 19 onsets. The three accents agree with the separately written score. Each onset can pair with just one cut in order. The editor previews the proposed moves before applying them.&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/en/beats/"&gt;Open the note and fixture&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>One lower pass. A different outlet.</title>
     <id>https://ttkk-tk.github.io/notes/en/saddle/</id>

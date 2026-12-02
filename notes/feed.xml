@@ -2,13 +2,31 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
   <id>https://ttkk-tk.github.io/notes/feed.xml</id>
   <title>TTKK-TK · 项目手记</title>
-  <updated>2026-12-03T01:00:42+08:00</updated>
+  <updated>2026-12-03T01:24:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://ttkk-tk.github.io/notes/feed.xml" />
   <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/" />
   <author>
     <name>TTKK-TK</name>
     <uri>https://ttkk-tk.github.io/</uri>
   </author>
+  <entry>
+    <title>昨天的提交，今天排第几？</title>
+    <id>https://ttkk-tk.github.io/notes/reflog/</id>
+    <published>2026-12-03T01:24:00+08:00</published>
+    <updated>2026-12-03T01:24:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/reflog/" />
+    <summary>回退两步后，路线文件里不见了松亭，电台文件也消失了。要找回这两次提交，先看 Git 在本机记下了哪些位置。</summary>
+    <content type="html">&lt;h2&gt;先核对要救的是哪一份&lt;/h2&gt;&lt;p&gt;回退后，main 指向北坡版 b0a3db2。此时 HEAD@{1} 指向电台版 fd5f8be。它已有 radio.txt，父提交里还有松亭。&lt;/p&gt;&lt;h2&gt;建分支与切分支是两步&lt;/h2&gt;&lt;p&gt;用 fd5f8be 建立 rescue-route 后，两次提交都有了分支名可追，工作区仍只有 route.txt。切到救援分支，radio.txt 才重新出现，HEAD 的上一站也换成北坡版。&lt;/p&gt;&lt;h2&gt;未提交的那一句呢？&lt;/h2&gt;&lt;p&gt;换电池的提醒只在草稿里，从来没有进过提交。恢复电台版也取不回这句。HEAD 移动日志保存在本机，会随清理过期；重新克隆获取不到原工作区的这段记录。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/reflog/"&gt;打开手记与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>剪点该挪几帧？</title>
+    <id>https://ttkk-tk.github.io/notes/beats/</id>
+    <published>2026-12-03T01:24:00+08:00</published>
+    <updated>2026-12-03T01:24:00+08:00</updated>
+    <link rel="alternate" type="text/html" href="https://ttkk-tk.github.io/notes/beats/" />
+    <summary>《Four Horizons》有三个剪点，打击乐却没有恰好落在画面切换时。把允许移动的范围从 50 毫秒放宽到 160 毫秒，看哪一刀先能对上。</summary>
+    <content type="html">&lt;h2&gt;先看第二刀往哪边走&lt;/h2&gt;&lt;p&gt;第二刀原在 6.500 秒，声音先在 6.415 秒响起。放宽到 100 毫秒就能往前挪两帧；第一刀则向后两帧。&lt;/p&gt;&lt;h2&gt;最后一刀需要更大余量&lt;/h2&gt;&lt;p&gt;第三刀原在第 228 帧。9.625 秒的鼓点正好是第 231 帧，相差 125 毫秒。160 毫秒允许它对齐，100 毫秒会保留原位。&lt;/p&gt;&lt;h2&gt;听到的击点从哪里来&lt;/h2&gt;&lt;p&gt;程序从 WAV 采样里检测到 19 个起音，三处重击与另写的乐谱吻合。剪点只能依次配对，一个起音只用一次。最后仍由剪辑者预览，决定要不要应用。&lt;/p&gt;&lt;p&gt;&lt;a href="https://ttkk-tk.github.io/notes/beats/"&gt;打开手记与样例&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>挖低一格，水就改道了</title>
     <id>https://ttkk-tk.github.io/notes/saddle/</id>

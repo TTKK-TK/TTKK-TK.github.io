@@ -29,8 +29,12 @@ class Document(HTMLParser):
         return [d for tag, d in self.tags if tag == name and all(d.get(k) == v for k, v in attrs.items())]
 
 
+EXTRA = ("beats", "reflog")
+ROUTES = ("saddle", "whistle", "room", *EXTRA)
+
+
 class NoteTests(unittest.TestCase):
-    def test_both_feeds_and_eight_static_routes(self):
+    def test_both_feeds_and_static_routes(self):
         for area in (NOTES, NOTES / "en"):
             source = area / "feed.xml"
             feed = ET.parse(source).getroot()
@@ -49,14 +53,30 @@ class NoteTests(unittest.TestCase):
                 self.assertTrue(page.matching("link", rel="canonical", href=url))
                 self.assertGreater(len(item.findtext("a:content", namespaces=ATOM)), 200)
                 ids.add(url)
-            self.assertEqual(ids, {expected_base + route + "/" for route in ("saddle", "whistle", "room")})
+            self.assertEqual(ids, {expected_base + route + "/" for route in ROUTES})
             self.assertEqual(len(entries), len(ids))
-            for page_path in (area / "index.html", *(area / k / "index.html" for k in ("saddle","whistle","room"))):
+            for page_path in (area / "index.html", *(area / k / "index.html" for k in ROUTES)):
                 page = Document(page_path)
                 href = self_link.removeprefix(HOST)
                 self.assertTrue(page.matching("a", href=href))
                 self.assertTrue(page.matching("link", type="application/atom+xml", href=href))
                 self.assertEqual(len(page.matching("h1")), 1)
+
+    def test_snapshot_choices(self):
+        readings = json.loads((NOTES / "assets/case-readings.json").read_text(encoding="utf8"))
+        self.assertEqual(set(EXTRA), set(readings))
+        beats = readings["beats"]
+        for ms, row in beats["states"].items():
+            found = []
+            for cut in beats["raw"]:
+                candidates = [t for t in beats["onsets"] if abs(t-cut)*1000 <= int(ms)+1e-6]
+                self.assertLessEqual(len(candidates), 1)
+                found.append(round((candidates[0] if candidates else cut)*beats["fps"]))
+            self.assertEqual(found, row["frames"])
+        rescue = readings["reflog"]["states"]
+        self.assertEqual([s["seen"][1] for s in rescue], ["fd5f8be","fd5f8be","b0a3db2"])
+        self.assertEqual([s["recovered"] for s in rescue], [0,2,2])
+        self.assertEqual(rescue[2]["files"], ["route.txt","radio.txt"])
 
     def test_real_excerpt_levels(self):
         # The excerpt starts at 2.5 s in the source. Project its next 0.75–0.95 s onto 1,500 Hz.
