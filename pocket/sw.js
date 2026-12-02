@@ -5,7 +5,7 @@ const prefix = 'ttkk-pocket-copy-v1-';
 const pointer = new URL('.saved-edition', scope).href;
 const expected = new Set([
   ...['', 'en/'].flatMap(lang => ['', 'saddle/', 'whistle/', 'room/'].map(slug => lang + slug + 'index.html')),
-  'app.mjs','style.css','note.mjs','note.css','assets/mark.svg','assets/bricolage-latin.woff2',
+  'app.mjs','style.css','note.mjs','note.css','reading.mjs','assets/mark.svg','assets/bricolage-latin.woff2',
   'assets/bricolage-LICENSE.txt','assets/saddle.json',
   ...['original','filtered'].flatMap(kind => ['wav','webp'].map(ext => 'assets/whistle-' + kind + '.' + ext)),
 ]);

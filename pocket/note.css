@@ -1195,3 +1195,34 @@ input[type="range"] {
     font-size: 11px;
   }
 }
+
+.reading-bar {display:flex;align-items:flex-start;flex-wrap:wrap;gap:.45rem 1rem;margin:1rem 0 1.5rem;}
+.reading-bar summary,.reading-action {cursor:pointer;padding:.38rem .72rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink);font:600 .9rem/1.5 var(--type);}
+.reading-bar summary:focus-visible,.reading-panel select:focus-visible {outline:3px solid #8d792e;outline-offset:3px;}
+.reading-bar details[open] {flex-basis:100%;}
+.reading-bar details[open] summary {width:max-content;}
+.reading-panel {display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin-top:.65rem;}
+.reading-panel label {display:flex;align-items:center;gap:.45rem;font-size:.9rem;}
+.reading-panel select {padding:.35rem .55rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.25rem;}
+.reading-action[aria-pressed=true] {background:var(--ink);color:var(--paper);}
+.reading-feedback {font-size:.85rem;color:var(--muted);align-self:center;}
+@media screen {
+  :root[data-reading-theme=dark] {color-scheme:dark;--paper:#17211c;--ink:#edf3e5;--muted:#becbbd;--line:#526257;--cream:#25342a;}
+  [data-reading-theme=dark] :is(.dek,.index-intro>p,.story p) {color:#d0ddce;}
+  [data-reading-theme=dark] .index h1 em {color:#b1d079;}
+  [data-reading-theme=dark] :is(.lab,.cover,.case-lab,.reader,.fallback) {color-scheme:light;--paper:#f8f9f4;--ink:#17291f;--muted:#526255;--line:#cdd4c8;--cream:#f0f1e8;color:#17291f;}
+  [data-reading-theme=dark] .whistle {color:#f0e9ed;}
+  [data-reading-theme=dark] :is(.links .open,.skip) {color:#17291f;}
+  [data-reading-theme=dark] .case-lab legend {background:#eef0e5;border-radius:3px;}
+  [data-reading-theme=dark] .repro code {background:#293b30;color:#e7f1df;}
+  [data-reading-size=large] .story {grid-template-columns:1fr;max-width:46rem;}
+  [data-reading-size=large] :is(.story p,.card-copy p) {font-size:1.25rem;line-height:1.8;}
+  [data-reading-size=large] .caption {font-size:1.08rem;}
+}
+@media print {
+  .reading-bar,.mast,.base,.back,.skip {display:none!important;}
+  :root{color-scheme:light;background:white;color:#17291f;}
+  .article h1{font-size:26pt;}.article .by{margin-bottom:4mm;}.story{display:block;margin:6mm 0;}
+  .story section{break-inside:avoid;margin:4mm 0;}.article .experiment h2,.story h2{break-after:avoid;}
+  .lab,.case-lab,.links{break-inside:avoid;} .shell{width:100%;}
+}

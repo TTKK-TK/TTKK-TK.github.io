@@ -40,8 +40,8 @@ function message(worker, type) {
 async function registerReader() {
   const reader = await navigator.serviceWorker.register('/pocket/sw.js', {scope:'/pocket/', updateViaCache:'none'});
   if (reader.scope !== scope) throw Error('scope');
-  if (reader.active?.state === 'activated') return reader;
   const worker = reader.installing || reader.waiting || reader.active;
+  if (worker?.state === 'activated') return reader;
   if (!worker) throw Error('worker');
   await new Promise((resolve, reject) => {
     const finish = error => {
@@ -63,7 +63,7 @@ async function action(type) {
   save.disabled = clear.disabled = true;
   status.textContent = t('正在处理…','Working…');
   try {
-    if (!registration) registration = await registerReader();
+    if (!registration || type === 'save') registration = await registerReader();
     const result = await message(registration.active, type);
     show(result.state);
     if (result.same) status.textContent = t('本机已保存最新版本。','The saved copy is up to date.');

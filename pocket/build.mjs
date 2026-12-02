@@ -82,7 +82,7 @@ for (const locale of ['zh', 'en']) {
 <nav><a href="/notes/${path}">${t.online} ↗</a><a class="lang" hreflang="${english ? 'zh-CN' : 'en'}" href="/pocket/${english ? '' : 'en/'}${tail}">${t.other}</a></nav>
 </div></header>${slug ? '' : controls}${main}${slug ? controls : ''}
 <footer class="base"><div class="shell"><a href="/pocket/${prefix}">${t.index}</a><p>${t.foot}</p><a href="/notes/${path}">${t.online} ↗</a></div></footer>
-<script type="module" src="/pocket/app.mjs"></script>${slug ? '<script type="module" src="/pocket/note.mjs"></script>' : ''}</body></html>
+<script type="module" src="/pocket/app.mjs"></script><script type="module" src="/pocket/reading.mjs"></script>${slug ? '<script type="module" src="/pocket/note.mjs"></script>' : ''}</body></html>
 `;
     await add(path + 'index.html', html);
   }
@@ -95,6 +95,7 @@ for (const [source, name] of [['mark.svg', 'mark.svg'], ['assets/personal/bricol
 }
 await add('note.css', (await readFile(join(site, 'notes/note.css'), 'utf8')).replaceAll('/assets/personal/', '/pocket/assets/'));
 await add('note.mjs', (await readFile(join(site, 'notes/note.mjs'), 'utf8')).replaceAll('/notes/assets/', '/pocket/assets/'));
+await add('reading.mjs', await readFile(join(site,'notes/reading.mjs')));
 await add('style.css');
 await add('app.mjs');
 files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);

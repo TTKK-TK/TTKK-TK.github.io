@@ -21,6 +21,9 @@ jobs:
       - run: node tools/checks-browser.mjs
       - run: node field/browser-smoke.mjs
       - run: node notes/tests/browser.mjs
+      - run: node notes/tests/reading.mjs
+        env:
+          READING_AXE_FILE: node_modules/axe-core/axe.min.js
       - run: node routes/browser-smoke.mjs
       - run: node tour/tests/browser.mjs
       - run: node pocket/tests/browser.mjs
