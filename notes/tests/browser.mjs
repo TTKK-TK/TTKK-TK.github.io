@@ -68,7 +68,16 @@ async function checkChoices(page, base, feed, lang) {
     await checkPage(page, base + key + "/", feed, lang);
     const choices = page.locator(".variant-input");
     for (let n = 0; n < (await choices.count()); n++) {
-      await choices.nth(n).check();
+      const radio = choices.nth(n);
+      const label = page.locator('label[for="' + (await radio.getAttribute("id")) + '"]');
+      if (page.viewportSize().width <= 390) {
+        const control = await radio.boundingBox();
+        const caption = await label.boundingBox();
+        assert.ok(caption.x >= control.x + control.width);
+        assert.ok(Math.abs(control.y + control.height / 2 - caption.y - caption.height / 2) < 2);
+      }
+      await label.click();
+      assert.ok(await radio.isChecked());
       assert.equal(await page.locator(".variant:visible").count(), 1);
       assert.ok((await page.locator(".v" + n).innerText()).trim().length > 20);
     }

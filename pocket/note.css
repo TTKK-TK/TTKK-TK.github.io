@@ -974,9 +974,26 @@ input[type="range"] {
   outline-offset: 3px;
 }
 @media (max-width: 550px) {
+  .case-lab {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+  .variant-input {
+    grid-column: 1;
+    margin: 0;
+  }
   .variant-label {
-    font-size: 13px;
-    margin-right: 9px;
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    margin: 0;
+  }
+  .case-lab > .variants {
+    grid-column: 1/-1;
+    min-width: 0;
   }
   .case-table {
     font-size: 13px;
