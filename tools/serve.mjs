@@ -23,6 +23,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const publicPaths = [
+  /^\/log\/(?:(?:en\/)?index\.html|log\.css)$/,
   /^\/pocket\/(?:(?:en\/)?(?:(?:saddle|whistle|room)\/)?index\.html|(?:app|note)\.mjs|sw\.js|(?:note|style)\.css|edition\.json)$/,
   /^\/pocket\/assets\/(?:mark\.svg|bricolage-latin\.woff2|bricolage-LICENSE\.txt|saddle\.json|whistle-(?:original|filtered)\.(?:wav|webp))$/,
   /^\/prints\/(?:(?:en\/)?index\.html|style\.css|(?:app|plate|png|lettering)\.mjs|proof\.svg)$/,

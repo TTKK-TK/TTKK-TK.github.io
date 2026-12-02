@@ -1,0 +1,36 @@
+import {readFileSync} from 'node:fs';
+
+const origin='https://ttkk-tk.github.io';
+const records=JSON.parse(readFileSync(new URL('../data/logbook.json',import.meta.url),'utf8'));
+const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const seen=new Set();
+for(const entry of records) {
+  if(!/^\w[\w.-]+$/.test(entry.repo)||! /^[a-f0-9]{40}$/.test(entry.sha)||seen.has(entry.sha)) throw Error('Invalid logbook commit');
+  if(!/^[\w./-]+$/.test(entry.file)||entry.file.split('/').some(s=>s==='..'||s==='')) throw Error('Invalid logbook path');
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(entry.date)||!Number.isFinite(Date.parse(entry.date))) throw Error('Invalid logbook date');
+  if(!['zh','en'].every(lang=>Array.isArray(entry[lang])&&entry[lang].length===2&&entry[lang].every(s=>typeof s==='string'&&s.trim()))) throw Error('Incomplete bilingual logbook entry');
+  seen.add(entry.sha);
+}
+
+export function renderLogbook(lang) {
+  const en=lang==='en';
+  const t=en?{title:'Build log',intro:'Open the file from the day a tool changed, alongside the commit that changed it.',code:'Open the file',revision:'Commit',home:'Homepage',other:'中文',tz:'Times in UTC+8',self:'Link to entry'}:
+    {title:'制作日志',intro:'顺着一次改动，查看当时的文件和对应的提交。',code:'查看当时的文件',revision:'提交',home:'个人主页',other:'English',tz:'北京时间',self:'此条链接'};
+  const groups=new Map();
+  for(const entry of [...records].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))){
+    const day=entry.date.slice(0,10);
+    if(!groups.has(day)) groups.set(day,[]);
+    groups.get(day).push(entry);
+  }
+  const sections=[...groups].map(([day,entries])=>`<section class="log-day"><h2><time datetime="${day}">${day}</time></h2><ol>${entries.map(e=>{
+    const base='https://github.com/TTKK-TK/'+e.repo;
+    const id='entry-'+e.sha.slice(0,7);
+    return `<li id="${id}"><div class="log-meta"><time datetime="${e.date}">${e.date.slice(11,16)}</time><span>${escape(e.repo)}</span></div><h3><a href="#${id}" title="${t.self}">${escape(e[lang][0])}</a></h3><p>${escape(e[lang][1])}</p><div class="log-links"><a href="${base}/blob/${e.sha}/${e.file}">${t.code}</a><a href="${base}/commit/${e.sha}">${t.revision} <code>${e.sha.slice(0,7)}</code></a></div></li>`;
+  }).join('\n')}</ol></section>`).join('\n');
+  const home=en?'/en/':'/';
+  return `<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><link rel="icon" href="/mark.svg"><link rel="canonical" href="${origin}/log/${en?'en/':''}"><link rel="alternate" hreflang="zh-CN" href="${origin}/log/"><link rel="alternate" hreflang="en" href="${origin}/log/en/">
+    <link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/log/log.css"></head><body>
+    <a href="#log" class="skip">${en?'Skip to entries':'跳到记录'}</a><header class="mast"><div class="shell bar"><a class="brand" href="${home}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="${home}">${t.home}</a><a class="language" hreflang="${en?'zh-CN':'en'}" href="${en?'/log/':'/log/en/'}">${t.other}</a></nav></div></header>
+    <main id="log" class="shell logbook"><h1>${t.title}<span>.</span></h1><p class="log-intro">${t.intro}</p><p class="tz">${t.tz}</p>${sections}</main></body></html>`;
+}

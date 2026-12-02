@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-03T00:54:35+08:00", "repo": "TTKK-TK.github.io", "sha": "a4774c012ee4ed3f9a583b7b51da0ed431222321", "file": "assets/personal-terrain.mjs",
+    "zh": ["让主页上的山可以转动", "同一块高程网格被切成 39 层。鼠标拖动和左右键改变投影角度，静态图保留默认视角。"],
+    "en": ["A mountain you can turn", "The homepage relief is cut from one height field in 39 layers. Dragging or pressing the arrow keys changes the projection. The still image preserves the opening view."]
+  },
+  {
+    "date": "2026-12-02T04:01:02+08:00", "repo": "FolioDelta", "sha": "98c726362c6baa8f2f445c31173a00e04a6f5c99", "file": "docs/LINKS.md",
+    "zh": ["两稿都写“下载观测表”，链接却换了", "Word 样稿里相同的五个字，原来指向 /tides/v1，修改后指向 /tides/v2。对照工具把可见文字和目标地址分别列出。"],
+    "en": ["Same link text, different destination", "Both Word drafts show the same five Chinese characters. The target changes from /tides/v1 to /tides/v2. The comparison now lists what readers see and where the link points."]
+  },
+  {
+    "date": "2026-12-02T03:16:05+08:00", "repo": "FrameQuarry", "sha": "7050b04a3d88829a88a1f790cc5261a606ed2545", "file": "tests/cues.test.mjs",
+    "zh": ["让镜头赶上鼓点，也保住前后顺序", "把几个切点贴到鼓点上时，它们可能争同一拍。程序按时间顺序匹配，在短序列上枚举所有合法排法，核对最终的移动量。"],
+    "en": ["Match cuts to beats without reordering shots", "Two cuts can compete for one beat. The alignment keeps the cuts in order. For short sequences, a test enumerates every legal plan to check the total motion."]
+  },
+  {
+    "date": "2026-12-02T03:03:07+08:00", "repo": "QueueWeave", "sha": "6901f4c0f62c87eee985aee9aedbddc129b2968a", "file": "queue/shifts_test.go",
+    "zh": ["柜台下班了，手里的工单怎么办", "班次结束后，柜台做完手里的工单再停。测试用手算的交班例子和按毫秒重算的参照结果，核对两个排班交界处的队列。"],
+    "en": ["What happens to a customer when a shift ends?", "A closing desk finishes its current job. A hand-worked changeover and a millisecond-by-millisecond reference check the queue at the shift boundary."]
+  },
+  {
+    "date": "2026-12-02T02:49:37+08:00", "repo": "TraceTrellis", "sha": "95b877b2fbdb188b94cc839d18db502fc1fae298", "file": "docs/SYSTRACE.md",
+    "zh": ["6.5 毫秒究竟花在哪儿", "在双线程教学样例里，Build tiles 的 6.5 毫秒中有 3 毫秒用于 Sort bands。按嵌套层级算出自身用时 3.5 毫秒，另一条线程单独画在时间线上。"],
+    "en": ["Where did those 6.5 milliseconds go?", "In a two-thread teaching trace, Build tiles spends 3 of its 6.5 ms inside Sort bands. Nesting leaves 3.5 ms of self time. The other thread has its own lane."]
+  },
+  {
+    "date": "2026-12-02T02:35:05+08:00", "repo": "BranchGlass", "sha": "1a75d49a0a003a264390399f653fd2f11f0dfa7c", "file": "tests/recovery.test.mjs",
+    "zh": ["找回分支上消失的两个提交", "重置分支后，练习里的两个提交从当前历史里消失了。测试新建临时 Git 仓库，逐步对照操作记录、文件内容和四个提交的标识。"],
+    "en": ["Find two commits after a branch reset", "Two displaced commits disappear from the current history. A test builds a temporary Git repository and checks the reflog, working files and four commit identifiers step by step."]
+  }
+]

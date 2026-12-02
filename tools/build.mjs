@@ -5,6 +5,7 @@ import { projects, categories } from '../data/projects.mjs';
 import { renderFind } from './find.mjs';
 import { sitemap } from './sitemap.mjs';
 import { renderBrief } from './brief.mjs';
+import { renderLogbook } from './logbook.mjs';
 import {buildDownloads} from './downloads.mjs';
 import { renderPersonal } from './personal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -311,6 +312,7 @@ export async function build(check = false) {
       [join(languageDir, 'work'), render(locale)],
       [join(root, 'find', locale === 'en' ? 'en' : ''), renderFind(locale)],
       [join(root, 'brief', locale === 'en' ? 'en' : ''), renderBrief(locale)],
+      [join(root, 'log', locale === 'en' ? 'en' : ''), renderLogbook(locale)],
     ]) {
       const file = join(dir, 'index.html');
       if (check) {
