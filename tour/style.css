@@ -389,4 +389,18 @@ details .lines {
   color: #f4e2a8;
 }
 
-.format-links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}.format-links a{text-decoration:underline;text-underline-offset:.2rem;padding:.3rem 0}
+.format-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  padding: 0 15px 10px;
+  font-size: .88rem;
+}
+.format-links a {
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+  padding: .3rem 0;
+}
+.format-links a:focus-visible {
+  outline-color: var(--lime);
+}
