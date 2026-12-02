@@ -53,6 +53,10 @@ try {
       assert.ok(bytes.includes(current.name + ' · ' + current.frequency.toFixed(2) + ' Hz'));
       assert.ok(bytes.includes('width="210mm" height="148mm"'));
       assert.doesNotMatch(bytes, /<image\b/);
+      assert.ok(await page.evaluate((source) => {
+        const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
+        return svg.documentElement.localName === 'svg' && !svg.querySelector('parsererror');
+      }, bytes), 'Exported SVG must open in a standalone XML reader');
     }
   }
   const map = page.locator('#map svg');
@@ -80,6 +84,10 @@ try {
   await basic.goto(base + '/atlas/');
   assert.equal(await basic.locator('#svg').getAttribute('href'), '/atlas/default-zh.svg');
   assert.ok(await basic.locator('#audition').isVisible());
+  assert.ok(await basic.locator('#map img').evaluate(async (image) => {
+    await image.decode();
+    return image.naturalWidth > 0;
+  }), 'The static terrain must decode when JavaScript is disabled');
   assert.deepEqual(failures, []);
   console.log(
     'Shared samples, actual audio playback, pointer and keyboard selection, card/JSON export and static fallback passed.'

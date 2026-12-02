@@ -53,7 +53,7 @@ export function overlay(s) {
   <circle cx="${s.col - 1}" cy="${s.row - 1}" r="1.04" stroke="#fff8e9" stroke-width=".33" fill="#a63e25"/> `;
 }
 export function mapSVG(s, en = false) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.5 59 59" role="img" aria-label="${en ? 'Contour map, sample and drainage path' : '等高线、所选采样点与水路'}"><rect x="-1.5" y="-1.5" width="59" height="59" fill="#e5e5ce"/><g>${contours()}</g><g data-overlay>${overlay(s)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.5 59 59" role="img" aria-label="${en ? 'Contour map, sample and drainage path' : '等高线、所选采样点与水路'}"><rect x="-1.5" y="-1.5" width="59" height="59" fill="#e5e5ce"/><g>${contours()}</g><g data-overlay="">${overlay(s)}</g></svg>`;
 }
 export function cardSVG(s, en = false) {
   const heading = en ? 'Terrain sample' : '山地采样卡';
