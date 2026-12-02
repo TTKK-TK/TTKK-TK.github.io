@@ -1,9 +1,177 @@
-.reader { margin-block:1.8rem 1rem; padding:1rem clamp(1rem,3vw,1.75rem); border:1px solid var(--line); border-left:4px solid #61813d; border-radius:4px; background:#eef2e6; }
-.reader p { max-width:72ch; margin:0 0 .7rem; }
-.reader-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; }
-.reader button { border:1px solid #415535; padding:.5rem .9rem; border-radius:5px; background:var(--paper); color:var(--ink); font-weight:650; }
-.reader #save { background:#253c28; color:#fff; }
-.reader #edition-size,.reader #status { font-size:.88rem; color:#3c503e; }
-.reader #status:not(:empty) { margin:.65rem 0 0; }
-.reader button:disabled { cursor:wait; }
-@media(max-width:480px) { .mast .shell {height:auto; min-height:60px; flex-wrap:wrap; gap:.4rem; padding-block:.5rem;} .reader {margin-block:1rem;} }
+.reader {
+  margin-block: 1.8rem 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-left: 4px solid #61813d;
+  border-radius: 4px;
+  background: #eef2e6;
+}
+.reader p {
+  max-width: 72ch;
+  margin: 0 0 0.7rem;
+}
+.reader-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.reader button {
+  border: 1px solid #415535;
+  padding: 0.5rem 0.9rem;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+}
+.reader #save {
+  background: #253c28;
+  color: #fff;
+}
+.reader #edition-size,
+.reader #status {
+  font-size: 0.88rem;
+  color: #3c503e;
+}
+.reader #status:not(:empty) {
+  margin: 0.65rem 0 0;
+}
+.reader button:disabled {
+  cursor: wait;
+}
+@media (max-width: 480px) {
+  .mast .shell {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-block: 0.5rem;
+  }
+  .reader {
+    margin-block: 1rem;
+  }
+}
+.pocket-index .index-intro {
+  margin-bottom: 1.5rem;
+}
+.pocket-index .library {
+  margin: 2.1rem 0 4rem;
+}
+.pocket-index .library h2 {
+  margin: 0 0 0.7rem;
+}
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+.book-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0.25rem;
+}
+.book-row:has(.note-card[hidden]) {
+  display: none;
+}
+.book-row .note-card {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.5fr) minmax(0, 2.4fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  flex: 1;
+  border: 0;
+}
+.book-row .note-card small,
+.availability {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.book-row .note-card strong {
+  font-size: clamp(1rem, 1.8vw, 1.23rem);
+}
+.book-row[data-local="true"] .availability {
+  font-weight: 650;
+  color: var(--ink);
+}
+.book-row a[aria-disabled="true"] {
+  cursor: default;
+}
+.pick-label {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pick-label input {
+  width: 19px;
+  height: 19px;
+  accent-color: #477344;
+}
+.pick-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.5rem 0 0.65rem;
+}
+.reader .pick-tools button {
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+.article-save {
+  border-top: 1px solid var(--line);
+  padding: 15px 0 22px;
+  color: var(--muted);
+}
+.article-save a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pocket-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.reader output {
+  font-variant-numeric: tabular-nums;
+}
+.reader button:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+html[data-reading-theme="dark"] .reader {
+  background: #29362a;
+}
+html[data-reading-theme="dark"] .reader #edition-size,
+html[data-reading-theme="dark"] .reader #status {
+  color: var(--ink);
+}
+@media (max-width: 580px) {
+  .book-row {
+    gap: 0.5rem;
+  }
+  .book-row .note-card {
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+  }
+  .book-row .note-card strong {
+    grid-column: 1/-1;
+  }
+  .book-row .note-card .availability {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .reader .reader-controls {
+    gap: 0.45rem;
+  }
+  .pocket-index .index-intro h1 {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+}

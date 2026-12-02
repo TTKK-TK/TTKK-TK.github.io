@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where did those 53 milliseconds go? · TTKK-TK</title><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="https://ttkk-tk.github.io/pocket/en/self-time/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/self-time/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/self-time/"><link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css?picker=2"></head>
+<body data-pocket="self-time"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="shell"><a class="brand" href="/pocket/en/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">Pocket reader</a><nav aria-label="Reader navigation"><a href="/notes/en/self-time/">Online original ↗</a><a class="lang" hreflang="zh-CN" href="/pocket/self-time/">中文</a></nav></div></header><main id="main" class="shell article">
+      <a class="back" href="/pocket/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">
+          TraceTrellis <span>/</span> Performance / Call timing
+        </div>
+        <h1>Where did those 53 milliseconds go?</h1>
+        <p class="dek">
+          The baseline trace wraps a station audit in one 53.428 ms call. Before
+          choosing what to optimise, work out how much of that interval sits
+          inside its child calls.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>Open the outer span on the main thread</h2>
+        <fieldset class="case-lab self-time">
+          <legend>Choose a recorded run</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">Baseline capture</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">Candidate capture</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <div class="trace-ruler" aria-hidden="true">
+                <div class="trace-top"><i style="width: 97.141818%"></i></div>
+                <div class="trace-below">
+                  <span
+                    title="Generate sensor feed"
+                    style="left: 0.154545%; width: 15.361818%"
+                  ></span
+                  ><span
+                    title="Fingerprint input"
+                    style="left: 15.56%; width: 7.981818%"
+                  ></span
+                  ><span
+                    title="Partition stations"
+                    style="left: 23.552727%; width: 3.594545%"
+                  ></span
+                  ><span
+                    title="Dispatch worker"
+                    style="left: 27.369091%; width: 6.292727%"
+                  ></span
+                  ><span
+                    title="Aggregate partition"
+                    style="left: 34.176364%; width: 48.961818%"
+                  ></span
+                  ><span
+                    title="Join worker"
+                    style="left: 83.14%; width: 13.363636%"
+                  ></span
+                  ><span
+                    title="Merge station reports"
+                    style="left: 96.509091%; width: 0.185455%"
+                  ></span
+                  ><span
+                    title="Verify station coverage"
+                    style="left: 96.696364%; width: 0.201818%"
+                  ></span
+                  ><span
+                    title="Fingerprint station report"
+                    style="left: 96.9%; width: 0.22%"
+                  ></span>
+                </div>
+                <div class="trace-axis"><span>0</span><span>55 ms</span></div>
+              </div>
+              <dl class="ref-info trace-info">
+                <div>
+                  <dt>Parent span on main thread</dt>
+                  <dd>53.428 ms</dd>
+                </div>
+                <div>
+                  <dt>Immediate child spans</dt>
+                  <dd>52.890 ms</dd>
+                </div>
+                <div>
+                  <dt>Parent self time</dt>
+                  <dd>0.538 ms</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <div class="trace-ruler" aria-hidden="true">
+                <div class="trace-top"><i style="width: 66.358182%"></i></div>
+                <div class="trace-below">
+                  <span
+                    title="Generate sensor feed"
+                    style="left: 0.014545%; width: 6.58%"
+                  ></span
+                  ><span
+                    title="Fingerprint input"
+                    style="left: 6.616364%; width: 8.112727%"
+                  ></span
+                  ><span
+                    title="Partition stations"
+                    style="left: 14.745455%; width: 8.76%"
+                  ></span
+                  ><span
+                    title="Dispatch worker"
+                    style="left: 23.589091%; width: 4.649091%"
+                  ></span
+                  ><span
+                    title="Aggregate partition"
+                    style="left: 28.250909%; width: 22.801818%"
+                  ></span
+                  ><span
+                    title="Join worker"
+                    style="left: 51.054545%; width: 14.649091%"
+                  ></span
+                  ><span
+                    title="Merge station reports"
+                    style="left: 65.709091%; width: 0.109091%"
+                  ></span
+                  ><span
+                    title="Verify station coverage"
+                    style="left: 65.821818%; width: 0.023636%"
+                  ></span
+                  ><span
+                    title="Fingerprint station report"
+                    style="left: 65.845455%; width: 0.501818%"
+                  ></span>
+                </div>
+                <div class="trace-axis"><span>0</span><span>55 ms</span></div>
+              </div>
+              <dl class="ref-info trace-info">
+                <div>
+                  <dt>Parent span on main thread</dt>
+                  <dd>36.497 ms</dd>
+                </div>
+                <div>
+                  <dt>Immediate child spans</dt>
+                  <dd>36.403 ms</dd>
+                </div>
+                <div>
+                  <dt>Parent self time</dt>
+                  <dd>0.094 ms</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          Both views use the same 0–55 ms scale. The upper bar is the whole
+          call. Lower bars are its immediate children on the same thread. The
+          gaps are time uncovered by a child.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2 id="reading-1">Count each interval once</h2>
+          <p>
+            Nine immediate child calls cover 52.890 ms of the 53.428 ms baseline
+            span. This leaves 0.538 ms of self time. Adding the parent and its
+            children would count their overlapping time twice.
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-2">Start with the longest child</h2>
+          <p>
+            Aggregate partition occupies 26.929 ms in the baseline and 12.541 ms
+            in the candidate. Both runs produce the same station report from the
+            same input. Expand this part to look for the difference.
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-3">Read the two runs in context</h2>
+          <p>
+            The baseline ran first and the candidate second. The main and worker
+            threads can also overlap. Uncovered time may include uninstrumented
+            work, and these two captures cannot establish a general speed-up.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/TraceTrellis/"
+          >Open the trace comparison ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/TraceTrellis/blob/7decf8ad9466566cb815300611354c90c9cf46a7/assets/baseline.json"
+          >Original baseline trace ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/TraceTrellis/blob/7decf8ad9466566cb815300611354c90c9cf46a7/docs/DEMO.md"
+          >Workload and reproduction ↗</a
+        >
+        <div class="repro">
+          <span>Reproduce in the project checkout</span
+          ><code
+            >node tools/compare-traces.mjs assets/baseline.json
+            assets/candidate.json</code
+          >
+        </div>
+      </section>
+    </main><aside class="shell article-save"><p id="article-state" role="status"></p><a href="/pocket/en/#selection">Manage the on-device selection ↗</a></aside><footer class="base"><div class="shell"><a href="/pocket/en/">Contents</a><p>Demos, source links and online originals need a connection. Reading preferences and bookmarks stay in this browser.</p></div></footer><script type="module" src="/pocket/select.mjs"></script><script type="module" src="/pocket/reading.mjs"></script></body></html>

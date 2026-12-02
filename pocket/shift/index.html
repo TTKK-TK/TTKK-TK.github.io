@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>柜台下班了，手里的单怎么办？ · TTKK-TK</title><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="https://ttkk-tk.github.io/pocket/shift/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/shift/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/shift/"><link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css?picker=2"></head>
+<body data-pocket="shift"><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="shell"><a class="brand" href="/pocket/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">随身阅读册</a><nav aria-label="阅读导航"><a href="/notes/shift/">在线原文 ↗</a><a class="lang" hreflang="en" href="/pocket/en/shift/">English</a></nav></div></header><main id="main" class="shell article">
+      <a class="back" href="/pocket/">← 全部手记</a>
+      <div class="article-intro">
+        <div class="eyebrow">QueueWeave <span>/</span> 仿真 / 柜台交班</div>
+        <h1>柜台下班了，手里的单怎么办？</h1>
+        <p class="dek">
+          午间排班表规定第 10 分钟只留一个柜台。可在第 12
+          分钟的记录里，两个柜台都有人。把时钟拨到关闭之前和之后，看看多出来的时间从哪儿来。
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> 项目手记 <span>·</span>
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>看 2 号柜台何时真正空出来</h2>
+        <fieldset class="case-lab shift">
+          <legend>查看事件处理后的状态</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">第 9 分钟</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">第 12 分钟</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">第 18 分钟</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>柜台 01</span><strong>A01</strong><small>开放</small>
+                </div>
+                <div class="deskbox on">
+                  <span>柜台 02</span><strong>A02</strong><small>开放</small>
+                </div>
+                <div class="deskbox">
+                  <span>柜台 03</span><strong>—</strong><small>关闭</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>排定开放</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>实际忙碌</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>队列等候</dt>
+                  <dd>3</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>柜台 01</span><strong>A01</strong><small>开放</small>
+                </div>
+                <div class="deskbox wrap">
+                  <span>柜台 02</span><strong>A02</strong><small>收尾</small>
+                </div>
+                <div class="deskbox">
+                  <span>柜台 03</span><strong>—</strong><small>关闭</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>排定开放</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>实际忙碌</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>队列等候</dt>
+                  <dd>3</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <div class="desk-row">
+                <div class="deskbox on">
+                  <span>柜台 01</span><strong>A01</strong><small>开放</small>
+                </div>
+                <div class="deskbox">
+                  <span>柜台 02</span><strong>—</strong><small>关闭</small>
+                </div>
+                <div class="deskbox">
+                  <span>柜台 03</span><strong>—</strong><small>关闭</small>
+                </div>
+              </div>
+              <dl class="ref-info shift-info">
+                <div>
+                  <dt>排定开放</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>实际忙碌</dt>
+                  <dd>1</dd>
+                </div>
+                <div>
+                  <dt>队列等候</dt>
+                  <dd>5</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          这批工单使用先到先服务。柜台关闭后停止接新单，正在办理的单仍由原柜台完成。数字只对应这份固定输入。
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2 id="reading-1">第 10 分钟，排班先变</h2>
+          <p>
+            2 号台在第 0 分钟接下 A02，服务要 18 分钟。第 10
+            分钟它退出接单队列，直到第 18 分钟交单前，A02 一直占着这个柜台。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-2">8 分钟该算在哪里</h2>
+          <p>
+            从第 10 到第 18 分钟，多出 1 台 × 8 分钟的收尾时间。第 47
+            分钟又遇到一次交班，3 号台要为 A11 多工作 9 分钟。两段加起来是 17
+            台·分。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-3">把人手算全</h2>
+          <p>
+            这张 60 分钟排班表安排了 114 台·分，加上收尾共 131 台·分。到期完成
+            11 单、放弃 1 单，还有 1 单正在办理。只报排定时间会漏掉真实占用。
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>自己试一次</h2>
+        <a class="open" href="https://ttkk-tk.github.io/QueueWeave/shifts/"
+          >打开交班实验 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/QueueWeave/blob/bc401e8e96f303095fa7b13b6608f4ac6b8d346c/examples/shifts.json"
+          >原始排班与工单 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/QueueWeave/blob/bc401e8e96f303095fa7b13b6608f4ac6b8d346c/docs/SHIFTS.md"
+          >运行方法与挑战 ↗</a
+        >
+        <div class="repro">
+          <span>在项目仓库里复算</span
+          ><code
+            >go run ./cmd/queueweave shifts --input examples/shifts.json</code
+          >
+        </div>
+      </section>
+    </main><aside class="shell article-save"><p id="article-state" role="status"></p><a href="/pocket/#selection">管理本机阅读册 ↗</a></aside><footer class="base"><div class="shell"><a href="/pocket/">阅读目录</a><p>演示、源码及在线原文需要联网。阅读设置与收藏保存在同一浏览器。</p></div></footer><script type="module" src="/pocket/select.mjs"></script><script type="module" src="/pocket/reading.mjs"></script></body></html>

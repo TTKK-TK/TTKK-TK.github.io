@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>昨天的提交，今天排第几？ · TTKK-TK</title><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="https://ttkk-tk.github.io/pocket/reflog/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/reflog/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/reflog/"><link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css?picker=2"></head>
+<body data-pocket="reflog"><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="shell"><a class="brand" href="/pocket/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">随身阅读册</a><nav aria-label="阅读导航"><a href="/notes/reflog/">在线原文 ↗</a><a class="lang" hreflang="en" href="/pocket/en/reflog/">English</a></nav></div></header><main id="main" class="shell article">
+      <a class="back" href="/pocket/">← 全部手记</a>
+      <div class="article-intro">
+        <div class="eyebrow">BranchGlass <span>/</span> 版本管理 / Git</div>
+        <h1>昨天的提交，今天排第几？</h1>
+        <p class="dek">
+          回退两步后，路线文件里不见了松亭，电台文件也消失了。要找回这两次提交，先看
+          Git 在本机记下了哪些位置。
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> 项目手记 <span>·</span>
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>在三个时刻查看同一条记录</h2>
+        <fieldset class="case-lab reflog">
+          <legend>选择练习进度</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0">刚刚回退</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1">已建救援分支</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">已切换分支</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <ol class="git-chain" aria-label="按时间排列的四个提交">
+                <li>
+                  <code>ce228f8</code><b>码头</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>北坡</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>松亭</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>电台</b>
+                  <div></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>main</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>fd5f8be</code></dd>
+                </div>
+                <div>
+                  <dt>工作区文件</dt>
+                  <dd>route.txt</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <ol class="git-chain" aria-label="按时间排列的四个提交">
+                <li>
+                  <code>ce228f8</code><b>码头</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>北坡</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>松亭</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>电台</b>
+                  <div><span>rescue-route</span></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>main</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>fd5f8be</code></dd>
+                </div>
+                <div>
+                  <dt>工作区文件</dt>
+                  <dd>route.txt</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <ol class="git-chain" aria-label="按时间排列的四个提交">
+                <li>
+                  <code>ce228f8</code><b>码头</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>b0a3db2</code><b>北坡</b>
+                  <div><span>main</span></div>
+                </li>
+                <li>
+                  <code>99f7455</code><b>松亭</b>
+                  <div></div>
+                </li>
+                <li>
+                  <code>fd5f8be</code><b>电台</b>
+                  <div><span>rescue-route</span></div>
+                </li>
+              </ol>
+              <dl class="ref-info">
+                <div>
+                  <dt>HEAD</dt>
+                  <dd><code>rescue-route</code></dd>
+                </div>
+                <div>
+                  <dt>HEAD@{1}</dt>
+                  <dd><code>b0a3db2</code></dd>
+                </div>
+                <div>
+                  <dt>工作区文件</dt>
+                  <dd>route.txt, radio.txt</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          练习里的四个短编号在临时 Git 仓库中重建过。HEAD
+          是当前检出的位置，HEAD@{1} 是它上一次停过的位置。
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2 id="reading-1">先核对要救的是哪一份</h2>
+          <p>
+            回退后，main 指向北坡版 b0a3db2。此时 HEAD@{1} 指向电台版
+            fd5f8be。它已有 radio.txt，父提交里还有松亭。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-2">建分支与切分支是两步</h2>
+          <p>
+            用 fd5f8be 建立 rescue-route
+            后，两次提交都有了分支名可追，工作区仍只有
+            route.txt。切到救援分支，radio.txt 才重新出现，HEAD
+            的上一站也换成北坡版。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-3">未提交的那一句呢？</h2>
+          <p>
+            换电池的提醒只在草稿里，从来没有进过提交。恢复电台版也取不回这句。HEAD
+            移动日志保存在本机，会随清理过期；重新克隆获取不到原工作区的这段记录。
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>自己试一次</h2>
+        <a class="open" href="https://ttkk-tk.github.io/BranchGlass/recovery/"
+          >打开恢复练习 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/BranchGlass/blob/922c76fec42617bb206ddd397bf03e3fd0cd0c78/recovery/model.mjs"
+          >练习提交与文件树 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/BranchGlass/blob/922c76fec42617bb206ddd397bf03e3fd0cd0c78/tests/recovery.test.mjs"
+          >原生 Git 核对 ↗</a
+        >
+        <div class="repro">
+          <span>在项目仓库里复算</span
+          ><code>node --test tests/recovery.test.mjs</code>
+        </div>
+      </section>
+    </main><aside class="shell article-save"><p id="article-state" role="status"></p><a href="/pocket/#selection">管理本机阅读册 ↗</a></aside><footer class="base"><div class="shell"><a href="/pocket/">阅读目录</a><p>演示、源码及在线原文需要联网。阅读设置与收藏保存在同一浏览器。</p></div></footer><script type="module" src="/pocket/select.mjs"></script><script type="module" src="/pocket/reading.mjs"></script></body></html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>剪点该挪几帧？ · TTKK-TK</title><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="https://ttkk-tk.github.io/pocket/beats/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/beats/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/beats/"><link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css?picker=2"></head>
+<body data-pocket="beats"><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="shell"><a class="brand" href="/pocket/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">随身阅读册</a><nav aria-label="阅读导航"><a href="/notes/beats/">在线原文 ↗</a><a class="lang" hreflang="en" href="/pocket/en/beats/">English</a></nav></div></header><main id="main" class="shell article">
+      <a class="back" href="/pocket/">← 全部手记</a>
+      <div class="article-intro">
+        <div class="eyebrow">FrameQuarry <span>/</span> 剪辑 / 声画同步</div>
+        <h1>剪点该挪几帧？</h1>
+        <p class="dek">
+          《Four
+          Horizons》有三个剪点，打击乐却没有恰好落在画面切换时。把允许移动的范围从
+          50 毫秒放宽到 160 毫秒，看哪一刀先能对上。
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> 项目手记 <span>·</span>
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>给这三刀留多少余地？</h2>
+        <fieldset class="case-lab beats">
+          <legend>允许移动的时间</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+          /><label class="variant-label" for="pick0">50 毫秒</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+            checked
+          /><label class="variant-label" for="pick1">100 毫秒</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick2"
+          /><label class="variant-label" for="pick2">160 毫秒</label>
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <img
+                class="horizons"
+                src="/pocket/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="原片中的山、沙丘、海面与紫色山谷"
+              />
+              <p class="case-number">0 / 3 <small>剪点对上起音</small></p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>剪点</th>
+                    <th>原帧</th>
+                    <th>预览帧</th>
+                    <th>移动帧数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>72</td>
+                    <td>+0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>156</td>
+                    <td>+0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>228</td>
+                    <td>+0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <img
+                class="horizons"
+                src="/pocket/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="原片中的山、沙丘、海面与紫色山谷"
+              />
+              <p class="case-number">2 / 3 <small>剪点对上起音</small></p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>剪点</th>
+                    <th>原帧</th>
+                    <th>预览帧</th>
+                    <th>移动帧数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>74</td>
+                    <td>+2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>154</td>
+                    <td>-2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>228</td>
+                    <td>+0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="variant v2" data-observation="2">
+              <img
+                class="horizons"
+                src="/pocket/assets/horizons.webp"
+                width="1024"
+                height="144"
+                alt="原片中的山、沙丘、海面与紫色山谷"
+              />
+              <p class="case-number">3 / 3 <small>剪点对上起音</small></p>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>剪点</th>
+                    <th>原帧</th>
+                    <th>预览帧</th>
+                    <th>移动帧数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>72</td>
+                    <td>74</td>
+                    <td>+2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>156</td>
+                    <td>154</td>
+                    <td>-2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>228</td>
+                    <td>231</td>
+                    <td>+3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          四幅图截自第 1、4、7、11 秒。表内帧号从 0 起，按 24 fps
+          计算；每个镜头至少保留 0.3 秒。
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2 id="reading-1">先看第二刀往哪边走</h2>
+          <p>
+            第二刀原在 6.500 秒，声音先在 6.415 秒响起。放宽到 100
+            毫秒就能往前挪两帧；第一刀则向后两帧。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-2">最后一刀需要更大余量</h2>
+          <p>
+            第三刀原在第 228 帧。9.625 秒的鼓点正好是第 231 帧，相差 125
+            毫秒。160 毫秒允许它对齐，100 毫秒会保留原位。
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-3">听到的击点从哪里来</h2>
+          <p>
+            程序从 WAV 采样里检测到 19
+            个起音，三处重击与另写的乐谱吻合。剪点只能依次配对，一个起音只用一次。最后仍由剪辑者预览，决定要不要应用。
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>自己试一次</h2>
+        <a class="open" href="https://ttkk-tk.github.io/FrameQuarry/cues/"
+          >打开剪点对拍 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FrameQuarry/blob/07acb2242dfcf43776cca34102e713db591e7650/assets/horizon-guide.json"
+          >原始乐谱 ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FrameQuarry/blob/07acb2242dfcf43776cca34102e713db591e7650/docs/CUES.md"
+          >复算方法 ↗</a
+        >
+        <div class="repro">
+          <span>在项目仓库里复算</span
+          ><code>node --test tests/cues.test.mjs</code>
+        </div>
+      </section>
+    </main><aside class="shell article-save"><p id="article-state" role="status"></p><a href="/pocket/#selection">管理本机阅读册 ↗</a></aside><footer class="base"><div class="shell"><a href="/pocket/">阅读目录</a><p>演示、源码及在线原文需要联网。阅读设置与收藏保存在同一浏览器。</p></div></footer><script type="module" src="/pocket/select.mjs"></script><script type="module" src="/pocket/reading.mjs"></script></body></html>

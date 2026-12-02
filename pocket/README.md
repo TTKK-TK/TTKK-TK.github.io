@@ -2,27 +2,37 @@
 
 [中文阅读册](https://ttkk-tk.github.io/pocket/) · [English reader](https://ttkk-tk.github.io/pocket/en/)
 
-Choose **Save on this device** in an HTTPS browser or on localhost. Once the page reports that the pack is saved, bookmark either address. Reopen it in the same browser profile to read, change language, replay the elevation and timetable examples, and listen to the two whistle excerpts offline.
+Choose any of the eight field notes, then select **Save selected notes**. The displayed total is the exact sum of the files for both languages. **Select starter three**, **Select all eight** and **Uncheck all** change the checkboxes. The device copy changes when the save finishes. You can bookmark either contents page and reopen it in the same browser profile.
 
-The displayed byte count is the sum of the verified response bodies. Browser-managed indexes and worker storage add some overhead. **Check for updates** compares the published manifest, then checks each length and SHA-256 before replacing the active edition. A failed download, mismatched checksum or storage error leaves the previous complete copy available. **Remove saved copy** removes this reader's managed caches. Browser settings can also clear or evict site data. Links to sources, full applications and online originals require a connection.
+The contents mark each article **Saved on device** or **Online only**. An unsaved entry is disabled while the browser reports it is offline. A direct link to an unavailable article instead provides a route back to the saved contents. Bookmarks and reading preferences use the same local settings as the online notes; removing the offline files preserves these preferences.
 
-## Rebuild from the source notes
+## What is saved
 
-Run these commands from the repository root:
+The [resource graph](plan.js) associates each article with both language pages and its exact dependencies. Every chosen set shares one font, stylesheet, reader code and contents. The two whistle excerpts are present only when the sound note is selected. The two original Word PNGs belong to the figure note, and the four-frame film strip belongs to the editing note.
+
+| Selection in this edition | Distinct verified files | Response-body bytes |
+| --- | ---: | ---: |
+| Git recovery only | 12 | 117,218 |
+| Original three notes | 22 | 625,607 |
+| All eight notes | 35 | 746,995 |
+
+The totals exclude browser storage indexes, the update manifest and service-worker overhead. The interface computes counts from the current manifest. Online originals, full tool demos and source links still require a connection. Without JavaScript, all eight static articles can be read online in both languages.
+
+## Updates and previous editions
+
+A save checks the length and SHA-256 of every file before publishing the new cache pointer. Unchanged files may be copied from the previous cache after verification; a damaged copy is downloaded again. When a download, checksum or storage write fails, the active pointer still names the previous complete collection. Extra files disappear only after the replacement is ready. A saved selection may also be reduced without a connection, using its verified local manifest and files.
+
+This worker keeps the historical storage namespace and understands saved, three-note editions with 20 or 21 files. An older browser can continue reading the old copy offline. Once online, reopening the contents after the new worker activates exposes the new selection controls. A valid replacement uses a new staging cache; installing the new worker alone does not remove the old files.
+
+Registration covers only `/pocket/`. Other pages and applications have independent lifecycles. Other open reader tabs receive successful save/removal notifications. A tab with unsaved checkbox edits keeps those edits. Browser-managed eviction and clearing website data can still remove offline files.
+
+## Rebuild and verify
 
 ```sh
 node pocket/build.mjs
 node pocket/build.mjs --check
-```
-
-The generator takes the main content of the eight primary pages in `notes/`, adjusts reader links and copies the small set of local assets used by the three articles. Both languages use the same font, figures, audio and example data. Git can share identical blobs between the online and offline paths. Changes to the original articles or the reader require an updated checked-in `pocket/edition.json`.
-
-## Test in a real browser
-
-```sh
+node --test pocket/tests/plan.test.mjs
 node pocket/tests/browser.mjs
 ```
 
-This test uses Playwright and Chromium through the same `PLAYWRIGHT_MODULE` and optional `BROWSER_BIN` settings as the main portfolio. It starts the local site on a temporary port. A test proxy supplies one damaged update and one valid update. The test saves, closes the tab, disconnects Chromium, opens a fresh tab and reads both languages. It verifies image decoding, audio playback, partial audio responses, all three interactive examples and cache removal. An isolated browser is limited to 32 KiB to exercise storage failure.
-
-The worker is installed only after an explicit save. Its registration scope is `/pocket/`, and it serves only the 20 named reading resources in that directory. The rest of the site and its independent GitHub Pages applications have separate navigation. The reader uses no account, third-party host or analytics.
+The generator reads each original note under `notes/`. The [offline manifest](edition.json) covers all admitted resources, and each device installs only a selected subset. The planner tests inspect all 255 nonempty selections. The Chromium test starts the real preview server and runs a same-origin test proxy, with intentionally interrupted or damaged updates and a browser storage quota. It saves one, three and eight notes, verifies cache membership, closes and reopens tabs offline, tests both languages and real media ranges, trims a collection without a connection, and migrates two [actual historical editions](tests/fixtures/README.md). Existing Playwright and Chromium installs can be selected with `PLAYWRIGHT_MODULE` and `BROWSER_BIN`.

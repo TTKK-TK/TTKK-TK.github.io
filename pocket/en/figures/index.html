@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The words match. Did the Word pictures change? · TTKK-TK</title><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="https://ttkk-tk.github.io/pocket/en/figures/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/pocket/figures/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/pocket/en/figures/"><link rel="icon" href="/pocket/assets/mark.svg"><link rel="stylesheet" href="/pocket/note.css"><link rel="stylesheet" href="/pocket/style.css?picker=2"></head>
+<body data-pocket="figures"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="shell"><a class="brand" href="/pocket/en/"><img src="/pocket/assets/mark.svg" width="30" height="30" alt="">Pocket reader</a><nav aria-label="Reader navigation"><a href="/notes/en/figures/">Online original ↗</a><a class="lang" hreflang="zh-CN" href="/pocket/figures/">中文</a></nav></div></header><main id="main" class="shell article">
+      <a class="back" href="/pocket/en/">← All notes</a>
+      <div class="article-intro">
+        <div class="eyebrow">
+          FolioDelta <span>/</span> Documents / Embedded figures
+        </div>
+        <h1>The words match. Did the Word pictures change?</h1>
+        <p class="dek">
+          Two Word drafts contain identical visible words, yet their report
+          flags two figure changes. Compare the bars, then inspect each file
+          digest to find the picture that was replaced.
+        </p>
+        <p class="by">
+          TTKK-TK <span>/</span> Field notes <span>·</span>
+          <time datetime="2026-12-03">3 December 2026</time>
+        </p>
+      </div>
+      <section class="experiment">
+        <h2>Compare the two placements</h2>
+        <fieldset class="case-lab figures">
+          <legend>Choose a figure</legend>
+          <input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick0"
+            checked
+          /><label class="variant-label" for="pick0"
+            >Figure 1 · Sample count</label
+          ><input
+            class="variant-input"
+            type="radio"
+            name="observation"
+            id="pick1"
+          /><label class="variant-label" for="pick1"
+            >Figure 2 · Check count</label
+          >
+          <div class="variants">
+            <div class="variant v0" data-observation="0">
+              <div class="doc-pair">
+                <figure>
+                  <figcaption><strong>Original</strong></figcaption>
+                  <a href="/pocket/assets/figure-before.png"
+                    ><img
+                      width="96"
+                      height="48"
+                      src="/pocket/assets/figure-before.png"
+                      alt="Group A: 16. Group B: 25." /></a
+                  ><code>SHA-256 · d32a00281771</code>
+                  <p>Alt text · Group A: 16. Group B: 25.</p>
+                </figure>
+                <figure>
+                  <figcaption><strong>Revised</strong></figcaption>
+                  <a href="/pocket/assets/figure-after.png"
+                    ><img
+                      width="96"
+                      height="48"
+                      src="/pocket/assets/figure-after.png"
+                      alt="Group A: 16. Group B: 33." /></a
+                  ><code>SHA-256 · 91c69dec76b0</code>
+                  <p>Alt text · Group A: 16. Group B: 33.</p>
+                </figure>
+              </div>
+            </div>
+            <div class="variant v1" data-observation="1">
+              <div class="doc-pair">
+                <figure>
+                  <figcaption><strong>Original</strong></figcaption>
+                  <a href="/pocket/assets/figure-before.png"
+                    ><img
+                      width="96"
+                      height="48"
+                      src="/pocket/assets/figure-before.png"
+                      alt="A bar chart of two observation groups." /></a
+                  ><code>SHA-256 · d32a00281771</code>
+                  <p>Alt text · A bar chart of two observation groups.</p>
+                </figure>
+                <figure>
+                  <figcaption><strong>Revised</strong></figcaption>
+                  <a href="/pocket/assets/figure-before.png"
+                    ><img
+                      width="96"
+                      height="48"
+                      src="/pocket/assets/figure-before.png"
+                      alt="In the check group, the green bar is 16 and the orange bar is 25." /></a
+                  ><code>SHA-256 · d32a00281771</code>
+                  <p>
+                    Alt text · In the check group, the green bar is 16 and the
+                    orange bar is 25.
+                  </p>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <p class="caption">
+          Each image is the original 96 × 48 PNG extracted from the DOCX. The
+          first 12 characters of its SHA-256 appear below it. Open either image
+          to verify the original bytes.
+        </p>
+      </section>
+      <div class="story">
+        <section>
+          <h2 id="reading-1">Look at the orange bar in figure 1</h2>
+          <p>
+            Group A stays at 16. Group B changes from 25 to 33. The two embedded
+            PNGs have different SHA-256 digests. Looking at the bars and their
+            descriptions identifies the change in Group B.
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-2">Now read the description in figure 2</h2>
+          <p>
+            Both versions use exactly the same PNG bytes. The revised
+            alternative text replaces a vague description with the values for
+            both groups, making them available to a screen reader.
+          </p>
+        </section>
+        <section>
+          <h2 id="reading-3">Why check two fields?</h2>
+          <p>
+            Matching body text can conceal a replaced picture. A different file
+            digest alone might reflect only re-encoding. Here the original
+            pixels, embedded bytes and Word descriptions separate the two kinds
+            of change.
+          </p>
+        </section>
+      </div>
+      <section class="links">
+        <h2>Try it yourself</h2>
+        <a class="open" href="https://ttkk-tk.github.io/FolioDelta/figures.html"
+          >Open the figure report ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FolioDelta/blob/98c726362c6baa8f2f445c31173a00e04a6f5c99/examples/figures/figure-after.docx"
+          >Download the revised DOCX ↗</a
+        ><a
+          href="https://github.com/TTKK-TK/FolioDelta/blob/98c726362c6baa8f2f445c31173a00e04a6f5c99/docs/FIGURES.md"
+          >Original, fixtures and method ↗</a
+        >
+        <div class="repro">
+          <span>Reproduce in the project checkout</span
+          ><code
+            >python -m foliodelta compare examples/figures/figure-before.docx
+            examples/figures/figure-after.docx --format json</code
+          >
+        </div>
+      </section>
+    </main><aside class="shell article-save"><p id="article-state" role="status"></p><a href="/pocket/en/#selection">Manage the on-device selection ↗</a></aside><footer class="base"><div class="shell"><a href="/pocket/en/">Contents</a><p>Demos, source links and online originals need a connection. Reading preferences and bookmarks stay in this browser.</p></div></footer><script type="module" src="/pocket/select.mjs"></script><script type="module" src="/pocket/reading.mjs"></script></body></html>
