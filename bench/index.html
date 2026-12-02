@@ -1,12 +1,32 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>亲手复算 · TTKK-TK</title><meta name="description" content="现场运行独立算法，核对水路、最短路、音频采样和版画矢量轮廓，下载本次 JSON 实验记录。">
-<link rel="icon" href="../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/bench/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/bench/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/bench/en/"><link rel="stylesheet" href="./style.css"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f4"><title>亲手复算 · TTKK-TK</title><meta name="description" content="在浏览器里核对水路、网络、声音、版画、MIDI 乐谱和时钟偏差，下载自己这次运行的记录。">
+<link rel="icon" href="../mark.svg"><link rel="canonical" href="https://ttkk-tk.github.io/bench/"><link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/bench/"><link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/bench/en/"><link rel="stylesheet" href="./style.css"><!-- bench share preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TTKK-TK">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="亲手复算 · TTKK-TK">
+<meta property="og:description" content="默认 5×5 高程样例的中央格从 0 填到 4。可改输入，比较原工具与另一种算法，再导出结果。">
+<meta property="og:url" content="https://ttkk-tk.github.io/bench/">
+<meta property="og:image" content="https://ttkk-tk.github.io/social/cards/bench-zh.jpg">
+<meta property="og:image:secure_url" content="https://ttkk-tk.github.io/social/cards/bench-zh.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="默认 25 格原始高程。中央格高程为 0，溢水高度由产品算法及独立参照共同算得 4。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="亲手复算 · TTKK-TK">
+<meta name="twitter:description" content="默认 5×5 高程样例的中央格从 0 填到 4。可改输入，比较原工具与另一种算法，再导出结果。">
+<meta name="twitter:image" content="https://ttkk-tk.github.io/social/cards/bench-zh.jpg">
+<meta name="twitter:image:alt" content="默认 25 格原始高程。中央格高程为 0，溢水高度由产品算法及独立参照共同算得 4。">
+<!-- end bench share preview -->
+</head><body>
 <a class="skip" href="#main">跳到复算台</a><header><nav class="shell"><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">TTKK-TK</a><div><a href="../">← 个人主页</a><a class="lang" hreflang="en" lang="en" href="en/">English</a></div></nav></header>
-<main id="main" class="shell"><div class="hero"><div><h1>亲手复算<span>.</span></h1><p>挑一组条件，让作品先算，再用另一种办法核对。两份结果都会留在表格里。</p></div><div class="actions" hidden id="actions"><button class="primary" type="button" id="all" disabled>运行全部四项 →</button><button type="button" id="cancel" hidden>停止本次计算</button><p id="activity" role="status">正在载入本地计算模块…</p></div></div>
-<noscript><section class="fallback"><h2>启用 JavaScript 后可在本机运行</h2><p>水路用逐级涨水找出口；路由穷举简单路径；音频逐采样检查 WAV；版画核对 SVG 顶面轮廓和内部引用。每项都从输入重新计算。</p></section></noscript>
-<div id="lab" hidden><nav class="tabs" aria-label="四项复算"><button data-case="water" aria-pressed="true"><strong>地形水路</strong><span>D8</span><small id="state-water">尚未运行</small></button><button data-case="routes" aria-pressed="false"><strong>最短路</strong><span>Dijkstra</span><small id="state-routes">尚未运行</small></button><button data-case="audio" aria-pressed="false"><strong>迟到的音符</strong><span>PCM</span><small id="state-audio">尚未运行</small></button><button data-case="print" aria-pressed="false"><strong>等高线版画</strong><span>SVG</span><small id="state-print">尚未运行</small></button></nav>
+<main id="main" class="shell"><div class="hero"><div><h1>亲手复算<span>.</span></h1><p>挑一组条件，让作品先算，再用另一种办法核对。两份结果都会留在表格里。</p></div><div class="actions" hidden id="actions"><button class="primary" type="button" id="all" disabled>运行全部六项 →</button><button type="button" id="cancel" hidden>停止本次计算</button><p id="activity" role="status">正在载入本地计算模块…</p></div></div>
+<noscript><section class="fallback"><h2>启用 JavaScript 后可在本机运行</h2><p>水路用逐级涨水找出口；路由穷举简单路径；音频逐采样检查 WAV；版画核对 SVG 轮廓，乐谱解码 MIDI，钟差逐个毫秒试算。每项都从输入重新计算。</p></section></noscript>
+<div id="lab" hidden><nav class="tabs" aria-label="六项复算"><button data-case="water" aria-pressed="true"><strong>地形水路</strong><span>D8</span><small id="state-water">尚未运行</small></button><button data-case="routes" aria-pressed="false"><strong>最短路</strong><span>Dijkstra</span><small id="state-routes">尚未运行</small></button><button data-case="audio" aria-pressed="false"><strong>迟到的音符</strong><span>PCM</span><small id="state-audio">尚未运行</small></button><button data-case="print" aria-pressed="false"><strong>等高线版画</strong><span>SVG</span><small id="state-print">尚未运行</small></button><button data-case="score" aria-pressed="false"><strong>山脊谱</strong><span>MIDI</span><small id="state-score">尚未运行</small></button><button data-case="clocks" aria-pressed="false"><strong>两只钟之间</strong><span>ms</span><small id="state-clocks">尚未运行</small></button></nav>
 <div class="work"><section class="config" aria-labelledby="title"><div class="case-head"><h2 id="title"></h2><a id="original"></a></div><p id="method"></p>
 <fieldset id="inputs"><legend>本次输入</legend><div id="fields"></div></fieldset><div id="preview"></div>
 <button type="button" class="run" id="one" disabled>复算这一项 →</button><div class="sources"><h3>核对用到的源码</h3><div id="source-links"></div></div></section>
 <section class="readout" aria-labelledby="record-title"><div class="readout-head"><h2 id="record-title">逐项对照</h2><span id="outcome"></span></div><div id="record"></div></section></div>
-<section class="files"><div><h2>带走本次记录</h2><p>JSON 保存四项输入和已经算完的结果。载入旧记录会恢复输入，结果须在本机重新计算。</p></div><div class="file-buttons"><button id="download" type="button" disabled>下载结果 JSON ↓</button><button id="load" type="button">载入条件</button><input type="file" accept=".json,application/json" id="file" hidden></div><details class="paste"><summary>粘贴已保存的 JSON</summary><label for="pasted">JSON</label><textarea id="pasted" rows="4" maxlength="524288" spellcheck="false"></textarea><button type="button" id="restore">恢复这组条件</button></details><p role="status" id="file-status"></p></section></div>
+<section class="files"><div><h2>带走本次记录</h2><p>JSON 保存六项输入和已经算完的结果。载入旧记录会恢复输入，结果须在本机重新计算。</p></div><div class="file-buttons"><button id="download" type="button" disabled>下载结果 JSON ↓</button><button id="load" type="button">载入条件</button><input type="file" accept=".json,application/json" id="file" hidden></div><details class="paste"><summary>粘贴已保存的 JSON</summary><label for="pasted">JSON</label><textarea id="pasted" rows="4" maxlength="524288" spellcheck="false"></textarea><button type="button" id="restore">恢复这组条件</button></details><p role="status" id="file-status"></p></section></div>
 <footer><p>这里使用当前页面的输入现场计算。查看仓库在 GitHub 上的最近一次自动测试，可前往 <a href="../checks/">线上测试记录</a>。</p></footer></main><script type="module" src="./app.mjs"></script></body></html>

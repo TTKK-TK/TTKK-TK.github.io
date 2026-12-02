@@ -83,10 +83,10 @@ const sitePages = [
     ],
   },
   {
-    zh: ['亲手复算', '用独立算法核对水路、最短路、PCM 采样与矢量轮廓，下载本次结果。', '/bench/'],
+    zh: ['亲手复算', '重算水路、最短路、PCM 采样和 SVG 轮廓，读回 MIDI 音符，核对钟差，下载本次结果。', '/bench/'],
     en: [
       'Reproduction Bench',
-      'Compare independent calculations of drainage, routing, audio samples and vector geometry.',
+      'Check drainage, routes, PCM, SVG, decoded MIDI notes and clock offsets against independent references.',
       '/bench/en/',
     ],
   },

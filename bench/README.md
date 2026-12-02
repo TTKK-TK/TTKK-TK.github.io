@@ -2,7 +2,7 @@
 
 [中文](https://ttkk-tk.github.io/bench/) · [English](https://ttkk-tk.github.io/bench/en/) · [Published CI records](https://ttkk-tk.github.io/checks/en/)
 
-Choose a gate height, network endpoints and closures, an audio packet/buffer, or print settings. The module worker runs the same product modules used by the interactive tools and a separate reference implementation for each case. Nothing is marked as passed on page load. After the page and worker are ready, computations, cancellation, replay and JSON exports work without network access. Reports contain inputs, source module paths and measurements. They contain no device identifiers, cookies or timing telemetry.
+Choose a terrain gate, network route, audio buffer, print edition, musical transect or simulated clock exchange. The module worker runs the original product and an independent check on the chosen inputs. After the page and worker are ready, computation, cancellation, replay and JSON export work offline.
 
 | Case | Product | Independent procedure | Default observation |
 | --- | --- | --- | --- |
@@ -10,12 +10,14 @@ Choose a gate height, network endpoints and closures, an audio packet/buffer, or
 | Routes | Seven-node weighted Dijkstra implementation | Enumerate every simple path with an explicit stack; sum link weights, then retain all cheapest routes. | With D–E closed, A to G has 2 shortest routes, each 12 ms, among 7 simple routes. |
 | Audio | Actual PCM WAV generated from the seeded arrival trace | Independently order arrival and deadline events, parse RIFF chunks, and compare all 16-bit samples against the shared source or zero. | Packet 3 arrives at 118 ms against its 115 ms deadline. Its 960 samples are zero. The recording has 56 silent packet spans. |
 | Print | Actual A4 SVG export | Project the shared contour rings with an independent matrix; parse cap vertices; inspect local references, cap uses, width/height, and viewBox. | The default Moss print has 21 cap paths including the base and 4,570 checked vertices. |
+| Score | Actual single-track MIDI export | Decode the note events and tempo. Sample the height field at sixteen positions and independently apply the reference scale and four-bar rhythm. | Note 10 is MIDI 84 (C6), the tempo is 625,000 microseconds per beat, and the track ends at tick 7,680. |
+| Clocks | Four-timestamp interval intersection | Move the peer timestamps onto the local timeline for each candidate integer offset. Keep candidates consistent with all observed event orders. | The four default exchanges allow offsets from +10 to +30 ms. The feasible interval's midpoint is +20 ms. |
 
 The drainage reference permits ties between outlets; it checks admissibility without prescribing a single plateau direction. The audio reference uses the same original score and arrival trace, and includes the original and rendered WAV hashes. It does not judge listening quality. The print tolerance is 0.00501 SVG units per axis because coordinates are exported to two decimals. Cap vertices are verified individually; wall and glyph references are checked structurally. SHA-256 identifies the exact file. Screen appearance and physical ink are outside that comparison.
 
 ## JSON and replay
 
-A version-1 `ttkk-reproduction-bench` file stores the four inputs, completed cases, observed/expected comparisons, and the evidence actually computed for those cases. A difference is a completed computation. An error means a comparison could not complete. Unrun/canceled cases have no fabricated results; changing a condition clears the old result for that case. Failed comparisons and their values can be exported.
+A version-2 `ttkk-reproduction-bench` file stores the six inputs, completed cases, and each pair of measured and expected values. Version-1 reports reopen with their original four inputs and default settings for the two newer experiments. Importing restores the input settings. Replaying the cases calculates fresh results. Changing an input clears that case's previous result.
 
 Loading a JSON file or pasting its contents restores only validated inputs; the bench ignores previously claimed passes and differences and requires a new calculation. The paste option also works on browser ports whose network-offline mode disables file reads. Each case is bounded. Cancellation is cooperative at phase boundaries; the page remains interactive while the worker runs.
 

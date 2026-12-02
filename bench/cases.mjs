@@ -1,8 +1,11 @@
-export const ids=['water','routes','audio','print'];
-export const defaults={water:{gate:4},routes:{from:'A',to:'G',closed:['DE']},audio:{profile:'pulse',buffer:35,packet:3},print:{angle:315,gap:2,ink:'moss'}};
+const originalIds=['water','routes','audio','print'];
+export const ids=[...originalIds,'score','clocks'];
+export const defaults={water:{gate:4},routes:{from:'A',to:'G',closed:['DE']},audio:{profile:'pulse',buffer:35,packet:3},print:{angle:315,gap:2,ink:'moss'},score:{line:'ridge',scale:'major',bpm:96},clocks:{mode:'asym',count:4,offset:12}};
 export const sources={
   water:['field/hydrology.mjs','bench/reference.mjs'],routes:['routes/model.mjs','bench/reference.mjs'],
   audio:['jitter/model.mjs','bench/reference.mjs'],print:['prints/plate.mjs','assets/personal-terrain.mjs','bench/reference.mjs'],
+  score:['score/model.mjs','score/sound.mjs','bench/music-clock-reference.mjs'],
+  clocks:['clocks/model.mjs','bench/music-clock-reference.mjs'],
 };
 const int=(v,min,max,step=1)=>Number.isInteger(v)&&v>=min&&v<=max&&(v-min)%step===0;
 export const edgeIds=['AB','AC','BD','BE','CD','CF','DE','DF','EG','FG'];
@@ -18,14 +21,18 @@ export function cleanInput(id,x){
     return {profile:x.profile,buffer:x.buffer,packet:x.packet};
   if(id==='print'&&int(x.angle,0,345,15)&&int(x.gap,1,3)&&['moss','indigo','clay'].includes(x.ink))
     return {angle:x.angle,gap:x.gap,ink:x.ink};
+  if(id==='score'&&['ridge','meridian','ascent','descent'].includes(x.line)&&['major','minor'].includes(x.scale)&&int(x.bpm,60,144))
+    return {line:x.line,scale:x.scale,bpm:x.bpm};
+  if(id==='clocks'&&['asym','sym','zero','fault'].includes(x.mode)&&int(x.count,1,4)&&int(x.offset,-60,60))
+    return {mode:x.mode,count:x.count,offset:x.offset};
   throw Error('Invalid case conditions');
 }
 export function exportRecord(inputs,finished){
   const cases=ids.filter(id=>finished[id]).map(id=>finished[id]);
-  return {format:'ttkk-reproduction-bench',version:1,inputs:Object.fromEntries(ids.map(id=>[id,cleanInput(id,inputs[id])])),
+  return {format:'ttkk-reproduction-bench',version:2,inputs:Object.fromEntries(ids.map(id=>[id,cleanInput(id,inputs[id])])),
     completed:cases.length,total:ids.length,cases};
 }
 export function importInputs(doc){
-  if(doc?.format!=='ttkk-reproduction-bench'||doc.version!==1||!doc.inputs)throw Error('Unknown report format');
-  return Object.fromEntries(ids.map(id=>[id,cleanInput(id,doc.inputs[id])]));
+  if(doc?.format!=='ttkk-reproduction-bench'||![1,2].includes(doc.version)||!doc.inputs)throw Error('Unknown report format');
+  return Object.fromEntries(ids.map(id=>[id,cleanInput(id,doc.version===1&&!originalIds.includes(id)?defaults[id]:doc.inputs[id])]));
 }

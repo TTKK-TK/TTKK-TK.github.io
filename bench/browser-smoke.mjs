@@ -38,13 +38,24 @@ try{
   await p.evaluate(()=>{document.querySelector('#all').click();document.querySelector('#cancel').click();});
   await p.waitForFunction(()=>document.querySelector('#activity').textContent.includes('已停止'));
   await p.locator('#all').click();await p.waitForFunction(()=>document.querySelector('#state-print').textContent==='通过'&&!document.querySelector('#all').disabled);
-  const first=await download(p);assert.equal(first.completed,4);assert.ok(first.cases.every(c=>c.status==='pass'));
-  assert.equal(first.cases.reduce((n,r)=>n+r.comparisons.length,0),22);assert.ok(await p.evaluate(()=>window.__log.some(s=>s.includes('独立复算'))));
+  const first=await download(p);assert.equal(first.completed,6);assert.ok(first.cases.every(c=>c.status==='pass'));
+  assert.equal(first.cases.reduce((n,r)=>n+r.comparisons.length,0),33);assert.ok(await p.evaluate(()=>window.__log.some(s=>s.includes('独立复算'))));
   if(shots)await p.screenshot({path:join(shots,'bench-zh.png'),fullPage:true});
   await p.locator('#input-gate').press('ArrowRight');assert.equal(await p.locator('#state-water').innerText(),'尚未运行');
   await p.locator('#one').click();await p.waitForFunction(()=>document.querySelector('#state-water').textContent==='通过'&&!document.querySelector('#one').disabled);
   const changed=await download(p);const water=changed.cases.find(c=>c.caseId==='water');
   assert.equal(water.input.gate,5);assert.equal(water.comparisons.find(c=>c.key==='spill').actual,5);
+  await p.locator('[data-case=score]').click();assert.match(await p.locator('.computed').innerText(),/16 个音符/);
+  await p.locator('#input-scale').selectOption('minor');await p.locator('#one').click();
+  await p.waitForFunction(()=>document.querySelector('#state-score').textContent==='通过'&&!document.querySelector('#one').disabled);
+  assert.equal(new URL(await p.locator('#original').getAttribute('href')).searchParams.get('scale'),'minor');
+  if(shots)await p.locator('.work').screenshot({path:join(shots,'decoded-midi.png')});
+  await p.locator('[data-case=clocks]').click();assert.match(await p.locator('.record-table').innerText(),/\[10, 30\]/);
+  await p.locator('#input-mode').selectOption('fault');await p.locator('#one').click();
+  await p.waitForFunction(()=>document.querySelector('#state-clocks').textContent==='通过'&&!document.querySelector('#one').disabled);
+  assert.match(await p.locator('.record-table').innerText(),/无可行区间/);
+  assert.equal(new URL(await p.locator('#original').getAttribute('href')).searchParams.get('mode'),'fault');
+  if(shots)await p.locator('.work').screenshot({path:join(shots,'clock-fault.png')});
   await p.locator('[data-case=audio]').press('Enter');assert.ok(await p.locator('.computed').innerText().then(s=>s.includes('118 ms')));
   await p.setViewportSize({width:320,height:690});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(shots)await p.screenshot({path:join(shots,'bench-mobile.png'),fullPage:true});
@@ -79,5 +90,5 @@ try{
   const noJS=await browser.newContext({javaScriptEnabled:false}),fallback=await noJS.newPage();
   await fallback.goto(base+'/bench/en/');assert.ok(await fallback.locator('noscript h2').isVisible());assert.ok(await fallback.locator('#lab').isHidden());
   await noJS.close();assert.deepEqual(errors,[]);
-  console.log(engine+' recomputed all 22 comparisons with networking disabled. Verified cancellation, real 13 vs 12 divergence, editable inputs, report round-trip, mobile and no-JS fallback.');
+  console.log(engine+' recomputed all 33 comparisons with networking disabled. Verified the score and clock cases, cancellation, 13 vs 12 divergence, editable inputs, report round-trip, mobile and no-JS fallback.');
 }finally{await browser?.close();servers.forEach(s=>s.close());}

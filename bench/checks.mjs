@@ -2,7 +2,11 @@ import {analyzeTerrain,followDrop} from '../field/hydrology.mjs';
 import {links,solve} from '../routes/model.mjs';
 import {network,evaluate,soundtrack,reconstruct,wav} from '../jitter/model.mjs';
 import {renderPlate} from '../prints/plate.mjs';
-import {terrainRelief} from '../assets/personal-terrain.mjs';
+import {terrainHeight,terrainRelief,terrainResolution} from '../assets/personal-terrain.mjs';
+import {compose} from '../score/model.mjs';
+import {midi} from '../score/sound.mjs';
+import {experiment} from '../clocks/model.mjs';
+import {readMidi,referenceScore,enumerateOffsets} from './music-clock-reference.mjs';
 import {thresholdDrainage,enumerateRoutes,packetEvents,inspectPCM,inspectVector} from './reference.mjs';
 
 import {cleanInput,sources,terrainFixture} from './cases.mjs';
@@ -58,6 +62,30 @@ export async function comparePrint(input,svg,raw){
     compare('paintedCaps',result.paintedDifferences,0),compare('wrongVertices',result.wrong,0),compare('badLinks',result.brokenReferences,0),compare('vectorOnly',result.hardwareFree,true),
   ],{sha256:digest,bytes:bytes.length,vertices:result.vertices,tolerancePerAxis:.00501,maximumAxisError:result.maxError,perPath:result.details});
 }
+export function compareScore(input,bytes){
+  const n=terrainResolution;
+  const grid=Array.from({length:n*n},(_,i)=>terrainHeight(2*(i%n)/(n-1)-1,2*Math.floor(i/n)/(n-1)-1));
+  const actual=readMidi(bytes),ref=referenceScore(input,grid,n);
+  const positive=actual.notes.every((note,i)=>note.end>note.start&&note.end<=(actual.notes[i+1]?.start??actual.ticks));
+  return report('score',input,[
+    compare('midiHeader',[actual.format,actual.tracks,actual.division],[0,1,480]),
+    compare('midiPitch',actual.notes.map(note=>note.pitch),ref.pitches),
+    compare('midiStarts',actual.notes.map(note=>note.start),ref.starts),
+    compare('midiGates',positive,true),compare('midiTempo',actual.tempo,ref.tempo),
+    compare('midiTicks',actual.ticks,ref.ticks),
+  ],{bytes:bytes.length,tempoMicroseconds:actual.tempo,notes:actual.notes,range:[Math.min(...grid),Math.max(...grid)]});
+}
+export function compareClocks(input,run){
+  const ref=enumerateOffsets(run.rows),pair=r=>r?[r.lo,r.hi]:null;
+  const joint=run.intersection.range;
+  return report('clocks',input,[
+    compare('clockRounds',run.exchanges.map(row=>pair(row.range)),ref.individual),
+    compare('clockWire',run.exchanges.map(row=>row.reason?null:row.wireRTT),ref.wire),
+    compare('clockPrefixes',run.prefix.map(row=>pair(row.range)),ref.prefix),
+    compare('clockJoint',pair(joint),ref.joint),
+    compare('clockMiddle',joint?joint.midpoint2/2:null,ref.midpoint),
+  ],{observations:run.rows.map(({t1,t2,t3,t4})=>({t1,t2,t3,t4})),offsetsExamined:ref.radius*2+1,unit:'ms'});
+}
 export async function runCase(id,rawInput,checkpoint=async()=>{}){
   const input=cleanInput(id,rawInput);await checkpoint('product');
   if(id==='water'){
@@ -65,6 +93,11 @@ export async function runCase(id,rawInput,checkpoint=async()=>{}){
     await checkpoint('reference');return compareWater(input,grid,model,drop);
   }
   if(id==='routes'){const actual=solve(input);await checkpoint('reference');return compareRoutes(input,actual);}
+  if(id==='score'){
+    const bytes=midi(compose(input));await checkpoint('reference');
+    const result=compareScore(input,bytes);result.evidence.midiSha256=await sha256(bytes);return result;
+  }
+  if(id==='clocks'){const run=experiment(input);await checkpoint('reference');return compareClocks(input,run);}
   if(id==='audio'){
     const packets=network(input.profile),actual=evaluate(packets,input.buffer),source=soundtrack();
     const bytes=wav(reconstruct(source,actual));await checkpoint('reference');

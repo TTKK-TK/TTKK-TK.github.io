@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {defaults,ids,terrainFixture,cleanInput,exportRecord,importInputs} from './cases.mjs';
-import {runCase,compareWater,compareRoutes,compareAudio,comparePrint} from './checks.mjs';
+import {runCase,compareWater,compareRoutes,compareAudio,comparePrint,compareScore,compareClocks} from './checks.mjs';
+import {compose} from '../score/model.mjs';
+import {midi} from '../score/sound.mjs';
+import {experiment} from '../clocks/model.mjs';
 import {thresholdDrainage,enumerateRoutes,packetEvents,inspectPCM} from './reference.mjs';
 import {analyzeTerrain,followDrop} from '../field/hydrology.mjs';
 import {solve} from '../routes/model.mjs';
@@ -10,7 +13,7 @@ import {soundtrack,network,evaluate,reconstruct,wav} from '../jitter/model.mjs';
 import {terrainRelief} from '../assets/personal-terrain.mjs';
 import {renderPlate} from '../prints/plate.mjs';
 const by=(r,k)=>r.comparisons.find(c=>c.key===k);
-test('original modules and independent methods reproduce all four default records',async()=>{
+test('all six product modules agree with the independent methods at their default settings',async()=>{
   const records=await Promise.all(ids.map(id=>runCase(id,defaults[id])));
   assert.ok(records.every(r=>r.status==='pass'));
   assert.equal(by(records[0],'spill').actual,4);assert.equal(by(records[0],'increase').actual,16);
@@ -21,6 +24,31 @@ test('original modules and independent methods reproduce all four default record
   assert.equal(by(records[3],'capPaths').actual,21);assert.equal(records[3].evidence.vertices,4570);
   assert.equal(records[3].evidence.sha256,'a4d14cda1391b190138688927eb15e3ba45d6abf2cec413520c922720260ed9e');
   assert.deepEqual(await runCase('print',defaults.print),records[3]);
+  assert.equal(by(records[4],'midiPitch').actual[9],84);
+  assert.equal(by(records[4],'midiTicks').actual,7680);
+  assert.deepEqual(by(records[5],'clockJoint').actual,[10,30]);
+  assert.equal(by(records[5],'clockMiddle').actual,20);
+  assert.equal(records.reduce((n,r)=>n+r.comparisons.length,0),33);
+});
+test('the independent decoded score detects a wrong note even with matching note on/off and legal MIDI',async()=>{
+  const sample=midi(compose(defaults.score));
+  for(let i=0;i<sample.length-1;i++)if([128,144].includes(sample[i])&&sample[i+1]===84)sample[i+1]=83;
+  const changed=compareScore(defaults.score,sample);
+  assert.equal(changed.status,'difference');
+  assert.deepEqual([by(changed,'midiPitch').actual[9],by(changed,'midiPitch').expected[9]],[83,84]);
+  assert.throws(()=>compareScore(defaults.score,sample.subarray(0,30)));
+  for(const line of ['ridge','meridian','ascent','descent'])for(const scale of ['minor','major'])
+    assert.equal((await runCase('score',{line,scale,bpm:scale==='major'?60:144})).status,'pass');
+});
+test('whole-millisecond clock enumeration detects a shifted estimate and an inconsistent four-exchange record',async()=>{
+  for(const mode of ['zero','sym','asym','fault'])for(const count of [1,3,4])for(const offset of [-60,0,60])
+    assert.equal((await runCase('clocks',{mode,count,offset})).status,'pass');
+  const altered=experiment(defaults.clocks);
+  altered.intersection.range={...altered.intersection.range,lo:11};
+  assert.equal(by(compareClocks(defaults.clocks,altered),'clockJoint').match,false);
+  const fault=await runCase('clocks',{...defaults.clocks,mode:'fault'});
+  assert.equal(by(fault,'clockJoint').actual,null);
+  assert.equal(by(fault,'clockMiddle').expected,null);
 });
 test('threshold search admits both spillways on a tie and detects incorrect filled cells or routes',async()=>{
   for(let gate=0;gate<=9;gate++){
@@ -61,7 +89,10 @@ test('vector checker finds a changed coordinate, absent painted cap, outside bit
 });
 test('records can restore bounded inputs; claimed results in an imported report are never consumed',()=>{
   const doc=exportRecord(defaults,{});doc.cases=[{caseId:'water',status:'pass',unsafe:'untrusted'}];
-  assert.deepEqual(importInputs(doc),defaults);assert.throws(()=>importInputs({...doc,version:2}));
+  assert.deepEqual(importInputs(doc),defaults);assert.throws(()=>importInputs({...doc,version:3}));
+  const old=structuredClone(doc);old.version=1;delete old.inputs.score;delete old.inputs.clocks;old.inputs.water.gate=7;
+  assert.deepEqual(importInputs(old),{...defaults,water:{gate:7}});
+  assert.throws(()=>importInputs({...old,version:2}));
   assert.throws(()=>cleanInput('audio',{...defaults.audio,packet:Infinity}));assert.throws(()=>cleanInput('routes',{from:['A'],to:'G',closed:[]}));
   assert.throws(()=>cleanInput('print',{...defaults.print,angle:3}));assert.throws(()=>cleanInput('water',{gate:'4'}));
 });
