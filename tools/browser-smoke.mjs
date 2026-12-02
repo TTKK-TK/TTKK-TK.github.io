@@ -90,7 +90,16 @@ try {
   monitor(plain);
   const noJS = await plain.newPage();
   await checkPersonalWithoutScript(noJS, base);
-  await noJS.locator('main a[href="work/"]').first().click();
+  // Exercise the native link on a script-free page with the keyboard. This
+  // also avoids relying on pointer coordinates during smooth fragment scrolling.
+  const directory = new URL('/en/work/', base).href;
+  const tabStops = await noJS.locator('a[href], button, [tabindex="0"]').count();
+  for (let i = 0; i < tabStops; i++) {
+    await noJS.keyboard.press('Tab');
+    if (await noJS.evaluate(() => document.activeElement?.href) === directory) break;
+  }
+  assert.equal(await noJS.evaluate(() => document.activeElement?.href), directory);
+  await noJS.keyboard.press('Enter');
   await noJS.waitForURL('**/en/work/');
   assert.equal(await noJS.locator('.project:visible').count(), projects.length);
   assert.equal(await noJS.locator('.filters').isVisible(), false);
