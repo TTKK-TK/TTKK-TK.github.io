@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridge Score · TTKK-TK</title>
+<meta name="description" content="Take sixteen heights along a ridge and turn them into four bars of music. Pick a note to find its cell on the mountain.">
+<meta name="theme-color" content="#f6f3e9">
+<link rel="canonical" href="https://ttkk-tk.github.io/score/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://ttkk-tk.github.io/score/">
+<link rel="alternate" hreflang="en" href="https://ttkk-tk.github.io/score/en/">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/score/score.css">
+<meta property="og:image" content="https://ttkk-tk.github.io/score/assets/cover.webp">
+</head>
+<body>
+<a class="skip" href="#instrument">Skip to the instrument</a>
+<header class="mast">
+<div class="shell">
+<a class="brand" href="/en/">
+<img src="/mark.svg" width="30" height="30" alt="">TTKK-TK</a>
+<nav aria-label="Site navigation">
+<a href="/en/">Home</a>
+<a href="/field/en/">Rain field</a>
+<a class="lang" href="/score/" id="language" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+</header>
+<main class="shell" id="instrument">
+<section class="intro">
+<div>
+<p class="author">TTKK-TK <span>/</span> Terrain composition</p>
+<h1>Ridge Score<b aria-hidden="true">.</b>
+</h1>
+<p class="lead">Take sixteen heights along a ridge and turn them into four bars of music. Pick a note to find its cell on the mountain.</p>
+</div>
+<div class="edition">
+<span>16</span>
+<b>sampled cells</b>
+<i aria-hidden="true">
+</i>
+<span>4</span>
+<b>bars</b>
+</div>
+</section>
+<div class="controls" id="controls" hidden>
+<div class="transport">
+<button type="button" id="play" class="play">▶ <span>Play piece</span>
+</button>
+<button type="button" id="stop" class="stop" disabled>Stop</button>
+<output id="clock" aria-label="Playback position">0.0 / 10.0 s</output>
+</div>
+<div class="settings">
+<label>Transect<select id="line">
+<option value="ridge">Across the crest</option>
+<option value="meridian">North to south</option>
+<option value="ascent">Southwest to northeast</option>
+<option value="descent">Northwest to southeast</option>
+</select>
+</label>
+<label>Scale<select id="scale">
+<option value="major">C major pentatonic</option>
+<option value="minor">C minor pentatonic</option>
+</select>
+</label>
+<label class="tempo">Tempo<input type="number" id="bpm" value="96" min="60" max="144" step="1" aria-describedby="tempo-limits">
+<span id="tempo-limits">60–144 BPM</span>
+</label>
+</div>
+</div>
+<section class="instrument" aria-labelledby="line-title">
+<div class="score-main">
+<div class="sheet-heading">
+<div>
+<p class="label">Transect and score</p>
+<h2 id="line-title">Across the crest</h2>
+</div>
+<span class="meter" id="meter">4/4 · 96 BPM</span>
+</div>
+<div id="sheet">
+<svg class="sheet-plot" viewBox="0 0 640 279" role="img" aria-label="Height along the transect and a pitch staff showing sixteen notes over four bars.">
+<defs>
+<clipPath id="hill-clip">
+<path d="M36.00 120.86 L46.43 113.98 L56.86 107.34 L67.29 101.37 L77.71 96.37 L88.14 92.21 L98.57 89.39 L109.00 89.01 L119.43 89.44 L129.86 90.27 L140.29 91.30 L150.71 92.47 L161.14 93.75 L171.57 95.09 L182.00 96.23 L192.43 97.29 L202.86 98.49 L213.29 99.77 L223.71 101.18 L234.14 102.81 L244.57 104.58 L255.00 103.54 L265.43 98.02 L275.86 91.84 L286.29 85.34 L296.71 78.72 L307.14 71.95 L317.57 65.07 L328.00 58.16 L338.43 51.14 L348.86 44.33 L359.29 38.33 L369.71 34.00 L380.14 35.08 L390.57 39.12 L401.00 44.66 L411.43 50.84 L421.86 57.56 L432.29 64.84 L442.71 72.33 L453.14 79.73 L463.57 86.56 L474.00 92.50 L484.43 97.81 L494.86 102.89 L505.29 108.18 L515.71 113.41 L526.14 118.03 L536.57 121.58 L547.00 124.73 L557.43 127.71 L567.86 130.54 L578.29 133.25 L588.71 135.80 L599.14 138.24 L609.57 140.63 L620.00 142.74 L620 158 L36 158Z"/>
+</clipPath>
+<pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+<path d="M3 2h1" stroke="#344731" stroke-width="1"/>
+</pattern>
+</defs>
+<text class="axis-name" x="36" y="18">RELATIVE HEIGHT</text>
+<g class="guides">
+<path d="M36 158H620"/>
+<text x="29" y="161" text-anchor="end">0</text>
+<path d="M36 127H620"/>
+<text x="29" y="130" text-anchor="end">25</text>
+<path d="M36 96H620"/>
+<text x="29" y="99" text-anchor="end">50</text>
+<path d="M36 65H620"/>
+<text x="29" y="68" text-anchor="end">75</text>
+<path d="M36 34H620"/>
+<text x="29" y="37" text-anchor="end">100</text>
+</g>
+<g clip-path="url(#hill-clip)">
+<rect x="36" y="137.33" width="584" height="21.4" fill="#c3cd9a"/>
+<rect x="36" y="116.66" width="584" height="21.4" fill="#abb988"/>
+<rect x="36" y="95.99" width="584" height="21.4" fill="#8f9f70"/>
+<rect x="36" y="75.32" width="584" height="21.4" fill="#778760"/>
+<rect x="36" y="54.65" width="584" height="21.4" fill="#617957"/>
+<rect x="36" y="33.98" width="584" height="21.4" fill="#43644e"/>
+<rect x="36" y="22" width="584" height="137" fill="url(#grain)" opacity=".33"/>
+</g>
+<path class="skyline" d="M36.00 120.86 L46.43 113.98 L56.86 107.34 L67.29 101.37 L77.71 96.37 L88.14 92.21 L98.57 89.39 L109.00 89.01 L119.43 89.44 L129.86 90.27 L140.29 91.30 L150.71 92.47 L161.14 93.75 L171.57 95.09 L182.00 96.23 L192.43 97.29 L202.86 98.49 L213.29 99.77 L223.71 101.18 L234.14 102.81 L244.57 104.58 L255.00 103.54 L265.43 98.02 L275.86 91.84 L286.29 85.34 L296.71 78.72 L307.14 71.95 L317.57 65.07 L328.00 58.16 L338.43 51.14 L348.86 44.33 L359.29 38.33 L369.71 34.00 L380.14 35.08 L390.57 39.12 L401.00 44.66 L411.43 50.84 L421.86 57.56 L432.29 64.84 L442.71 72.33 L453.14 79.73 L463.57 86.56 L474.00 92.50 L484.43 97.81 L494.86 102.89 L505.29 108.18 L515.71 113.41 L526.14 118.03 L536.57 121.58 L547.00 124.73 L557.43 127.71 L567.86 130.54 L578.29 133.25 L588.71 135.80 L599.14 138.24 L609.57 140.63 L620.00 142.74"/>
+<g class="sample-dots">
+<circle data-dot="0" cx="36.00" cy="120.86" r="3.3"/>
+<circle data-dot="1" cx="77.71" cy="96.37" r="3.3"/>
+<circle data-dot="2" cx="109.00" cy="89.01" r="3.3"/>
+<circle data-dot="3" cx="150.71" cy="92.47" r="3.3"/>
+<circle data-dot="4" cx="192.43" cy="97.29" r="3.3"/>
+<circle data-dot="5" cx="234.14" cy="102.81" r="3.3"/>
+<circle data-dot="6" cx="265.43" cy="98.02" r="3.3"/>
+<circle data-dot="7" cx="307.14" cy="71.95" r="3.3"/>
+<circle data-dot="8" cx="348.86" cy="44.33" r="3.3"/>
+<circle data-dot="9" cx="390.57" cy="39.12" r="3.3"/>
+<circle data-dot="10" cx="421.86" cy="57.56" r="3.3"/>
+<circle data-dot="11" cx="463.57" cy="86.56" r="3.3"/>
+<circle data-dot="12" cx="505.29" cy="108.18" r="3.3"/>
+<circle data-dot="13" cx="547.00" cy="124.73" r="3.3"/>
+<circle data-dot="14" cx="578.29" cy="133.25" r="3.3"/>
+<circle data-dot="15" cx="620.00" cy="142.74" r="3.3"/>
+</g>
+<path class="section-cursor" id="section-cursor" d="M36 26V158"/>
+<text class="axis-name" x="36" y="181">PITCH / FOUR BARS</text>
+<g class="stave">
+<path d="M36 253H620"/>
+<path d="M36 244.2H620"/>
+<path d="M36 235.4H620"/>
+<path d="M36 226.6H620"/>
+<path d="M36 217.8H620"/>
+<path d="M36 217.8V253"/>
+<text x="40" y="196">1</text>
+<path d="M182 217.8V253"/>
+<text x="186" y="196">2</text>
+<path d="M328 217.8V253"/>
+<text x="332" y="196">3</text>
+<path d="M474 217.8V253"/>
+<text x="478" y="196">4</text>
+<path d="M620 217.8V253"/>
+</g>
+<g class="notation">
+<g data-note="0">
+<path class="gate" d="M36.00 244.20h46.01"/>
+<circle class="head" cx="37.00" cy="244.20" r="3.8"/>
+</g>
+<g data-note="1">
+<path class="gate" d="M90.75 231.00h12.78"/>
+<circle class="head" cx="91.75" cy="231.00" r="3.8"/>
+</g>
+<g data-note="2">
+<path class="gate" d="M109.00 226.60h29.96"/>
+<circle class="head" cx="110.00" cy="226.60" r="3.8"/>
+</g>
+<g data-note="3">
+<path class="gate" d="M145.50 231.00h30.64"/>
+<circle class="head" cx="146.50" cy="231.00" r="3.8"/>
+</g>
+<g data-note="4">
+<path class="gate" d="M182.00 231.00h21.60"/>
+<circle class="head" cx="183.00" cy="231.00" r="3.8"/>
+</g>
+<g data-note="5">
+<path class="gate" d="M209.38 239.80h20.84"/>
+<circle class="head" cx="210.38" cy="239.80" r="3.8"/>
+</g>
+<g data-note="6">
+<path class="gate" d="M236.75 231.00h12.39"/>
+<circle class="head" cx="237.75" cy="231.00" r="3.8"/>
+</g>
+<g data-note="7">
+<path class="gate" d="M255.00 222.20h64.94"/>
+<circle class="head" cx="256.00" cy="222.20" r="3.8"/>
+</g>
+<g data-note="8">
+<path class="ledger" d="M324.00 209.00h10"/>
+<path class="gate" d="M328.00 209.00h47.07"/>
+<circle class="head" cx="329.00" cy="209.00" r="3.8"/>
+</g>
+<g data-note="9">
+<path class="ledger" d="M378.75 209.00h10"/>
+<path class="ledger" d="M378.75 200.20h10"/>
+<path class="gate" d="M382.75 200.20h12.93"/>
+<circle class="head" cx="383.75" cy="200.20" r="3.8"/>
+</g>
+<g data-note="10">
+<path class="gate" d="M401.00 213.40h21.60"/>
+<circle class="head" cx="402.00" cy="213.40" r="3.8"/>
+</g>
+<g data-note="11">
+<path class="gate" d="M428.38 226.60h38.78"/>
+<circle class="head" cx="429.38" cy="226.60" r="3.8"/>
+</g>
+<g data-note="12">
+<path class="gate" d="M474.00 239.80h30.64"/>
+<circle class="head" cx="475.00" cy="239.80" r="3.8"/>
+</g>
+<g data-note="13">
+<path class="gate" d="M510.50 244.20h13.16"/>
+<circle class="head" cx="511.50" cy="244.20" r="3.8"/>
+</g>
+<g data-note="14">
+<path class="gate" d="M528.75 253.00h12.39"/>
+<circle class="head" cx="529.75" cy="253.00" r="3.8"/>
+</g>
+<g data-note="15">
+<path class="gate" d="M547.00 257.40h60.61"/>
+<circle class="head" cx="548.00" cy="257.40" r="3.8"/>
+</g>
+</g>
+<path class="beat-cursor" id="beat-cursor" d="M36 199V269"/>
+</svg>
+</div>
+<div class="keys-head">
+<h3>Note sequence</h3>
+<span class="hint" id="note-help" hidden>Play a note. Use the arrow keys to move.</span>
+</div>
+<ol id="keys" class="keys" aria-label="Sixteen notes">
+<li>
+<span>01</span>
+<b>G4</b>
+</li>
+<li>
+<span>02</span>
+<b>C5</b>
+</li>
+<li>
+<span>03</span>
+<b>D5</b>
+</li>
+<li>
+<span>04</span>
+<b>C5</b>
+</li>
+<li>
+<span>05</span>
+<b>C5</b>
+</li>
+<li>
+<span>06</span>
+<b>A4</b>
+</li>
+<li>
+<span>07</span>
+<b>C5</b>
+</li>
+<li>
+<span>08</span>
+<b>E5</b>
+</li>
+<li>
+<span>09</span>
+<b>A5</b>
+</li>
+<li>
+<span>10</span>
+<b>C6</b>
+</li>
+<li>
+<span>11</span>
+<b>G5</b>
+</li>
+<li>
+<span>12</span>
+<b>D5</b>
+</li>
+<li>
+<span>13</span>
+<b>A4</b>
+</li>
+<li>
+<span>14</span>
+<b>G4</b>
+</li>
+<li>
+<span>15</span>
+<b>E4</b>
+</li>
+<li>
+<span>16</span>
+<b>D4</b>
+</li>
+</ol>
+</div>
+<aside class="map-side">
+<div class="map-heading">
+<h3>Sampling map</h3>
+<span>57 × 57</span>
+</div>
+<div class="map">
+<img src="/score/assets/terrain.png" width="57" height="57" alt="">
+<div id="map-svg">
+<svg class="map-overlay" viewBox="0 0 57 57" role="img" aria-label="Sampled cells across the original terrain">
+<path class="map-under" d="M0.5 25.5L56.5 25.5"/>
+<path class="map-line" d="M0.5 25.5L56.5 25.5"/>
+<g class="map-beads">
+<circle cx="0.5" cy="25.5" r=".55"/>
+<circle cx="4.5" cy="25.5" r=".55"/>
+<circle cx="7.5" cy="25.5" r=".55"/>
+<circle cx="11.5" cy="25.5" r=".55"/>
+<circle cx="15.5" cy="25.5" r=".55"/>
+<circle cx="19.5" cy="25.5" r=".55"/>
+<circle cx="22.5" cy="25.5" r=".55"/>
+<circle cx="26.5" cy="25.5" r=".55"/>
+<circle cx="30.5" cy="25.5" r=".55"/>
+<circle cx="34.5" cy="25.5" r=".55"/>
+<circle cx="37.5" cy="25.5" r=".55"/>
+<circle cx="41.5" cy="25.5" r=".55"/>
+<circle cx="45.5" cy="25.5" r=".55"/>
+<circle cx="49.5" cy="25.5" r=".55"/>
+<circle cx="52.5" cy="25.5" r=".55"/>
+<circle cx="56.5" cy="25.5" r=".55"/>
+</g>
+<circle id="map-pin" class="map-pin" cx="0.5" cy="25.5" r="1.7"/>
+</svg>
+</div>
+</div>
+<div id="inspector" class="inspector">
+<span class="picked">NOTE 01 / 16</span>
+<strong class="pitch">G4</strong>
+<dl>
+<div>
+<dt>Cell (column, row)</dt>
+<dd>(1, 26)</dd>
+</div>
+<div>
+<dt>Relative height</dt>
+<dd>29.95 / 100</dd>
+</div>
+<div>
+<dt>Scale position</dt>
+<dd>4 / 11</dd>
+</div>
+</dl>
+</div>
+</aside>
+</section>
+<noscript>
+<div class="fallback">
+<p>Listen to or download the default piece. The sixteen notes above follow the sampled cells from left to right.</p>
+<audio controls preload="metadata" src="/score/assets/default.wav" aria-label="Default piece · Across the crest">
+</audio>
+</div>
+</noscript>
+<div class="downloads">
+<a href="/score/assets/default.mid" id="save-midi" download="ridge-score.mid">Export MIDI ↓</a>
+<a href="/score/assets/default.wav" id="save-wav" download="ridge-score.wav">Export WAV ↓</a>
+<a id="share" href="/score/en/" hidden>Link to this piece ↗</a>
+<button id="copy" hidden type="button">Copy link</button>
+<span id="status" role="status">
+</span>
+</div>
+<section class="method">
+<h2>How does height become pitch?</h2>
+<div>
+<p>Sixteen equally spaced positions snap to the nearest grid cells along the line. The minimum and maximum of the entire synthetic mountain set the 0–100 relative-height scale. The values have no altitude unit.</p>
+<p>Divide relative height by ten and round to the nearest integer from 0 to 10. This chooses one of eleven pentatonic notes over two octaves. In the major scale, the height of 95.87 at column 35, row 26 selects the highest note, C6.</p>
+<p>The rhythm and accents were written for this piece. WAV uses a local wooden-pluck synthesizer. MIDI saves the same pitches, velocities and note lengths; the receiving instrument supplies its own sound.</p>
+<a href="https://github.com/TTKK-TK/TTKK-TK.github.io/blob/main/score/model.mjs">Inspect the sampler and composition ↗</a>
+</div>
+</section>
+</main>
+<footer class="shell foot">
+<span>TTKK-TK / Ridge Score</span>
+<a href="/en/">Back to home ↗</a>
+</footer>
+<script type="module" src="/score/score.mjs">
+</script>
+</body>
+</html>
