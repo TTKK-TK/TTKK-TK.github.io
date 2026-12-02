@@ -2,12 +2,19 @@ import { socialHeadFor } from '../social/sections.mjs';
 const origin = 'https://ttkk-tk.github.io';
 const github = 'https://github.com/TTKK-TK/TTKK-TK.github.io';
 const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function publicTime(release,en){
+  if(!release.publishedAt)return '<time datetime="'+release.date+'">'+release.date+'</time>';
+  const milliseconds=Date.parse(release.publishedAt)+(en?0:8*60*60*1000);
+  const date=new Date(milliseconds).toISOString().slice(0,16).replace('T',' ');
+  return '<time datetime="'+release.publishedAt+'">'+date+(en?' UTC':' 北京时间')+'</time>';
+}
 const platforms = [
   ['windows-x64', 'Windows x64', 'Portfolio.exe'],
   ['linux-x64', 'Linux x64', './Portfolio'],
   ['macos-arm64', 'macOS · Apple silicon', './Portfolio'],
 ];
 function validateEntry(release) {
+  if(release.publishedAt!==undefined&&(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(release.publishedAt)||!Number.isFinite(Date.parse(release.publishedAt))))throw Error('Invalid publication time');
   if(release.summary!==undefined&&!['zh','en'].every(lang=>typeof release.summary?.[lang]==='string'&&release.summary[lang].trim()&&release.summary[lang].length<=400))
     throw Error('Invalid release summary');
   if (
@@ -98,7 +105,7 @@ export function renderStudioDownload(locale, release) {
   const knownFiles=[release,...release.previous].flatMap(entry=>
     entry.files.map(file=>({...file,version:entry.version,current:entry.version===release.version})));
   const archive=release.previous.length?`<details class="release-archive"><summary>${en?'Earlier site downloads':'早期整站版本'}</summary><ul>${release.previous.map(entry=>
-    `<li><a href="${github}/releases/tag/personal-v${entry.version}">v${entry.version}</a> · ${entry.date} · ${entry.labCount}${en?' labs':' 个实验'} · ${entry.fileCount}${en?' files per ZIP':' 个文件／包'}</li>`).join('')}</ul></details>`:'';
+    `<li><a href="${github}/releases/tag/personal-v${entry.version}">v${entry.version}</a> · ${publicTime(entry,en)} · ${entry.fileCount}${en?' files per ZIP':' 个文件／包'}${entry.summary?'<p>'+escapeText(entry.summary[locale])+'</p>':''}</li>`).join('')}</ul></details>`:'';
   const cards = platforms
     .map(([id, name, program]) => {
       const f = release.files.find((f) => f.platform === id);
@@ -108,7 +115,7 @@ export function renderStudioDownload(locale, release) {
   return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">${socialHeadFor('/download/studio/', locale)}<meta name="viewport" content="width=device-width,initial-scale=1">
     <title>${t.title} · TTKK-TK</title><meta name="description" content="${t.intro}"><meta name="theme-color" content="#f8f9f4"><link rel="canonical" href="${origin}/download/studio/${suffix}"><link rel="alternate" hreflang="zh-CN" href="${origin}/download/studio/"><link rel="alternate" hreflang="en" href="${origin}/download/studio/en/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/download/studio/studio.css"></head>
     <body><a href="#main" class="skip">${en ? 'Skip to downloads' : '跳到下载'}</a><header class="mast"><div class="shell bar"><a class="brand" href="/${suffix}"><img src="/mark.svg" width="34" height="34" alt="">TTKK-TK</a><nav><a href="/${suffix}">${t.home}</a><a class="language" href="${en ? '/download/studio/' : '/download/studio/en/'}" hreflang="${en ? 'zh-CN' : 'en'}">${t.other}</a></nav></div></header>
-    <main id="main" class="shell release"><div class="release-head"><p class="release-id">v${release.version} · <time datetime="${release.date}">${release.date}</time></p><h1>${t.title}<span>.</span></h1><p>${t.intro}</p></div>
+    <main id="main" class="shell release"><div class="release-head"><p class="release-id">v${release.version} · ${publicTime(release,en)}</p><h1>${t.title}<span>.</span></h1><p>${t.intro}</p></div>
     <div class="packages">${cards}</div><p class="instructions">${t.instructions} ${en?'The bundled site and tools run offline. GitHub source pages and public QR links need a connection.':'包内网站和工具可以断网使用。浏览 GitHub 原文件、扫码打开公开网址时需要联网。'}</p>
     ${release.summary?`<details class="changes"><summary>${en?'What’s in version ':'这个版本收录了什么 · v'}${release.version}</summary><p>${escapeText(release.summary[locale])}</p></details>`:''}
     <p class="kit-choice"><a href="/download/${suffix}">${en?'Only need the eight tools? Get the smaller tools-only kit.':'只想运行八个工具？下载较小的工具合集。'}</a></p>

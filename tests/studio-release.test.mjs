@@ -44,6 +44,11 @@ test('both download pages name the exact public assets, source and native verifi
     }
     assert.ok(html.includes('/actions/runs/' + release.run));
     assert.ok(html.includes('/commit/' + release.siteCommit));
+    if(release.publishedAt){
+      assert.ok(html.includes('datetime="'+release.publishedAt+'"'));
+      const expected=new Date(Date.parse(release.publishedAt)+(lang==='zh'?28800000:0)).toISOString().slice(0,16).replace('T',' ');
+      assert.ok(html.includes(expected+(lang==='zh'?' 北京时间':' UTC')));
+    }
   }
   const bad = structuredClone(release);
   bad.files[1] = bad.files[0];

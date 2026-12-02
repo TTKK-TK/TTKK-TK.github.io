@@ -1,5 +1,6 @@
 {
   "version": "1.2.0",
+  "publishedAt": "2026-12-02T20:27:00Z",
   "labCount": 6,
   "fileCount": 534,
   "date": "2026-12-03",
@@ -29,6 +30,8 @@
   "previous": [
     {
       "version": "1.1.0",
+      "publishedAt": "2026-12-02T19:35:56Z",
+      "summary": {"zh":"新增山脊谱、时钟实验、采样卡和可脱网打开的作品展示册。","en":"Added Ridge Score, clock exchanges, a terrain sample card and a portable showcase booklet."},
       "labCount": 6,
       "fileCount": 524,
       "date": "2026-12-03",
@@ -54,6 +57,8 @@
     },
     {
       "version": "1.0.0",
+      "publishedAt": "2026-12-02T18:32:39Z",
+      "summary": {"zh":"首个整站包，含四个互动实验、两部录像和八个工具。","en":"The first full-site edition includes four interactive labs, two films and eight tools."},
       "labCount": 4,
       "fileCount": 445,
       "date": "2026-12-03",
